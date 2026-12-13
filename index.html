@@ -282,8 +282,19 @@ const TRIP = {
   },
 
   // ── 맛집 (가이드 탭 하위 화면 · 비어 있으면 칩이 안 보임) ───
-  foodMeta: { updated: "", note: "평점·리뷰 수는 조사 시점 구글맵 기준이에요. 방문 전 최신 영업시간을 확인하세요." },
-  food: []
+  foodMeta: { updated: "2026-12-13", note: "평점·리뷰 수는 조사 시점 구글맵 기준이에요. 방문 전 최신 영업시간을 확인하세요." },
+  food: [
+    { city: "방콕", name: "Krua Apsorn · Ratchaphruek (ครัวอัปษร ราชพฤกษ์)", name_ko: "크루아 압손 · 라차프룩 지점 (지난 여행 때 간 곳)",
+      cat: "태국 요리", rating: null, reviews: null, price: "฿฿", area: "톤부리 서쪽 · 숙소에서 직선 약 7.4km",
+      menu: "게살 오믈렛(카이찌여우 뿌), 노란 고추 게살볶음(뿌 팟 프릭 르엉)",
+      note: "지난 방콕 여행 사진 위치에서 약 30m 떨어진 지점이에요. 주소 309/1 Ratchaphruek Rd, Bang Waek, Phasi Charoen. 미쉐린 빕 구르망은 이 체인의 삼센(두씻) 지점에 붙어 있어요. 같은 맛을 숙소 근처에서 먹으려면 딘소 지점이 가까워요. 영업시간·휴무일은 가기 전에 확인하세요.",
+      kr: false, gmaps: "https://www.google.com/maps/search/?api=1&query=13.73121,100.45051" },
+    { city: "방콕", name: "Krua Apsorn · Dinso Rd (ครัวอัปษร ถนนดินสอ)", name_ko: "크루아 압손 · 딘소 지점",
+      cat: "태국 요리", rating: null, reviews: null, price: "฿฿", area: "민주기념탑 근처 · 숙소 약 1.5km · 카오산 약 600m",
+      menu: "게살 오믈렛(카이찌여우 뿌), 노란 고추 게살볶음(뿌 팟 프릭 르엉)",
+      note: "같은 체인의 구시가 지점(169 Dinso Rd)이에요. 저녁 먹고 걸어서 카오산으로 가기 좋아요. 삼센 지점(503-505 Samsen Rd, 숙소 약 2.4km)이 미쉐린 빕 구르망으로 올라 있어요. 1/1 공휴일엔 쉬는지, 일요일 휴무인지 미리 확인하세요.",
+      kr: false, gmaps: "https://www.google.com/maps/search/?api=1&query=13.75524,100.5015" }
+  ]
 };
 
 /* 하루 동선 — 일정 탭에서 지도로 표시.
