@@ -141,8 +141,6 @@ const TRIP = {
   todos: [
     { id: "t-late", rank: 1, type: "stay", title: "숙소에 새벽 도착 알리기", when: "지금", urgent: true,
       why: "체크인 날짜는 12/30인데 실제 도착은 12/31 03시 전후예요. 확인서에 '객실은 체크인 당일에만 보장, 노쇼면 취소'라고 돼 있어서, 아고다 메시지로 '12/31 새벽 3시경 도착'을 남기고 답을 받아 두면 안전해요." },
-    { id: "t-friend", rank: 1.5, type: "flight", title: "친구 도착 시간 확인", when: "지금",
-      why: "친구는 다른 비행기로 와요. 숙소 예약의 투숙객 이름이 한 명뿐이고, 확인서에 '체크인 때 대표 투숙객 신분증 확인'이라고 돼 있어요. 친구가 먼저 도착하면 혼자 체크인이 안 될 수 있으니 도착 시간을 받아 두고, 먼저 오면 숙소에 미리 알려 두세요." },
     { id: "t-pay", rank: 2, type: "stay", title: "숙소 결제 카드 확인", when: "12/15까지",
       why: "나중에 결제 예약이라 결제일에 THB 18,899.15 상당이 원화로 청구돼요. 12/16부터는 취소해도 전액 부과입니다." },
     { id: "t-tdac", rank: 3, type: "post", title: "TDAC 입국신고 제출 (2인 각자)", when: "12/28~12/30",
@@ -154,6 +152,8 @@ const TRIP = {
       why: "새벽 택시비용 바트 현금을 조금 들고 가면 편해요. 태국 ATM은 해외 카드 인출마다 200바트대 수수료가 붙어 한 번에 넉넉히 뽑는 게 낫습니다." },
     { id: "t-count", rank: 7, type: "tour", title: "카운트다운 장소 정하기", when: "12/31 밤",
       why: "아이콘시암(강 위 불꽃놀이)과 센트럴월드(시내 중심) 중 고르기. 루프톱 바는 12/31에 특별 요금이나 사전 예약을 받는 곳이 많아요." },
+    { id: "t-friend", rank: 7.5, type: "flight", title: "친구 편명·도착 시간 받기", when: "출발 전",
+      why: "친구는 다른 비행기로, 나보다 늦게 도착해요. 먼저 체크인해 두면 되니 숙소 쪽은 문제없어요. 시간을 받아 일정에 넣어 두면 첫날 계획을 맞추기 쉬워요." },
     { id: "t-plan", rank: 8, type: "tour", title: "1/1~1/4 하고 싶은 것 정하기", when: "출발 전",
       why: "후보는 가이드 탭에 있어요. 정해지면 일정 탭에 날짜별로 넣고 동선 지도도 붙일게요." },
     { id: "t-checkin", rank: 9, type: "flight", title: "온라인 체크인", when: "열리는 대로",
@@ -165,7 +165,7 @@ const TRIP = {
   docs: [
     { id: "doc-flight", label: "항공권 e-티켓 (TW0105 · TW0106)", need: "12/13 확인 · 원본은 마이리얼트립 앱", done: true },
     { id: "doc-stay", label: "숙소 예약 확인서 (프린스 팰리스)", need: "12/13 확인 · 원본은 아고다 앱", done: true },
-    { id: "doc-friend", label: "친구 항공편", need: "다른 편으로 와요 · 편명과 도착·출발 시간 받기", done: false },
+    { id: "doc-friend", label: "친구 항공편", need: "다른 편 · 나보다 늦게 도착 · 편명과 시간 받기", done: false },
     { id: "doc-tdac", label: "TDAC QR (2인)", need: "12/28 이후 제출하고 캡처", done: false }
   ],
 
