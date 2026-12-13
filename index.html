@@ -282,18 +282,27 @@ const TRIP = {
   },
 
   // ── 맛집 (가이드 탭 하위 화면 · 비어 있으면 칩이 안 보임) ───
-  foodMeta: { updated: "2026-12-13", note: "평점·리뷰 수는 조사 시점 구글맵 기준이에요. 방문 전 최신 영업시간을 확인하세요." },
+  foodMeta: { updated: "2026-12-13", note: "웹 검색 요약으로 모은 정보예요. 구글맵 평점은 아직 못 넣었어요. 영업시간은 출처마다 달라서 가기 전에 꼭 확인하세요. 1/1 공휴일엔 쉬는 곳이 있을 수 있어요." },
   food: [
-    { city: "방콕", name: "Krua Apsorn · Ratchaphruek (ครัวอัปษร ราชพฤกษ์)", name_ko: "크루아 압손 · 라차프룩 지점 (지난 여행 때 간 곳)",
-      cat: "태국 요리", rating: null, reviews: null, price: "฿฿", area: "톤부리 서쪽 · 숙소에서 직선 약 7.4km",
-      menu: "게살 오믈렛(카이찌여우 뿌), 노란 고추 게살볶음(뿌 팟 프릭 르엉)",
-      note: "지난 방콕 여행 사진 위치에서 약 30m 떨어진 지점이에요. 주소 309/1 Ratchaphruek Rd, Bang Waek, Phasi Charoen. 미쉐린 빕 구르망은 이 체인의 삼센(두씻) 지점에 붙어 있어요. 같은 맛을 숙소 근처에서 먹으려면 딘소 지점이 가까워요. 영업시간·휴무일은 가기 전에 확인하세요.",
-      kr: false, gmaps: "https://www.google.com/maps/search/?api=1&query=13.73121,100.45051" },
-    { city: "방콕", name: "Krua Apsorn · Dinso Rd (ครัวอัปษร ถนนดินสอ)", name_ko: "크루아 압손 · 딘소 지점",
-      cat: "태국 요리", rating: null, reviews: null, price: "฿฿", area: "민주기념탑 근처 · 숙소 약 1.5km · 카오산 약 600m",
-      menu: "게살 오믈렛(카이찌여우 뿌), 노란 고추 게살볶음(뿌 팟 프릭 르엉)",
-      note: "같은 체인의 구시가 지점(169 Dinso Rd)이에요. 저녁 먹고 걸어서 카오산으로 가기 좋아요. 삼센 지점(503-505 Samsen Rd, 숙소 약 2.4km)이 미쉐린 빕 구르망으로 올라 있어요. 1/1 공휴일엔 쉬는지, 일요일 휴무인지 미리 확인하세요.",
-      kr: false, gmaps: "https://www.google.com/maps/search/?api=1&query=13.75524,100.5015" }
+    {"city": "방콕", "name": "Krua Apsorn · Ratchaphruek (ครัวอัปษร ราชพฤกษ์)", "name_ko": "크루아 압손 · 라차프룩 지점 (지난 여행 때 간 곳)", "cat": "태국 요리", "rating": null, "reviews": null, "price": "฿฿", "area": "톤부리 서쪽 · 숙소에서 직선 약 7.4km", "menu": "게살 오믈렛(카이찌여우 뿌), 노란 고추 게살볶음(뿌 팟 프릭 르엉)", "note": "지난 방콕 여행 사진 위치에서 약 30m 떨어진 지점이에요. 주소 309/1 Ratchaphruek Rd, Bang Waek, Phasi Charoen. 미쉐린 빕 구르망은 이 체인의 삼센(두씻) 지점에 붙어 있어요. 같은 맛을 숙소 근처에서 먹으려면 딘소 지점이 가까워요. 영업시간·휴무일은 가기 전에 확인하세요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%B1%E0%B8%9B%E0%B8%A9%E0%B8%A3%20%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%9E%E0%B8%A4%E0%B8%81%E0%B8%A9%E0%B9%8C"},
+    {"city": "방콕", "name": "Raan Jay Fai (เจ๊ไฝ)", "name_ko": "쩨파이", "cat": "해산물", "rating": null, "reviews": null, "price": "฿฿฿", "area": "숙소 근처 · 마하차이 거리 · 약 1.1km", "menu": "게살 오믈렛, 드렁큰 누들, 똠얌", "note": "미쉐린 1스타(2026 목록, 2027 시상식 보도에도 이름이 있어요). 수~토 09:00~19:30, 일~화 휴무라 이번엔 12/31·1/1·1/2만 열어요. 현금만. 이름을 적고 몇 시간씩 기다리는 방식이에요. 게살 오믈렛 값은 800~1,500바트로 보도가 엇갈려요.", "kr": true, "gmaps": "https://www.google.com/maps/search/?api=1&query=Raan%20Jay%20Fai%20Bangkok"},
+    {"city": "방콕", "name": "Thipsamai Padthai Pratu Phi (ทิพย์สมัย)", "name_ko": "팁싸마이", "cat": "팟타이·볶음", "rating": null, "reviews": null, "price": "฿", "area": "숙소 근처 · 마하차이 거리 · 약 1.1km", "menu": "달걀로 싼 팟타이, 생오렌지주스", "note": "2026년 후기 기준 달걀 팟타이 150바트, 큰 주스 199바트. 영업시간이 출처마다 달라요(대부분 09:00~24:00, 화요일 휴무). 줄은 금방 줄어요. 2018년 빕 구르망이었고 지금 목록엔 없다는 보도가 있어요.", "kr": true, "gmaps": "https://www.google.com/maps/search/?api=1&query=Thipsamai%20Padthai%20Pratu%20Phi"},
+    {"city": "방콕", "name": "Mae Thum Padthai Kheng (แม่ทุมผัดไทยเข่ง)", "name_ko": "매툼 팟타이 켕", "cat": "팟타이·볶음", "rating": null, "reviews": null, "price": "฿", "area": "숙소 근처 · 시리퐁 거리 · 약 1.4km", "menu": "팟타이", "note": "2027 미쉐린 빕 구르망에 새로 올랐어요. 월~토 10:00~20:00(한 곳 기준). 아직 정보가 적어요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%9C%E0%B8%B1%E0%B8%94%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B9%80%E0%B8%82%E0%B9%88%E0%B8%87"},
+    {"city": "방콕", "name": "Guay Tiew Kua Gai Suanmali", "name_ko": "꾸어이띠어우 쿠아까이 쑤언말리", "cat": "팟타이·볶음", "rating": null, "reviews": null, "price": "฿", "area": "숙소 근처 · 루앙 거리(끌랑 병원 교차로) · 같은 동네", "menu": "숯불 웍에 볶은 넓은 쌀국수 + 닭고기·달걀", "note": "미쉐린 빕 구르망(연도 표기 없음). 저녁 장사로 보여요(16:00~22:00, 월~토 — 한 곳 기준이고 옆 가게와 섞였을 수 있어요). 노점이라 예약 없어요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=Guay%20Tiew%20Kua%20Gai%20Suanmali%20Bangkok"},
+    {"city": "방콕", "name": "Krua Apsorn · Dinso Rd (ครัวอัปษร ถนนดินสอ)", "name_ko": "크루아 압손 · 딘소 지점", "cat": "태국 요리", "rating": null, "reviews": null, "price": "฿฿", "area": "민주기념탑 근처 · 숙소 약 1.5km · 카오산 약 600m", "menu": "게살 오믈렛(카이찌여우 뿌), 노란 고추 게살볶음(뿌 팟 프릭 르엉)", "note": "지난번 간 체인의 구시가 지점(169 Dinso Rd)이에요. 저녁 먹고 걸어서 카오산으로 가기 좋아요. 영업시간은 '매일 10:30~20:30'과 '월~토 10:30~19:30'으로 출처가 엇갈려서, 일요일(1/3)과 1/1 공휴일엔 여는지 확인하세요. 미쉐린 빕 구르망은 삼센 지점(503-505 Samsen Rd, 일요일 휴무, 숙소 약 2.4km)에 붙어 있어요.", "kr": true, "gmaps": "https://www.google.com/maps/search/?api=1&query=Krua%20Apsorn%20Dinso%20Road"},
+    {"city": "방콕", "name": "Pad Thai Fai Ta Lu (ผัดไทยไฟทะลุ)", "name_ko": "팟타이 파이타루", "cat": "팟타이·볶음", "rating": null, "reviews": null, "price": "฿", "area": "민주기념탑 · 딘소 거리 · 숙소 약 1.5km", "menu": "숯불 돼지고기 팟타이, 통새우 팟타이", "note": "미쉐린 빕 구르망. 대략 10:00~24:00 매일이라 밤 카오산 가기 전후로 좋아요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=Pad%20Thai%20Fai%20Ta%20Lu"},
+    {"city": "방콕", "name": "Mont Nom Sod (มนต์นมสด)", "name_ko": "몬놈솟", "cat": "디저트", "rating": null, "reviews": null, "price": "฿", "area": "딘소 거리 · 숙소 약 1.5km", "menu": "판단·커스터드 찍어 먹는 토스트, 찐빵, 생우유", "note": "토스트 35바트 안팎. 오후부터 밤까지(대략 12:00~23:00, 출처마다 조금씩 달라요). 현금만. 19~21시가 붐비지만 금방 자리가 나요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=Mont%20Nom%20Sod%20Dinso"},
+    {"city": "방콕", "name": "K. Panich (ก.พานิช)", "name_ko": "꼬파닛", "cat": "디저트", "rating": null, "reviews": null, "price": "฿", "area": "타나오 거리 · 숙소 약 1.8km", "menu": "망고 찹쌀밥(125~140바트)", "note": "미쉐린 빕 구르망 2019~2026(2027은 확인 못 했어요). 07:00~18:00, 일요일 휴무라 1/3엔 닫아요. 현금만.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=K.%20Panich%20Tanao%20Road"},
+    {"city": "방콕", "name": "Methavalai Sorndaeng (เมธาวลัย ศรแดง)", "name_ko": "메타왈라이 썬댕", "cat": "태국 요리", "rating": null, "reviews": null, "price": "฿฿", "area": "민주기념탑 · 라차담넌 거리 · 숙소 약 2.1km", "menu": "정통 태국 요리 (에어컨 있는 식당)", "note": "미쉐린 등급은 출처마다 달라요(플레이트 / 1스타). 10:30~22:00 전후. 공휴일 휴무라는 정보가 있어서 1/1은 확인이 필요해요. 예약하고 편하게 앉아 먹기 좋은 곳이에요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=Methavalai%20Sorndaeng"},
+    {"city": "방콕", "name": "Roti-Mataba (โรตีมะตะบะ)", "name_ko": "로띠 마따바", "cat": "길거리·야식", "rating": null, "reviews": null, "price": "฿", "area": "파아팃 거리 · 숙소 약 2.4km", "menu": "커리 로띠, 마따바", "note": "할랄이라 술은 없어요. 대략 09:00~22:00. 카운트다운 A안(파아팃 방콕시 축제) 바로 근처예요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=Roti%20Mataba%20Phra%20Athit"},
+    {"city": "방콕", "name": "Nai Soie Beef Noodle (นายโสย)", "name_ko": "나이쏘이 소고기국수", "cat": "국수", "rating": null, "reviews": null, "price": "฿", "area": "파아팃 거리 · 숙소 약 2.5km", "menu": "소고기 쌀국수(150바트 안팎)", "note": "아침·점심 가게예요(대략 07:00~19:00). 밤엔 닫아요.", "kr": true, "gmaps": "https://www.google.com/maps/search/?api=1&query=Nai%20Soie%20Beef%20Noodle"},
+    {"city": "방콕", "name": "Mae Prapha Crispy Pancake (ขนมเบื้องแม่ประภา)", "name_ko": "매쁘라파 카놈브앙", "cat": "디저트", "rating": null, "reviews": null, "price": "฿", "area": "프라수멘 거리 · 카오산 근처 · 숙소 약 2.1km", "menu": "카놈브앙(바삭한 태국식 크레페)", "note": "2027 미쉐린 빕 구르망에 새로 올랐어요. 대략 09:00~18:00. 현금만.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=%E0%B8%82%E0%B8%99%E0%B8%A1%E0%B9%80%E0%B8%9A%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A0%E0%B8%B2%20%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B8%E0%B9%80%E0%B8%A1%E0%B8%A3%E0%B8%B8"},
+    {"city": "방콕", "name": "Madame Musur", "name_ko": "마담 무써", "cat": "태국 요리", "rating": null, "reviews": null, "price": "฿฿", "area": "람부뜨리 골목 · 카오산 근처 · 숙소 약 2.4km", "menu": "카오쏘이 등 북부 태국 요리, 칵테일", "note": "아침부터 밤까지 열어요(자정까지라는 정보는 오래됐을 수 있어요). 카오산보다 조용한 골목이에요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=Madame%20Musur%20Bangkok"},
+    {"city": "방콕", "name": "Tom Yum Kung (Khao San Rd)", "name_ko": "똠얌꿍 (카오산)", "cat": "길거리·야식", "rating": null, "reviews": null, "price": "฿฿", "area": "카오산 거리 · 숙소 약 1.7km", "menu": "똠얌꿍, 해산물 요리", "note": "11:00~02:00 안팎이라 밤 카오산 때 좋아요. 시끄럽고 활기찬 곳이에요. 근처 '똠얌꿍 방람푸' 노점(낮 장사)과는 다른 가게예요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=Tom%20Yum%20Kung%20Khao%20San%20Road"},
+    {"city": "방콕", "name": "Nai Mong Hoi Tod (นายหมงหอยทอด)", "name_ko": "나이몽 허이텃", "cat": "길거리·야식", "rating": null, "reviews": null, "price": "฿", "area": "야오와랏(차이나타운) · 숙소 약 1.4km", "menu": "바삭한 굴·홍합 전(허이텃)", "note": "2021·2022 빕 구르망(올해는 확인 못 했어요). 영업 요일·시간이 출처마다 크게 달라요. 현금만.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=Nai%20Mong%20Hoi%20Tod"},
+    {"city": "방콕", "name": "Nai Ek Roll Noodles (ก๋วยจั๊บนายเอ็ก)", "name_ko": "나이엑 롤 누들", "cat": "국수", "rating": null, "reviews": null, "price": "฿", "area": "야오와랏 · 숙소 약 1.6km", "menu": "꾸어이짭(돌돌 만 쌀국수, 후추 돼지 국물), 바삭한 삼겹살", "note": "08:00~24:00 매일. 에어컨 실내 자리가 있어요. 미쉐린 등급은 출처마다 달라요(빕 구르망 / 셀렉티드). 1인 80~120바트.", "kr": true, "gmaps": "https://www.google.com/maps/search/?api=1&query=Nai%20Ek%20Roll%20Noodles"},
+    {"city": "방콕", "name": "Guay Jub Ouan Pochana", "name_ko": "꾸어이짭 우안 포차나", "cat": "국수", "rating": null, "reviews": null, "price": "฿", "area": "야오와랏 · 숙소 약 1.6km", "menu": "꾸어이짭 + 바삭한 삼겹살", "note": "화~일 11:00 전후~자정, 월요일 휴무라 1/4엔 닫아요. 밤에 줄 서는 노점이에요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=Guay%20Jub%20Ouan%20Pochana"},
+    {"city": "방콕", "name": "T&K Seafood", "name_ko": "티앤케이 시푸드", "cat": "해산물", "rating": null, "reviews": null, "price": "฿฿", "area": "야오와랏 · 숙소 약 1.6km", "menu": "새우구이, 커리 게, 게살볶음밥, 꼬막", "note": "오후 늦게~02:00. 번호표를 받고 기다릴 수 있고, 늦으면 메뉴가 떨어져요. 싸진 않다는 후기가 있어요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=T%26K%20Seafood%20Yaowarat"}
   ]
 };
 
@@ -500,6 +509,22 @@ TRIP.guide = {
         "인파 속 소매치기 주의. 폰은 앞주머니, 현금은 나눠서",
         "통신이 몰려 연락이 안 될 수 있으니 만날 장소를 미리 정해 두기",
         "보조배터리, 물, 현금 소액"
+      ]}
+    ]},
+    { id: "massage", title: "마사지", sections: [
+      { h: "가격 감", body: "2026-12-13 웹 검색 요약 기준이에요. 카오산 일대 타이 마사지는 60분 250~350바트, 발 마사지는 200~300바트 안팎이에요. 동네 가게는 시간당 150~250바트도 있어요. 팁은 의무가 아니지만 50~100바트 정도 주는 경우가 많아요." },
+      { h: "후보", list: [
+        "왓 포 타이 마사지 — 태국 전통 마사지로 가장 유명한 곳. 공식 가격 30/60/120분 340/520/1,040바트, 08:00~19:30. 예약 없이 가서 15~30분 기다리는 게 보통이에요. 사원 밖 분원(Soi Phen Phat 1)은 사원 입장권이 필요 없어요",
+        "Shewa Spa (람부뜨리 골목) — 카오산보다 조용하고 깨끗하다는 평. 10:00~01:00이라 밤 카오산 뒤에 받기 좋아요. 숙소에서 약 1.9km",
+        "Pian Massage (카오산 거리) — 조사 사이트 기준 구글 4.4(리뷰 90개). 저녁엔 시끄러워요",
+        "Putthinan (민주기념탑 옆 골목) — 가격 정보가 엇갈려요(60분 300바트 / 800바트). 가기 전에 확인",
+        "Darawadee Spa (프린스 팰리스 호텔 안) — 09:00~18:00. 방이 좁다는 후기가 있지만 수영장 다음에 바로 받기 편해요. 가격은 프런트에서 확인",
+        "체인(헬스랜드·렛츠릴렉스)은 구시가에 지점이 없어요. 가장 가까운 헬스랜드는 강 건너 삔까오, 렛츠릴렉스는 아이콘시암 쪽이에요"
+      ]},
+      { h: "고르는 요령", list: [
+        "카오산 길가 마사지는 싸고 편하지만 시끄러워요. 조용하게 받으려면 람부뜨리 골목 쪽",
+        "인기 가게는 저녁·주말에 기다릴 수 있어요. 시간이 정해지면 미리 예약",
+        "시작 전에 가격표를 보고 시간·종류(타이 / 오일 / 발)를 정하기"
       ]}
     ]}
   ],
