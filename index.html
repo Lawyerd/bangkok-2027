@@ -214,6 +214,8 @@ const TRIP = {
       why: "비교는 홈 → 카운트다운 비교(주소 끝 #countdown, 친구에게 이 링크를 보내면 돼요). 추천은 파아팃 방콕시 축제(숙소에서 걸어서 돌아올 수 있고 카오산 바로 옆). 크루즈나 루프톱을 고르면 바로 예약해야 해요." },
     { id: "t-muay", rank: 7.5, type: "tour", title: "무에타이 체험 장소 정하기", when: "출발 전",
       why: "비교는 홈 → 무에타이 체험 비교(주소 끝 #muaythai). 추천은 짜런통 카오산(그룹 90분 600바트 안팎, 끝나고 마사지·카오산으로 이어짐). 예약 사이트 상품을 고르면 미리 예약하고, 체육관에 바로 가는 경우엔 전날 수업 시간만 확인하면 돼요." },
+    { id: "t-michelin", rank: 7.6, type: "tour", title: "미쉐린 한 끼 고르고 예약", when: "이번 주",
+      why: "가이드 → 방콕 → 미쉐린에 1인 15만원 안쪽 4곳을 모았어요. 추천은 사네짠 점심(1스타 태국 요리, 1인 약 8~13만원). 연말연시엔 자리가 빨리 차서 날짜를 정하면 바로 예약하는 게 좋아요." },
     { id: "t-friend", rank: 7.8, type: "flight", title: "친구 항공편 확인", when: "완료", done: true,
       why: "VZ851 12/31 16:20 수완나품 도착 · 1/5 18:40 FD3414 돈므앙 출발 (12/13 확인)." },
     { id: "t-plan", rank: 8, type: "tour", title: "1/1~1/4 제안 일정 확정", when: "출발 전",
@@ -327,6 +329,14 @@ const TRIP = {
   },
 
   // ── 맛집 (가이드 탭 하위 화면 · 비어 있으면 칩이 안 보임) ───
+  michelinMeta: { updated: "2026-12-13", note: "미쉐린 스타 식당 중 세금·봉사료(++ = 10% + 7%)까지 넣어 1인 15만원 안쪽인 곳만 골랐어요. 원화는 1바트 ≈ 43원(카드 수수료 감안)으로 어림했어요. 르 두(3,490바트++, 약 18만원), 아크손(4,150바트++), 숙소 근처 차이나타운의 포통(6,300바트++)은 예산을 넘어서 뺐어요. 12/31·1/1엔 값이 오른 특별 메뉴만 하는 곳이 많으니 1/2~1/4가 나아요. 반바지·슬리퍼는 피하세요." },
+  michelin: [
+    {"city": "방콕", "name": "Saneh Jaan (เสน่ห์จันทน์)", "name_ko": "사네짠", "rec": true, "stars": "1스타", "cat": "태국 · 점심 세트", "short": "8~13만", "unit": "1인 · 원", "price": "점심 세트 1,500~2,650바트++ (출처마다 달라요). 저녁 5코스는 3,250바트++라 15만원을 넘어요", "area": "랑수언 · 신톤 켐핀스키 호텔 · 숙소에서 직선 약 3.7km, 택시 20분", "hours": "점심 매일 11:30~14:00 (마지막 예약 13:30) · 저녁 18:00~22:00", "booking": "테이블체크 온라인 예약", "note": "미쉐린 가이드의 '방콕에서 가장 저렴한 스타 식당' 목록에 든 곳이에요. 전통 태국 요리를 코스로 내요. 점심이라 늦잠 → 조식 거르고 12시쯤 가는 날에 맞아요. 일요일 영업은 출처가 엇갈려서 1/3에 가려면 확인하세요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Saneh%20Jaan%20Sindhorn%20Kempinski%20Bangkok", "links": [{"t": "예약 (테이블체크)", "url": "https://www.tablecheck.com/en/saneh-jaan-bangkok/reserve"}, {"t": "미쉐린 가이드", "url": "https://guide.michelin.com/th/en/bangkok-region/bangkok/restaurant/saneh-jaan"}]},
+    {"city": "방콕", "name": "nahm", "name_ko": "남", "stars": "1스타", "cat": "태국 · 저녁 세트", "short": "6~13만", "unit": "1인 · 원 (세트에 따라)", "price": "카놈찐 세트 1,100바트++ · 보타니 세트 2,600바트++ (미쉐린 기준, 예약 사이트엔 3,200바트++로 나와 이 경우 약 16만원) · 헤리티지 코스 3,900바트++는 예산 넘음", "area": "사톤 · 코모 메트로폴리탄 호텔 · 숙소에서 직선 약 4.5km, 택시 25분 · MRT 룸피니", "hours": "매일 저녁 18:00~22:00 (2025년 5월부터 저녁만)", "booking": "호텔 홈페이지·전화·이메일", "note": "태국 요리로 오래 이름난 곳이에요. 저녁만 하니까 '저녁 맛집' 자리에 그대로 넣기 쉬워요. 세트 값이 출처마다 달라서 예약할 때 메뉴와 값을 꼭 물어보세요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=nahm%20COMO%20Metropolitan%20Bangkok", "links": [{"t": "호텔 식당 페이지", "url": "https://www.comohotels.com/thailand/como-metropolitan-bangkok/dining/nahm"}, {"t": "미쉐린 가이드", "url": "https://guide.michelin.com/th/en/bangkok-region/bangkok/restaurant/nahm"}]},
+    {"city": "방콕", "name": "Raan Jay Fai (เจ๊ไฝ)", "name_ko": "쩨파이", "stars": "1스타", "cat": "길거리 · 단품", "short": "4~9만", "unit": "1인 · 원", "price": "단품. 게살 오믈렛 800~1,500바트 (보도가 엇갈려요). 둘이 두세 접시면 1인 1,000~2,000바트 안팎", "area": "마하차이 거리 · 숙소 약 1.1km, 걸어서 15분", "hours": "수~토 09:00~19:30 · 일~화 휴무 (이번엔 12/31·1/1·1/2만)", "booking": "예약 없음. 아침에 가서 이름을 적고 몇 시간 뒤에 다시 와요", "note": "노점 중에 유일하게 별을 받은 곳이에요. 가장 싸고 숙소에서 가깝지만 기다리는 시간이 길어요. 현금만 받아요. 맛집 목록에도 있어요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Raan%20Jay%20Fai%20Bangkok", "links": []},
+    {"city": "방콕", "name": "Blue by Alain Ducasse", "name_ko": "블루 바이 알랭 뒤카스", "stars": "2스타 (2027 승급 보도)", "cat": "프랑스 · 점심 코스", "short": "13~15만", "unit": "1인 · 원 (예산 끝선)", "price": "점심 5코스 2,550~2,950바트++ (출처마다 달라요). 음료를 더하면 15만원을 넘을 수 있어요", "area": "아이콘시암 1층 · 강 건너 · 숙소에서 차로 25분 안팎", "hours": "점심·저녁 (요일은 예약할 때 확인)", "booking": "예약 필요", "note": "강을 내려다보는 프랑스 식당이에요. 2027 가이드에서 2스타로 올랐다는 보도가 있지만 1스타로 적은 곳도 있어서 확인이 필요해요. 태국 음식이 아니라는 점, 예산 끝선이라는 점을 감안하세요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Blue%20by%20Alain%20Ducasse%20ICONSIAM", "links": [{"t": "미쉐린 가이드", "url": "https://guide.michelin.com/my/en/bangkok-region/bangkok/restaurant/blue-by-alain-ducasse"}]}
+  ],
+
   massageMeta: { updated: "2026-12-13", note: "웹 검색 요약과 지도 데이터로 모았어요. 가격은 대부분 예약 사이트·안내 사이트 기준이라 들어가기 전에 가게 가격표를 보고 정하세요. 팁은 의무가 아니지만 50~100바트 정도 주는 경우가 많아요." },
   massage: [
     {"city": "방콕", "name": "Wat Pho Thai Traditional Massage", "name_ko": "왓 포 타이 마사지", "cat": "전통", "short": "520", "unit": "60분 · 바트", "price": "60분 520바트 · 30분 340바트 · 발 마사지도 같은 값", "area": "왓 포 사원 · 숙소 약 2.7km", "hours": "08:00~19:30 전후 (출처마다 달라요)", "note": "타이 마사지를 가르치는 왓 포 학교가 운영해요. 예약 없이 가서 15~30분 기다리는 게 보통이에요. 사원 안 마사지 정자는 사원 입장권(외국인 300바트)이 있어야 하고, 사원 밖 분원(타띠엔 시장 쪽 마하랏 거리)은 입장권 없이 받을 수 있어요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Wat%20Pho%20Thai%20Traditional%20Massage%20School"},
@@ -1038,6 +1048,10 @@ body.guide-all .gs .gs-head{cursor:default}
 .food-row.open .fr-body{display:block}
 .food-row .fr-body .btn{margin-top:12px}
 .kr{font-size:12px;color:var(--gold-ink);font-weight:500;margin-left:6px}
+/* 미쉐린 표시 — 맛집의 '한국인 추천'과 구분되는 테두리 태그 */
+.mich{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 6px;border:1px solid var(--line-2);border-radius:var(--r-tag,6px);font-size:11px;font-weight:500;color:var(--t1);vertical-align:2px;line-height:1.5}
+.mich .i{width:11px;height:11px}
+.dd-tags .mich{margin-left:0}
 .star{color:var(--gold)}
 
 /* ── 정보 ───────────────────────────────────────────────── */
@@ -1800,6 +1814,15 @@ function massageDetailHTML(m){
     <div style="margin-top:8px">${esc(m.note)}</div>
     <a class="btn" href="${esc(m.gmaps)}" target="_blank" rel="noopener">${svg('pin')}구글맵에서 열기</a>`;
 }
+function michelinDetailHTML(m){
+  const kv=(k,v)=>`<div class="kv"><div class="k">${k}</div><div class="v" style="font-weight:400;color:var(--t2)">${esc(v)}</div></div>`;
+  return `<div><b style="color:var(--t1);font-weight:500">${esc(m.name)}</b></div>
+    ${kv('등급','미쉐린 '+m.stars)}${kv('가격',m.price)}${kv('영업',m.hours)}${kv('예약',m.booking)}
+    <div style="margin-top:8px">${esc(m.note)}</div>
+    <div class="links" style="margin-top:12px">${(m.links||[]).map(l=>`<a class="linkbtn" href="${esc(l.url)}" target="_blank" rel="noopener">${svg('ext')}${esc(l.t)}</a>`).join('')}</div>
+    <a class="btn" href="${esc(m.gmaps)}" target="_blank" rel="noopener">${svg('pin')}구글맵에서 열기</a>`;
+}
+const michBadge = m => `<span class="mich">${svg('star')}${esc(String(m.stars).split(' ')[0])}</span>`;
 const foodRate = f => f.rating!=null?`<b><span class="star">★</span> ${f.rating.toFixed(1)}</b><small>리뷰 ${f.reviews!=null?f.reviews.toLocaleString('ko-KR'):''}</small>`:'<small>평점 미확인</small>';
 const PLACES = {
   food: { list:()=>TRIP.food||[], meta:()=>TRIP.foodMeta||{},
@@ -1808,7 +1831,11 @@ const PLACES = {
     kicker:f=>`${f.cat} · ${f.price||''}`, empty:'이 분류에는 아직 없어요.' },
   massage: { list:()=>TRIP.massage||[], meta:()=>TRIP.massageMeta||{},
     sub:m=>`${m.cat} · ${m.area}`, right:m=>(m.short?`<b class="mono">${esc(m.short)}</b>`:'')+`<small>${esc(m.unit||'')}</small>`, detail:massageDetailHTML,
-    badge:()=>'', tags:()=>'', kicker:m=>m.cat, empty:'이 분류에는 아직 없어요.' }
+    badge:()=>'', tags:()=>'', kicker:m=>m.cat, empty:'이 분류에는 아직 없어요.' },
+  michelin: { list:()=>TRIP.michelin||[], meta:()=>TRIP.michelinMeta||{},
+    sub:m=>`${m.cat} · ${m.area}`, right:m=>`<b class="mono">${esc(m.short)}</b><small>${esc(m.unit||'')}</small>`, detail:michelinDetailHTML,
+    badge:m=>michBadge(m)+(m.rec?'<span class="kr">추천</span>':''), tags:m=>michBadge(m)+(m.rec?'<span class="chip gold">추천</span>':''),
+    kicker:m=>m.cat, empty:'이 분류에는 아직 없어요.' }
 };
 function renderPlaces(root, city, kind){
   const K=PLACES[kind]; root.innerHTML='';
@@ -2045,7 +2072,7 @@ function renderGuide(){
   const c=g.cities.find(x=>x.id===city);
   const pc=c.foodCity||c.name;
   const has = kind => PLACES[kind].list().some(f=>f.city===pc);
-  const subs=[{id:'spots',name:'명소'}].concat(has('food')?[{id:'food',name:'맛집'}]:[]).concat(has('massage')?[{id:'massage',name:'마사지'}]:[]);
+  const subs=[{id:'spots',name:'명소'}].concat(has('food')?[{id:'food',name:'맛집'}]:[]).concat(has('michelin')?[{id:'michelin',name:'미쉐린'}]:[]).concat(has('massage')?[{id:'massage',name:'마사지'}]:[]);
   let sub=state['guide.sub']; if(!subs.some(s=>s.id===sub)) sub='spots';
   if(subs.length>1){
     const sb=el('<div class="gsub"></div>');
@@ -2053,7 +2080,7 @@ function renderGuide(){
     root.appendChild(sb);
   }
 
-  if(sub==='food'||sub==='massage'){ const box=el('<div></div>'); root.appendChild(box); renderPlaces(box, pc, sub); return; }
+  if(sub==='food'||sub==='massage'||sub==='michelin'){ const box=el('<div></div>'); root.appendChild(box); renderPlaces(box, pc, sub); return; }
   if(c.intro) root.appendChild(el('<div class="gcity guide-narrow">'+esc(c.intro)+'</div>'));
   const spots=g.spots.filter(s=>s.city===c.id);
   if(isDesk() && spots.length){ spotsDesktop(root, spots, c.id); return; }
