@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F2F4F6">
+<meta name="theme-color" content="#121213">
+<meta name="color-scheme" content="dark">
+<!-- 애플 기기는 시스템 글꼴(SF Pro · Apple SD Gothic Neo), 그 밖의 기기는 비슷하게 만든 Pretendard -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta name="robots" content="noindex">
 <title>방콕 여행</title>
 
@@ -19,6 +22,7 @@ const TRIP = {
   startDate: "2026-12-30",
   endDate:   "2027-01-05",
   departText: "2026년 12월 30일 수요일 21:25 · 대구공항 출발",
+  pass: { flight: "TW0105", from: "TAE", fromCity: "대구", to: "BKK", toCity: "방콕", dep: "21:25", arr: "01:30", depDate: "12.30", arrDate: "12.31" },
 
   // 도시 색상 (타임라인 구분)
   cities: {
@@ -116,9 +120,9 @@ const TRIP = {
       items: ["19:25 전후 대구공항 도착 (국제선 2시간 전)", "21:25 TW0105 출발 · 6시간 5분", "기내에서 자정을 넘깁니다"],
       tip: "호텔 체크인 날짜를 12/30으로 잡아 둬서 새벽에 도착해도 바로 방에 들어갈 수 있어요. 대구는 밤에 영하권일 수 있으니 겨울 외투는 출발 때만 입고 캐리어에 넣을 수 있는 것으로." },
 
-    { date: "2026-12-31", dow: "목", city: "방콕", label: "도착 · 새해 카운트다운",
+    { date: "2026-12-31", dow: "목", city: "방콕", label: "도착 · 새해 카운트다운", link: "countdown",
       stay: "방콕", stayFixed: true,
-      items: ["01:30 수완나품 도착 → 입국심사·짐 → 택시·Grab으로 호텔", "03시 전후 호텔 도착 → 잠", "늦은 아침(조식 포함) → 오후 수영장", "16:20 친구 수완나품 도착(VZ851) → 18:30~19:00 숙소 도착 예상", "숙소 근처에서 저녁", "밤 카운트다운 — 추천은 파아팃 방콕시 축제 (가이드 탭 → 배경지식 → 카운트다운)", "자정 넘어 카오산 → 걸어서 숙소"],
+      items: ["01:30 수완나품 도착 → 입국심사·짐 → 택시·Grab으로 호텔", "03시 전후 호텔 도착 → 잠", "늦은 아침(조식 포함) → 오후 수영장", "16:20 친구 수완나품 도착(VZ851) → 18:30~19:00 숙소 도착 예상", "숙소 근처에서 저녁", "밤 카운트다운 — 추천은 파아팃 방콕시 축제 (카운트다운 비교 화면)", "자정 넘어 카오산 → 걸어서 숙소"],
       tip: "12/31은 공휴일이고 저녁엔 도로가 많이 막혀요. 친구는 공항철도(ARL) 마까산역 → MRT 펫차부리역 환승 → 블루라인 왓망꼰역(숙소 도보 20분 남짓)으로 오는 방법도 있어요." },
 
     { date: "2027-01-01", dow: "금", city: "방콕", label: "쉬는 날 · 신정",
@@ -166,7 +170,7 @@ const TRIP = {
     { id: "t-cash", rank: 6, type: "post", title: "환전·트래블카드", when: "출발 전",
       why: "새벽 택시비용 바트 현금을 조금 들고 가면 편해요. 태국 ATM은 해외 카드 인출마다 200바트대 수수료가 붙어 한 번에 넉넉히 뽑는 게 낫습니다." },
     { id: "t-count", rank: 7, type: "tour", title: "카운트다운 장소 정하기", when: "이번 주",
-      why: "비교는 가이드 탭 → 배경지식 → 카운트다운. 추천은 파아팃 방콕시 축제(숙소에서 걸어서 돌아올 수 있고 카오산 바로 옆). 크루즈나 루프톱을 고르면 바로 예약해야 해요." },
+      why: "비교는 홈 → 카운트다운 비교(주소 끝 #countdown, 친구에게 이 링크를 보내면 돼요). 추천은 파아팃 방콕시 축제(숙소에서 걸어서 돌아올 수 있고 카오산 바로 옆). 크루즈나 루프톱을 고르면 바로 예약해야 해요." },
     { id: "t-muay", rank: 7.5, type: "tour", title: "무에타이 체험 체육관 정하기", when: "출발 전",
       why: "카오산 근처 체육관 1회 체험은 300~1,500바트 선이에요. 관람은 랏차담넌 스타디움(숙소와 가까움) — 경기 일정은 rajadamnern.com." },
     { id: "t-friend", rank: 7.8, type: "flight", title: "친구 항공편 확인", when: "완료", done: true,
@@ -192,10 +196,10 @@ const TRIP = {
   events: [
     { t: "방콕시 새해 축제 — 추천", when: "12/29~31", where: "산티차이쁘라깐 공원 · 프라수멘 요새 (파아팃, 카오산 옆)",
       d: "12/31엔 강 위 무대(태국 음악·오케스트라), 강 위 불꽃놀이, 파아팃 거리 야시장, 대형 스크린. 무료. 숙소에서 걸어서 돌아올 수 있어요. 불꽃 규모는 발표 전." },
-    { t: "어메이징 타일랜드 카운트다운 2027", when: "12/27~31", where: "아이콘시암 리버파크 (강 건너, 숙소에서 6km 안팎)",
+    { t: "어메이징 타일랜드 카운트다운 2027", when: "12/27~31", where: "아이콘시암 리버파크 (강 건너, 숙소에서 직선 3km · 차로 6km 안팎)",
       d: "관광청 공식 행사. 자정에 강 위 1,400m 불꽃놀이로 가장 커요. 무료지만 20시 전 자리 잡기 권장, 자정 뒤 귀가가 가장 어려워요." },
-    { t: "센트럴월드 방콕 카운트다운 2027", when: "12/31", where: "랏차쁘라송 (시내 중심, 숙소에서 5km 안팎)",
-      d: "도시 한복판 거리 카운트다운, 공연, 자정 불꽃놀이, 대형 스크린. 무료. 카오산과 반대 방향이고 귀가가 멀어요." },
+    { t: "센트럴월드 방콕 카운트다운 2027", when: "12/31", where: "랏차쁘라송 (시내 중심, 숙소에서 직선 2.7km · 걸어서 45분 안팎)",
+      d: "도시 한복판 거리 카운트다운, 공연, 자정 불꽃놀이, 대형 스크린. 무료. 카오산과 반대 방향이고, 차는 막히니 돌아올 땐 걷는 게 나아요." },
     { t: "카운트다운 디너 크루즈 (유료)", when: "12/31", where: "짜오프라야 강",
       d: "배 위에서 아이콘시암 불꽃을 편하게 봐요. 약 2,900~22,000바트, 지금 예약해야 하고 '자정' 상품인지 확인 필요." }
   ],
@@ -303,6 +307,93 @@ const TRIP = {
     {"city": "방콕", "name": "Nai Ek Roll Noodles (ก๋วยจั๊บนายเอ็ก)", "name_ko": "나이엑 롤 누들", "cat": "국수", "rating": null, "reviews": null, "price": "฿", "area": "야오와랏 · 숙소 약 1.6km", "menu": "꾸어이짭(돌돌 만 쌀국수, 후추 돼지 국물), 바삭한 삼겹살", "note": "08:00~24:00 매일. 에어컨 실내 자리가 있어요. 미쉐린 등급은 출처마다 달라요(빕 구르망 / 셀렉티드). 1인 80~120바트.", "kr": true, "gmaps": "https://www.google.com/maps/search/?api=1&query=Nai%20Ek%20Roll%20Noodles"},
     {"city": "방콕", "name": "Guay Jub Ouan Pochana", "name_ko": "꾸어이짭 우안 포차나", "cat": "국수", "rating": null, "reviews": null, "price": "฿", "area": "야오와랏 · 숙소 약 1.6km", "menu": "꾸어이짭 + 바삭한 삼겹살", "note": "화~일 11:00 전후~자정, 월요일 휴무라 1/4엔 닫아요. 밤에 줄 서는 노점이에요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=Guay%20Jub%20Ouan%20Pochana"},
     {"city": "방콕", "name": "T&K Seafood", "name_ko": "티앤케이 시푸드", "cat": "해산물", "rating": null, "reviews": null, "price": "฿฿", "area": "야오와랏 · 숙소 약 1.6km", "menu": "새우구이, 커리 게, 게살볶음밥, 꼬막", "note": "오후 늦게~02:00. 번호표를 받고 기다릴 수 있고, 늦으면 메뉴가 떨어져요. 싸진 않다는 후기가 있어요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=T%26K%20Seafood%20Yaowarat"}
+  ]
+};
+
+/* 카운트다운 비교 — 홈 → 카운트다운 비교 (#countdown). 친구와 같이 보려고 만든 화면.
+   videos: 유튜브 영상 id (지난해 영상들, 웹 검색으로 찾음). photos: 위키백과 문서 사진.
+   거리는 숙소(프린스 팰리스) 기준 직선거리. 2026-12-13 조사. */
+TRIP.countdown = {
+  updated: "2026-12-13",
+  intro: "12/31 밤에 어디서 새해를 맞을지 비교해요. 이 화면 링크를 친구에게 보내서 같이 고르면 돼요.",
+  conditions: "새벽 3시에 도착해서 피곤한 날이고, 친구는 18:30~19:00에 숙소에 와요. 숙소는 구시가 동쪽이라 BTS·MRT 역과 멀어요. 그래서 '가까운가'와 '자정 뒤 어떻게 돌아오나'를 가장 크게 봤어요.",
+  rows: [
+    { k: "distance", label: "숙소에서" },
+    { k: "back", label: "자정 뒤 귀가" },
+    { k: "cost", label: "비용" },
+    { k: "show", label: "볼거리" },
+    { k: "crowd", label: "인파" },
+    { k: "khaosan", label: "카오산까지" }
+  ],
+  options: [
+    { id: "A", name: "파아팃 방콕시 축제", place: "산티차이쁘라깐 공원 · 프라수멘 요새", rec: true,
+      when: "12/29~31 · 31일 밤 강 위 불꽃",
+      what: "방콕시(กทม.)가 여는 새해 축제예요. 태국 전통 의상 입기 행사, 강 위 무대 공연, 31일 밤 강 위 불꽃놀이, 파아팃 거리 야시장이 있어요.",
+      distance: "직선 2.4km · 걸어서 40분, 택시 10분(평소)", back: "걸어서 돌아올 수 있어요", cost: "무료",
+      show: "강 위 불꽃 (규모 미발표)", crowd: "중간 (추정)", khaosan: "바로 옆, 걸어서 5분",
+      good: "자정 뒤 바로 카오산으로 이어져요. 친구가 도착한 뒤 저녁을 먹고 가도 시간이 남아요.",
+      bad: "불꽃 규모가 발표되지 않았고 아이콘시암보다 작을 가능성이 커요.",
+      wiki: { lang: "en", title: "Phra Sumen Fort" },
+      videos: [ { id: "IGN2O3y9lgQ", t: "프라수멘 요새와 산티차이쁘라깐 공원 (평소 모습)" }, { id: "hCNFQ9R7jVA", t: "카오산 로드의 12/31 밤 (4K)" }, { id: "hGf2QRK67hk", t: "카오산 카운트다운 2026" } ],
+      links: [
+        { t: "태국 뉴스 검색 — 방콕시 새해 축제 2570", url: "https://www.google.com/search?q=%E0%B8%AA%E0%B8%A7%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%99%E0%B8%95%E0%B8%B4%E0%B8%8A%E0%B8%B1%E0%B8%A2%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3+%E0%B8%9B%E0%B8%B5%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88+2570" },
+        { t: "유튜브에서 더 보기", url: "https://www.youtube.com/results?search_query=Khao+San+Road+New+Year+countdown" }
+      ] },
+    { id: "B", name: "아이콘시암 리버파크", place: "어메이징 타일랜드 카운트다운 2027 (관광청 공식)",
+      when: "12/27~31 · 자정 불꽃",
+      what: "관광청과 아이콘시암이 여는 공식 행사예요. 공연 200팀 이상, 자정에 강을 따라 1,400m 불꽃놀이와 드론쇼가 있어요.",
+      distance: "강 건너 남쪽 · 직선 3km, 차로 6km 안팎", back: "가장 어려워요. Grab 요금이 뛰고, 연장 운행하는 지하철도 숙소 근처엔 안 와요", cost: "무료",
+      show: "방콕에서 가장 큰 불꽃 (강 위 1,400m)", crowd: "가장 많아요", khaosan: "차로 20분 이상, 그날은 더 걸려요",
+      good: "방콕에서 가장 큰 불꽃놀이를 정면에서 봐요.",
+      bad: "좋은 자리는 20시 전에 가야 해서 친구 도착 시간과 빠듯해요. 인파가 가장 많아요.",
+      wiki: { lang: "en", title: "Iconsiam" },
+      videos: [ { id: "4ASS4eyLpis", t: "아이콘시암 카운트다운 2026 불꽃놀이" }, { id: "5pLWnAB5oVA", t: "아이콘시암 위 2026 새해 불꽃" }, { id: "zDduXUNO8nA", t: "2024 새해 불꽃 · 짜오프라야 강 (4K)" } ],
+      links: [
+        { t: "관광청 발표 (TAT News)", url: "https://www.tatnews.org/2026/11/tat-and-iconsiam-unveil-amazing-thailand-countdown-2027-in-bangkok/" },
+        { t: "The Nation 기사", url: "https://www.nationthailand.com/thailand/bangkok/40073564" }
+      ] },
+    { id: "C", name: "센트럴월드", place: "centralwOrld Bangkok Countdown 2027 · 랏차쁘라송",
+      when: "12/31 · 자정 불꽃 · 21~30일 무료 공연",
+      what: "도시 한복판 거리 카운트다운이에요. 콘서트, 자정 불꽃놀이와 컨페티, 대형 스크린이 있어요. 주최 측은 수십만 명이 온다고 해요.",
+      distance: "동쪽 · 직선 2.7km, 걸어서 45분 안팎", back: "Grab 대란. 걸어서 45분이 오히려 확실해요(BTS·MRT는 숙소 쪽으로 안 가요)", cost: "무료",
+      show: "불꽃 · 콘서트 · 컨페티", crowd: "아주 많아요 (수십만 명)", khaosan: "반대 방향, 차로 20분 이상",
+      good: "가장 '도시다운' 카운트다운이에요. 쇼핑몰이 바로 옆이라 화장실·먹을 곳이 많아요.",
+      bad: "카오산과 반대 방향이라 자정 뒤 카오산으로 이어가기 어려워요.",
+      wiki: { lang: "en", title: "CentralWorld" },
+      videos: [ { id: "DsXVf00dU1g", t: "센트럴월드 카운트다운 2026 · 불꽃과 드론쇼 (4K)" }, { id: "oPyV156Hm1M", t: "센트럴월드 카운트다운 2026 현장" } ],
+      links: [
+        { t: "Khaosod English 기사", url: "https://www.khaosodenglish.com/life/events/2026/12/01/inside-centralworlds-600-million-baht-new-year-countdown-plan/" },
+        { t: "보도자료 (Thailand Business News)", url: "https://www.thailand-business-news.com/pr-news/centralworld-bangkok-countdown-2027-experience-the-magic-of-new-years-eve-at-the-times-square-of-asia" }
+      ] },
+    { id: "D", name: "카운트다운 디너 크루즈", place: "짜오프라야 강 · 업체별 부두 출발",
+      when: "12/31 저녁 ~ 자정 넘어",
+      what: "저녁 식사가 포함된 배에서 강 위로 아이콘시암 불꽃을 봐요. 업체마다 출발 부두와 시간이 달라요.",
+      distance: "부두마다 달라요 (아이콘시암·리버시티 쪽은 직선 3km 안팎)", back: "내린 부두에서 택시·Grab. 자정 뒤라 기다릴 수 있어요", cost: "약 2,900~22,000바트 (업체·등급별)",
+      show: "아이콘시암 불꽃을 강 위에서", crowd: "적어요 (배 위)", khaosan: "내린 뒤 택시",
+      good: "인파 없이 가장 편하게 큰 불꽃을 봐요.",
+      bad: "지금 예약해야 해요. 일반 저녁 크루즈는 자정 전에 끝나니 '자정 카운트다운' 상품인지 확인하고, 승선 시간이 친구 도착과 맞는지 봐야 해요.",
+      wiki: { lang: "en", title: "Chao Phraya River" },
+      videos: [ { id: "CmHZlEZuXdo", t: "로열 프린세스·플래닛 크루즈 카운트다운 2025" }, { id: "od4CLXXghBw", t: "그랜드 펄 크루즈 새해 전야 2024" }, { id: "FoevXGDhBZI", t: "배 위에서 본 짜오프라야 강 카운트다운" } ],
+      links: [
+        { t: "유튜브에서 더 보기", url: "https://www.youtube.com/results?search_query=Chao+Phraya+countdown+dinner+cruise" }
+      ] },
+    { id: "E", name: "강 전망 루프톱 바", place: "호텔 루프톱 · 업소별",
+      when: "12/31 · 패키지 판매",
+      what: "강이 보이는 루프톱에서 불꽃을 봐요. 12/31엔 입장 대신 패키지로 팔아요.",
+      distance: "업소마다 달라요", back: "업소 위치에 따라 달라요", cost: "비싸요 (패키지)",
+      show: "건물 방향에 따라 불꽃이 가려질 수 있어요", crowd: "적어요", khaosan: "업소마다 달라요",
+      good: "조용하고 편하게 내려다봐요.",
+      bad: "비싸고 예약이 필수예요. 어느 불꽃이 보이는지 미리 확인해야 해요.",
+      videos: [],
+      links: [
+        { t: "유튜브에서 보기 — 방콕 루프톱 새해 불꽃", url: "https://www.youtube.com/results?search_query=Bangkok+rooftop+bar+new+year+fireworks" }
+      ] }
+  ],
+  common: [
+    "인파 속 소매치기 주의. 폰은 앞주머니, 현금은 나눠서",
+    "통신이 몰려 연락이 안 될 수 있으니 만날 장소를 미리 정해 두기",
+    "보조배터리, 물, 현금 소액",
+    "BTS·MRT 연장 운행이 발표되면 이 화면에 반영할게요"
   ]
 };
 
@@ -473,44 +564,6 @@ TRIP.guide = {
       ], body: "관공서·은행은 쉬지만 쇼핑몰·식당·관광지는 대부분 열어요. 왕궁처럼 왕실과 관련된 곳은 행사로 닫을 수 있으니 전날 확인하세요." },
       { h: "자정 이후 돌아오기", body: "자정 직후엔 BTS·MRT·Grab이 한꺼번에 몰리고 Grab 요금도 크게 올라요. 작년(2025→2026)엔 BTS·MRT가 새벽 2시까지 연장 운행했고, 올해 발표는 아직이에요. 숙소는 역에서 멀어서 걸어서 돌아올 수 있는 곳을 고르는 게 가장 확실합니다." }
     ]},
-    { id: "countdown", title: "카운트다운", sections: [
-      { h: "이번 12/31의 조건", body: "새벽 3시에 도착해서 피곤한 날이고, 친구는 18:30~19:00에 숙소에 와요. 숙소는 구시가 동쪽이라 BTS·MRT 역과 멀어요. 그래서 '가까운가'와 '자정 뒤 어떻게 돌아오나'를 가장 크게 봤어요." },
-      { h: "A. 파아팃 방콕시 축제 — 추천", list: [
-        "무엇: 방콕시가 12/29~31 산티차이쁘라깐 공원·프라수멘 요새에서 여는 축제. 12/31엔 강 위 무대(태국 음악·오케스트라), 강 위 불꽃놀이, 파아팃 거리 야시장, 대형 스크린",
-        "숙소에서: 카오산 바로 옆. 걸어서 40~50분, 택시 10분 안팎(평소 기준)",
-        "귀가: 걸어서 돌아올 수 있어요. 교통 대란과 상관없음",
-        "비용: 무료",
-        "맞는 점: 자정 뒤 바로 카오산 파티로 이어져요. 친구 도착 후 저녁 먹고 나서도 시간이 남아요",
-        "걸리는 점: 불꽃 규모는 발표되지 않았고 아이콘시암보다는 작을 가능성이 커요"
-      ]},
-      { h: "B. 아이콘시암 리버파크 — 가장 큰 불꽃", list: [
-        "무엇: 관광청 공식 '어메이징 타일랜드 카운트다운 2027'(12/27~31). 공연진 200명 이상, 자정에 강 위 1,400m 불꽃놀이",
-        "숙소에서: 강 건너 남쪽 6km 안팎",
-        "귀가: 가장 어려워요. Grab 요금 급등, 연장 운행하는 지하철도 숙소 근처까지는 안 와요",
-        "비용: 무료",
-        "맞는 점: 방콕에서 제일 큰 불꽃놀이",
-        "걸리는 점: 좋은 자리는 20시 전 도착 권장 — 친구 도착 시간과 빠듯해요. 인파가 가장 많아요"
-      ]},
-      { h: "C. 센트럴월드 — 도시 한복판", list: [
-        "무엇: 대형 거리 카운트다운, 공연, 자정 불꽃놀이(색이 바뀌는 불꽃), 랏차쁘라송 일대 대형 스크린",
-        "숙소에서: 동쪽 5km 안팎. 숙소 옆 운하 보트는 밤엔 안 다녀요",
-        "귀가: Grab 대란. BTS 칫롬역이 가깝지만 숙소 쪽으로 가는 노선이 없어요",
-        "비용: 무료",
-        "걸리는 점: 카오산과 반대 방향이고 귀가가 멀어요"
-      ]},
-      { h: "D. 카운트다운 디너 크루즈 — 편하게 큰 불꽃", list: [
-        "무엇: 저녁 식사가 포함된 배에서 강 위로 아이콘시암 불꽃을 봐요",
-        "비용: 약 2,900~22,000바트 (업체·등급별)",
-        "맞는 점: 인파 없이 가장 편하게 큰 불꽃을 봐요",
-        "걸리는 점: 지금 예약해야 하고, 일반 저녁 크루즈는 자정 전에 끝나니 '자정 카운트다운' 상품인지 확인. 승선 시간이 친구 도착과 맞는지, 내린 뒤 귀가 방법도 봐야 해요"
-      ]},
-      { h: "E. 루프톱 바", body: "강 전망 루프톱은 12/31에 입장 대신 패키지로 팔고, 비싸고 예약이 필수예요. 건물 방향에 따라 불꽃이 가려질 수 있어요." },
-      { h: "공통 팁", list: [
-        "인파 속 소매치기 주의. 폰은 앞주머니, 현금은 나눠서",
-        "통신이 몰려 연락이 안 될 수 있으니 만날 장소를 미리 정해 두기",
-        "보조배터리, 물, 현금 소액"
-      ]}
-    ]},
     { id: "massage", title: "마사지", sections: [
       { h: "가격 감", body: "2026-12-13 웹 검색 요약 기준이에요. 카오산 일대 타이 마사지는 60분 250~350바트, 발 마사지는 200~300바트 안팎이에요. 동네 가게는 시간당 150~250바트도 있어요. 팁은 의무가 아니지만 50~100바트 정도 주는 경우가 많아요." },
       { h: "후보", list: [
@@ -553,143 +606,273 @@ TRIP.guide = {
 </script>
 
 <style>
-/* ── Design tokens (Toss 계열) ───────────────────────────── */
+/* ── Design tokens ───────────────────────────────────────────
+   방향: 방콕의 밤. 화면 바탕은 무채색 흑연(graphite), 색은 하나 — 사원 금빛.
+   금빛은 D-day 숫자, 오늘·선택, 추천에만 씁니다.
+   레이아웃·간격은 4px 단위. unslop(@heydamir, CC BY 4.0) 기준을 참고했어요. */
 :root{
-  --bg:#F2F4F6; --card:#FFFFFF; --card-sub:#F9FAFB;
-  --t1:#191F28; --t2:#4E5968; --t3:#8B95A1; --t4:#B0B8C1;
-  --line:#E5E8EB; --line-strong:#D1D6DB;
-  --blue:#3182F6; --blue-bg:#E8F3FF;
-  --red:#F04452;  --red-bg:#FFEBEE;
-  --green:#00B26D;--green-bg:#E5F8F0;
-  --orange:#FF8A00;--orange-bg:#FFF3E0;
-  --purple:#8B5CF6;--purple-bg:#F1ECFE;
-  --shadow:0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
-  --r-lg:20px; --r-md:14px; --r-sm:8px;
-  --safe-b: env(safe-area-inset-bottom, 0px);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#101114; --card:#1B1D22; --card-sub:#232630;
-    --t1:#EDEFF3; --t2:#B0B8C1; --t3:#8B95A1; --t4:#6B7684;
-    --line:#2A2E37; --line-strong:#3A3F4A;
-    --blue-bg:#152742; --red-bg:#3A1A20; --green-bg:#0E2B22; --orange-bg:#3A2A12; --purple-bg:#261C3F;
-    --shadow:none;
-  }
+  color-scheme: dark;
+  --deep:#0e0e0f; --bg:#121213; --card:#19191b; --raised:#222224; --raised-2:#2a2a2d;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b; --t4:#5f5f65;
+  --line:rgba(237,237,237,.08); --line-2:rgba(237,237,237,.14);
+  --gold:#e3b25a; --gold-ink:#f0c879; --gold-dim:rgba(227,178,90,.14);
+  --pos:#4cc38a; --neg:#e5484d;
+  --r-card:16px; --r-ctl:10px; --r-tag:6px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Segoe UI","Malgun Gothic",sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --side:248px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg); color:var(--t1);
-  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased; letter-spacing:-.02em;
-  font-size:15px; line-height:1.5;
+  font-family:var(--sans); font-size:15px; line-height:1.6; letter-spacing:0;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  word-break:keep-all; overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
 }
-.app{max-width:460px;margin:0 auto;padding:0 16px calc(112px + var(--safe-b));}
+h1,h2,h3,h4{text-wrap:balance}
+button{font-family:inherit;color:inherit}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:0}
+.hidden{display:none!important}
+.muted{font-size:13px;color:var(--t3);line-height:1.6}
 
-/* ── Header ─────────────────────────────────────────────── */
-header{padding:28px 4px 12px}
-header .eyebrow{font-size:13px;color:var(--t3);font-weight:600}
-header h1{margin:2px 0 0;font-size:26px;font-weight:800;letter-spacing:-.04em}
+/* ── Shell ──────────────────────────────────────────────── */
+.app{max-width:600px;margin:0 auto;padding:0 16px calc(96px + var(--safe-b))}
+.side{display:none}
+header.top{padding:32px 4px 8px}
+header.top .back{display:inline-flex;align-items:center;gap:4px;margin:0 0 12px -6px;padding:4px 8px 4px 4px;border:none;background:none;color:var(--t2);font-size:15px;cursor:pointer;border-radius:8px;transition:color 120ms var(--ease)}
+header.top .back:hover{color:var(--t1)}
+header.top .back svg{width:18px;height:18px}
+header.top .eyebrow{font-size:13px;color:var(--t3)}
+header.top h1{margin:4px 0 0;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
 
-/* ── Card / ListRow ─────────────────────────────────────── */
-.card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+/* ── 탭 바 (모바일) ─────────────────────────────────────── */
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:var(--deep);border-top:1px solid var(--line);padding:4px 4px calc(4px + var(--safe-b))}
+nav.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;border:none;background:none;color:var(--t3);font-size:11px;font-weight:500;cursor:pointer;transition:color 120ms var(--ease)}
+nav.tabbar button svg{width:22px;height:22px}
+nav.tabbar button.on{color:var(--t1)}
+
+/* ── 아이콘 (선 아이콘 한 벌, 1.5 stroke) ─────────────────── */
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ic{width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--t3)}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── Section / Card ─────────────────────────────────────── */
+.blk{min-width:0}
+.sec-title{font-size:17px;font-weight:600;margin:32px 4px 12px;line-height:1.3}
+.sec-title .sub{font-weight:400;color:var(--t3);font-size:13px;margin-left:8px}
+.sec-desc{font-size:13px;color:var(--t3);margin:-4px 4px 12px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:12px;overflow:hidden}
 .card-pad{padding:20px}
-.sec-title{font-size:19px;font-weight:800;margin:24px 4px 10px;letter-spacing:-.03em}
-.sec-desc{font-size:13px;color:var(--t3);margin:-6px 4px 10px}
+.note{padding:16px 20px;background:var(--raised);font-size:13px;color:var(--t2);line-height:1.6;border-top:1px solid var(--line)}
+.card > .note:first-child{border-top:none}
 
-.row{display:flex;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;border-top:1px solid var(--line)}
 .row:first-child{border-top:none}
 .row .rt{flex:1;min-width:0}
-.row .rt b{display:block;font-size:16px;font-weight:600;letter-spacing:-.03em}
-.row .rt small{display:block;font-size:13px;color:var(--t3);margin-top:2px;line-height:1.45}
-.row .rv{font-size:14px;color:var(--t2);font-weight:600;white-space:nowrap}
+.row .rt b{display:block;font-size:15px;font-weight:500;line-height:1.4}
+.row .rt small{display:block;font-size:13px;color:var(--t3);margin-top:2px;line-height:1.5}
+.row .rv{font-size:13px;color:var(--t2);white-space:nowrap;font-family:var(--mono)}
 
-.kv{display:flex;gap:12px;padding:7px 0;font-size:14.5px;align-items:flex-start}
-.kv .k{width:62px;flex:none;color:var(--t3);font-weight:500}
-.kv .v{flex:1;color:var(--t1);font-weight:600;word-break:break-word}
-.kv .v.warn{color:var(--red)}
+.kv{display:flex;gap:12px;padding:6px 0;font-size:14px;align-items:flex-start}
+.kv .k{width:64px;flex:none;color:var(--t3)}
+.kv .v{flex:1;color:var(--t1);font-weight:500}
+.kv .v.warn{color:var(--gold-ink)}
 
-/* ── Type icon (Toss style: 둥근 사각 바탕 + 단색 픽토그램) ── */
-.ic{width:40px;height:40px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--card-sub);color:var(--t3)}
-.ic svg{width:22px;height:22px;fill:currentColor}
-.ic.flight{background:var(--blue-bg);color:var(--blue)}
-.ic.seat{background:var(--blue-bg);color:var(--blue)}
-.ic.train{background:var(--green-bg);color:var(--green)}
-.ic.tour{background:var(--green-bg);color:var(--green)}
-.ic.stay{background:var(--orange-bg);color:var(--orange)}
-.ic.ticket{background:var(--purple-bg);color:var(--purple)}
-.ic.sm{width:34px;height:34px;border-radius:11px}
-.ic.sm svg{width:19px;height:19px}
+/* ── Tag (조용한 표시) ──────────────────────────────────── */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;line-height:1.5;padding:1px 8px;border-radius:var(--r-tag);border:1px solid var(--line-2);background:none;color:var(--t2);white-space:nowrap}
+.chip.green{color:var(--pos);border-color:rgba(76,195,138,.28)}
+.chip.red{color:var(--neg);border-color:rgba(229,72,77,.32)}
+.chip.orange,.chip.gold{color:var(--gold-ink);border-color:rgba(227,178,90,.32)}
+.chip.blue{color:var(--t2)}
+.chip.dday{font-family:var(--mono);color:var(--t3)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--t4);flex:none}
+.dot.red{background:var(--neg)} .dot.green{background:var(--pos)} .dot.gold{background:var(--gold)}
 
-/* ── Collapsible booking card ─────────────────────────── */
-.bk .bk-head{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer}
-.bk .bk-head .bt{flex:1;min-width:0}
-.bk .bk-head .bt b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.03em}
-.bk .bk-head .bt small{display:block;font-size:13px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bk .bk-head .chev{width:20px;height:20px;flex:none;color:var(--t4);transition:transform .18s}
-.bk .bk-head .chev svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.bk.open .bk-head .chev{transform:rotate(180deg)}
-.bk .bk-body{display:none;border-top:1px solid var(--line)}
-.bk.open .bk-body{display:block}
-.bk .bk-body .card-pad{padding-top:14px}
+/* ── Buttons / Segments ─────────────────────────────────── */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:10px 16px;border-radius:var(--r-ctl);background:var(--raised);border:1px solid var(--line);color:var(--t1);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:background-color 120ms var(--ease),transform 120ms var(--ease)}
+.btn:hover{background:var(--raised-2)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--t1);color:#141415;border-color:transparent}
+.btn.primary:hover{background:#fff}
+.btn .i{width:16px;height:16px}
+.btn-row{display:flex;gap:8px;padding:0 20px 20px}
+.fchips,.gsub{display:flex;gap:4px;overflow-x:auto;padding:0 4px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gsub{flex-wrap:wrap}
+.fchips::-webkit-scrollbar{display:none}
+.fchips .fc,.gsub .fc{flex:none;font-size:13px;font-weight:500;padding:6px 12px;border-radius:8px;background:none;color:var(--t2);border:1px solid var(--line);cursor:pointer;transition:background-color 120ms var(--ease),color 120ms var(--ease)}
+.fchips .fc:hover,.gsub .fc:hover{color:var(--t1)}
+.fchips .fc.on,.gsub .fc.on{background:var(--raised);color:var(--t1);border-color:var(--line-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* ── Todo row (expandable) ─────────────────────────────── */
+/* ── 홈: 탑승권 ─────────────────────────────────────────── */
+.pass{display:flex;flex-direction:column;background:linear-gradient(180deg,#212124,#1b1b1d);position:relative}
+.pass-main{padding:20px 20px 16px}
+.pass-lab{font-size:13px;color:var(--t2)}
+.pass-num{font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-.03em;color:var(--gold-ink);margin-top:4px;font-variant-numeric:tabular-nums}
+.pass-sub{font-size:14px;color:var(--t2);margin-top:8px}
+.pass-cut{position:relative;height:0;border-top:1px dashed var(--line-2);margin:0 16px}
+.pass-cut::before,.pass-cut::after{content:"";position:absolute;top:-10px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line-2)}
+.pass-cut::before{left:-27px} .pass-cut::after{right:-27px}
+.pass-stub{padding:16px 20px 20px}
+.pass-route{display:flex;align-items:center;gap:12px}
+.pass-route .ap b{display:block;font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:.02em;line-height:1.1}
+.pass-route .ap small{display:block;font-size:12px;color:var(--t3);margin-top:4px}
+.pass-route .ap.r{text-align:right}
+.pass-route .fl{flex:1;display:flex;align-items:center;gap:8px;color:var(--t3)}
+.pass-route .fl::before,.pass-route .fl::after{content:"";flex:1;border-top:1px dashed var(--line-2)}
+.pass-route .fl svg{width:18px;height:18px}
+.pass-meta{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:12px;color:var(--t3)}
+.pass-meta span b{display:block;color:var(--t1);font-family:var(--mono);font-weight:500;font-size:13px;margin-top:2px}
+.trip{padding:20px;border-top:1px solid var(--line)}
+.trip-days{display:grid;grid-template-columns:repeat(7,1fr);position:relative}
+.trip-days::before{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:5px;border-top:1px solid var(--line-2)}
+.trip-days .td-d{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.trip-days .td-d i{width:11px;height:11px;border-radius:50%;background:var(--card);border:1px solid var(--t4)}
+.trip-days .td-d.past i{background:var(--t4)}
+.trip-days .td-d.now i{background:var(--gold);border-color:var(--gold)}
+.trip-days .td-d.next i{border-color:var(--gold)}
+.trip-days .td-d span{font-family:var(--mono);font-size:11px;color:var(--t3)}
+.trip-days .td-d.now span{color:var(--gold-ink)}
+.prep{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13px;color:var(--t2)}
+.prep .bar{flex:1;height:4px;border-radius:2px;background:var(--raised-2);overflow:hidden}
+.prep .bar i{display:block;height:100%;background:var(--t1);border-radius:2px}
+.prep .mono{color:var(--t3)}
+
+/* 카운트다운 바로가기 카드 */
+.cd-teaser{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;transition:background-color 120ms var(--ease)}
+.cd-teaser:hover{background:var(--raised)}
+.cd-teaser .rt{flex:1;min-width:0}
+.cd-teaser .rt b{display:block;font-size:15px;font-weight:600}
+.cd-teaser .rt small{display:block;font-size:13px;color:var(--t3);margin-top:2px}
+.cd-teaser .go{color:var(--t3);display:flex}
+.cd-teaser > .i{width:20px;height:20px;color:var(--t2)}
+
+/* ── 할 일 / 체크 ───────────────────────────────────────── */
 .td{border-top:1px solid var(--line)}
 .td:first-child{border-top:none}
-.td .td-head{display:flex;align-items:center;gap:12px;padding:13px 20px;cursor:pointer}
+.td .td-head{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;cursor:pointer}
 .td .td-head .tt{flex:1;min-width:0}
-.td .td-head .tt b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.03em}
-.td .td-head .tt small{display:block;font-size:12.5px;color:var(--t3);margin-top:2px}
+.td .td-head .tt b{display:block;font-size:15px;font-weight:500;line-height:1.4}
+.td .td-head .tt small{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:13px;color:var(--t3);margin-top:2px}
 .td.done .td-head .tt b{color:var(--t4);text-decoration:line-through}
-.td.done .ic{background:var(--card-sub);color:var(--t4)}
-.td .box{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid var(--line-strong);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.td .box svg{opacity:0;width:12px;height:12px}
-.td.done .box{background:var(--blue);border-color:var(--blue)}
-.td.done .box svg{opacity:1}
-.td .td-body{display:none;padding:0 20px 14px 72px;font-size:13.5px;color:var(--t2);line-height:1.55}
+.td.done .ic{color:var(--t4)}
+.td .td-body{display:none;padding:0 16px 16px 52px;font-size:13px;color:var(--t2);line-height:1.6}
 .td.open .td-body{display:block}
+.box{width:20px;height:20px;flex:none;border-radius:6px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#141415;transition:background-color 120ms var(--ease),border-color 120ms var(--ease)}
+.box svg{opacity:0;width:12px;height:12px}
+.td.done .box,.chk.on .box{background:var(--t1);border-color:var(--t1)}
+.td.done .box svg,.chk.on .box svg{opacity:1}
+.chk{display:flex;gap:12px;padding:12px 16px;min-height:48px;border-top:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.chk:first-child{border-top:none}
+.chk .box{margin-top:2px}
+.chk .ic{margin-top:-1px}
+.chk .ct{flex:1;min-width:0}
+.chk .ct b{font-size:15px;font-weight:500;display:block;line-height:1.4}
+.chk.on .ct b{color:var(--t4);text-decoration:line-through}
+.chk .ct small{display:block;font-size:13px;color:var(--t3);margin-top:2px;line-height:1.5}
 
+/* ── 예약 카드 ──────────────────────────────────────────── */
+.bk .bk-head{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer}
+.bk .bk-head .bt{flex:1;min-width:0}
+.bk .bk-head .bt b{display:block;font-size:15px;font-weight:600}
+.bk .bk-head .bt small{display:block;font-size:13px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{display:flex;color:var(--t3);transition:transform 160ms var(--ease)}
+.chev svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bk.open .chev{transform:rotate(180deg)}
+.bk .bk-body{display:none;border-top:1px solid var(--line)}
+.bk.open .bk-body{display:block}
+.bk .bk-body .card-pad{padding-top:16px}
+.copy{border:none;background:none;color:var(--t3);cursor:pointer;padding:0 4px;font-size:12px;text-decoration:underline;text-underline-offset:2px}
 
-/* ── Guide tab ──────────────────────────────────────────── */
-.gsub{display:flex;gap:6px;padding:0 4px 12px;flex-wrap:wrap}
-.gsub .fc{font-size:13px;padding:7px 12px;margin:0}
-.gcity{font-size:14px;color:var(--t2);line-height:1.65;padding:0 4px 12px}
+/* ── 일정 ───────────────────────────────────────────────── */
+.day{position:relative;padding:16px 16px 16px 44px;border-top:1px solid var(--line);cursor:pointer}
+.day:first-child{border-top:none}
+.day::before{content:"";position:absolute;left:21px;top:0;bottom:0;border-left:1px solid var(--line-2)}
+.day:first-child::before{top:24px}
+.day:last-child::before{bottom:auto;height:24px}
+.day .tdot{position:absolute;left:16px;top:22px;width:11px;height:11px;border-radius:50%;background:var(--card);border:1px solid var(--t3);z-index:1}
+.day.now .tdot{background:var(--gold);border-color:var(--gold)}
+.day.past .tdot{background:var(--t4);border-color:var(--t4)}
+.day.past .dhead,.day.past .dmeta{opacity:.55}
+.day .dhead{display:flex;align-items:baseline;gap:12px}
+.day .ddate{font-family:var(--mono);font-size:12px;color:var(--t3);width:56px;flex:none}
+.day .dlab{font-size:15px;font-weight:600;flex:1;line-height:1.4}
+.day .dmeta{margin:8px 0 0 68px;display:flex;flex-wrap:wrap;gap:4px}
+.day .dbody{display:none;margin:12px 0 0 68px}
+.day.open .dbody{display:block}
+.day ul,.dd ul.items{margin:0;padding:0;list-style:none}
+.day li,.dd ul.items li{font-size:14px;color:var(--t2);padding:4px 0 4px 16px;position:relative;line-height:1.6}
+.day li::before,.dd ul.items li::before{content:"";position:absolute;left:2px;top:13px;width:4px;height:4px;border-radius:50%;background:var(--t4)}
+.tip{margin-top:12px;background:var(--raised);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--t2);line-height:1.6}
+.tip b{color:var(--t1);display:block;margin-bottom:2px;font-weight:600}
+.opts{margin-top:12px}
+.opts .o{font-size:13px;color:var(--t2);background:var(--raised);border-radius:12px;padding:12px 16px;margin-top:4px;line-height:1.6}
+.dguide{margin-top:12px;font-size:13px;color:var(--t3);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dguide button,.linkbtn{font-size:13px;font-weight:500;padding:4px 10px;border-radius:8px;border:1px solid var(--line-2);background:none;color:var(--t1);cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:background-color 120ms var(--ease)}
+.dguide button:hover,.linkbtn:hover{background:var(--raised)}
+.linkbtn .i{width:14px;height:14px}
+.route{margin-top:16px;cursor:default}
+.route .rhead{font-size:13px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.route .rmap{height:260px;border-radius:12px;overflow:hidden;background:var(--raised);position:relative;z-index:0}
+.route .rmap .gal-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--t3);padding:20px;text-align:center}
+.route .rnote{font-size:13px;color:var(--t2);line-height:1.6;margin:12px 0 0}
+.route .rstops{list-style:none;margin:12px 0 0;padding:0}
+.route .rstops li{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);align-items:flex-start}
+.route .rstops li:first-child{border-top:none}
+.route .rstops li::before{display:none}
+.route .rstops .rn{width:20px;height:20px;flex:none;border-radius:50%;color:#141415;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.route .rstops .rt{flex:1;min-width:0}
+.route .rstops .rt b{display:block;font-size:14px;font-weight:500}
+.route .rstops .rt b span{color:var(--t3);font-family:var(--mono);font-size:12px;margin-right:8px}
+.route .rstops .rt small{display:block;font-size:13px;color:var(--t3);margin-top:2px;line-height:1.5}
+.route .rstops .rleg{font-size:12px;color:var(--t4);padding:0 0 0 32px;margin-top:-4px}
+.route .btn{margin-top:12px}
+.rmark{width:24px;height:24px;border-radius:50%;color:#141415;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid #141415}
+
+/* ── 가이드 ─────────────────────────────────────────────── */
+.gcity{font-size:14px;color:var(--t2);line-height:1.7;padding:0 4px 12px}
 .gs{border-top:1px solid var(--line)}
 .gs:first-child{border-top:none}
-.gs .gs-head{display:flex;align-items:flex-start;gap:10px;padding:14px 20px;cursor:pointer}
+.gs .gs-head{display:flex;align-items:flex-start;gap:12px;padding:16px;cursor:pointer}
 .gs .gs-main{flex:1;min-width:0}
-.gs .gs-main b{font-size:15.5px;font-weight:700;letter-spacing:-.03em}
-.gs .gs-main .gs-sub{font-size:13px;color:var(--t3);margin-top:3px;line-height:1.5}
-.gs .gs-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
-.gs .gs-badges .chip{font-size:11px;padding:2px 7px}
-.gs .want{flex:none;width:34px;height:34px;border-radius:11px;border:none;background:var(--card-sub);color:var(--t4);display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
-.gs .want svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.gs .want.on{background:var(--orange-bg);color:var(--orange)}
-.gs .want.on svg{fill:currentColor}
-.gs .gs-body{display:none;padding:0 20px 18px;font-size:14px;color:var(--t2);line-height:1.7}
+.gs .gs-main b{font-size:15px;font-weight:600}
+.gs .gs-main .gs-sub{font-size:13px;color:var(--t3);margin-top:2px;line-height:1.5}
+.gs .gs-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.gs .gs-badges:empty{display:none}
+.want{flex:none;width:32px;height:32px;border-radius:8px;border:none;background:none;color:var(--t4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color 120ms var(--ease)}
+.want:hover{color:var(--t2)}
+.want svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.want.on{color:var(--gold)}
+.want.on svg{fill:currentColor}
+.gs .gs-body{display:none;padding:0 16px 20px;font-size:14px;color:var(--t2);line-height:1.7}
 .gs.open .gs-body{display:block}
-.gs .gs-body p{margin:0 0 10px}
-.gs .gs-body h4{font-size:13px;font-weight:800;color:var(--t1);margin:16px 0 6px;letter-spacing:-.02em}
-.gs .gs-body h4:first-child{margin-top:4px}
-.gs .gs-body ul.tri{margin:0;padding-left:18px}
-.gs .gs-body ul.tri li{margin:0 0 6px}
-.gs .gs-body .kv{font-size:13.5px;padding:5px 0}
-.gs .gs-body .kv .k{width:58px}
-.gs .gs-body .btn{margin-top:10px}
-.gs .gs-body .btnrow{display:flex;gap:8px}
-.gs .gs-body .btnrow .btn{flex:1;margin-top:10px}
-.gal{display:flex;gap:8px;overflow-x:auto;margin:6px -20px 12px;padding:0 20px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x mandatory}
+.gs-body p,.dd-body p{margin:0 0 12px}
+.gs-body h4,.dd-body h4{font-size:13px;font-weight:600;color:var(--t1);margin:20px 0 8px}
+.gs-body h4:first-child,.dd-body h4:first-child{margin-top:4px}
+.gs-body ul.tri,.dd-body ul.tri{margin:0;padding-left:18px}
+.gs-body ul.tri li,.dd-body ul.tri li{margin:0 0 4px}
+.gs-body .kv,.dd-body .kv{font-size:13px;padding:4px 0}
+.gs-body .kv .k,.dd-body .kv .k{width:56px}
+.btnrow{display:flex;gap:8px;margin-top:12px}
+.btnrow:empty{display:none}
+.btnrow .btn{flex:1}
+.gal{display:flex;gap:8px;overflow-x:auto;margin:8px -16px 16px;padding:0 16px 4px;scrollbar-width:none;scroll-snap-type:x mandatory}
 .gal::-webkit-scrollbar{display:none}
 .gal figure{flex:none;width:82%;max-width:340px;margin:0;scroll-snap-align:start}
-.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-md);background:var(--card-sub)}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--raised)}
 .gal figcaption{font-size:11px;color:var(--t4);margin-top:4px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gal .gal-note{flex:none;width:100%;font-size:12.5px;color:var(--t4);padding:14px 0}
-.gbg{padding:4px 20px 18px;font-size:14px;color:var(--t2);line-height:1.75}
-.gbg h3{font-size:16px;font-weight:800;color:var(--t1);margin:18px 0 8px;letter-spacing:-.03em}
-.gbg h3:first-child{margin-top:12px}
-.gbg p{margin:0 0 10px}
-.gbg ul{margin:0 0 10px;padding-left:18px}
-.gbg li{margin:0 0 5px}
+.gal .gal-note{flex:none;width:100%;font-size:13px;color:var(--t4);padding:16px 0}
+.gbg{padding:4px 20px 20px;font-size:14px;color:var(--t2);line-height:1.75}
+.gbg h3{font-size:15px;font-weight:600;color:var(--t1);margin:20px 0 8px}
+.gbg h3:first-child{margin-top:16px}
+.gbg p{margin:0 0 12px}
+.gbg ul{margin:0 0 12px;padding-left:18px}
+.gbg li{margin:0 0 4px}
 .gbg .kw{border-top:1px solid var(--line);padding:12px 0}
 .gbg .kw:first-child{border-top:none}
 .gbg .kw b{display:block;font-size:15px;color:var(--t1);margin-bottom:4px}
@@ -697,136 +880,189 @@ header h1{margin:2px 0 0;font-size:26px;font-weight:800;letter-spacing:-.04em}
 .gtools .btn{margin:0}
 body.guide-all .gs .gs-body{display:block}
 body.guide-all .gs .gs-head{cursor:default}
-.gall-title{font-size:22px;font-weight:800;margin:28px 4px 6px;letter-spacing:-.04em;page-break-before:always}
+.gall-title{font-size:20px;font-weight:700;margin:32px 4px 8px;page-break-before:always}
 .gall-title:first-child{page-break-before:auto}
-.dguide{margin-top:10px;font-size:13px;color:var(--t3);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.dguide button{font-family:inherit;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--blue);cursor:pointer}
+
+/* ── 맛집 ───────────────────────────────────────────────── */
+.food-row{border-top:1px solid var(--line);cursor:pointer}
+.food-row:first-child{border-top:none}
+.food-row .fr-head{display:flex;align-items:flex-start;gap:12px;padding:16px}
+.food-row .fr-main{flex:1;min-width:0}
+.food-row .fr-main b{font-size:15px;font-weight:600}
+.food-row .fr-main .fr-sub{font-size:13px;color:var(--t3);margin-top:2px;line-height:1.5}
+.fr-rate{flex:none;text-align:right}
+.fr-rate b{font-size:14px;font-weight:500}
+.fr-rate small{display:block;font-size:12px;color:var(--t4)}
+.food-row .fr-body{display:none;padding:0 16px 16px;font-size:13px;color:var(--t2);line-height:1.6}
+.food-row.open .fr-body{display:block}
+.food-row .fr-body .btn{margin-top:12px}
+.kr{font-size:12px;color:var(--gold-ink);font-weight:500;margin-left:6px}
+.star{color:var(--gold)}
+
+/* ── 정보 ───────────────────────────────────────────────── */
+.prog{padding:20px}
+.prog b{font-size:15px;font-weight:600;display:block}
+.prog small{font-size:13px;color:var(--t3)}
+.prog .bar{height:4px;border-radius:2px;background:var(--raised-2);margin-top:12px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--t1);border-radius:2px;transition:transform 300ms var(--ease)}
+.grp{padding:12px 16px;font-size:13px;font-weight:600;color:var(--t1);background:var(--raised);display:flex;justify-content:space-between}
+.grp span{font-weight:400;color:var(--t3);font-family:var(--mono);font-size:12px}
+.temp{font-family:var(--mono);font-size:13px;color:var(--t1)}
+.temp span{color:var(--t3)}
+
+/* ── 카운트다운 비교 ────────────────────────────────────── */
+.cd-intro{font-size:14px;color:var(--t2);line-height:1.7;padding:0 4px}
+.cd-intro p{margin:0 0 12px}
+.cd-share{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.cd-share .btn{width:auto}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card)}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:12px 16px;border-top:1px solid var(--line);line-height:1.5}
+table.cmp thead th{border-top:none}
+table.cmp tbody td,table.cmp thead th:not(:first-child){min-width:176px}
+table.cmp thead th{font-size:13px;font-weight:600;color:var(--t1);background:var(--card);position:relative}
+table.cmp thead th .k{font-family:var(--mono);color:var(--t3);font-weight:400;margin-right:8px}
+table.cmp thead th.rec{color:var(--gold-ink)}
+table.cmp thead th.rec .k{color:var(--gold)}
+table.cmp tbody th{color:var(--t3);font-weight:400;position:sticky;left:0;background:var(--card);z-index:1;width:88px;min-width:88px;border-right:1px solid var(--line)}
+table.cmp thead th:first-child{position:sticky;left:0;z-index:2;border-right:1px solid var(--line)}
+table.cmp td{color:var(--t2)}
+table.cmp td.rec,table.cmp thead th.rec{background:#1e1c18}
+.opt{scroll-margin-top:16px}
+.opt-head{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 0}
+.opt-head .k{font-family:var(--mono);font-size:13px;width:28px;height:28px;flex:none;border-radius:8px;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:var(--t2)}
+.opt.rec .opt-head .k{border-color:rgba(227,178,90,.5);color:var(--gold-ink)}
+.opt-head .t{flex:1;min-width:0}
+.opt-head .t b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;font-weight:600;line-height:1.4}
+.opt-head .t small{display:block;font-size:13px;color:var(--t3);margin-top:2px}
+.opt-body{padding:16px 20px 20px;font-size:14px;color:var(--t2);line-height:1.7}
+.opt-body p{margin:0 0 12px}
+.pc{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 16px}
+.pc div{background:var(--raised);border-radius:12px;padding:12px 16px;font-size:13px;line-height:1.6}
+.pc div b{display:block;font-size:12px;font-weight:600;color:var(--t1);margin-bottom:2px}
+.media-h{font-size:13px;font-weight:600;color:var(--t1);margin:20px 0 8px}
+.vids{display:grid;grid-auto-flow:column;grid-auto-columns:76%;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.vids::-webkit-scrollbar{display:none}
+.vid{display:block;text-decoration:none;scroll-snap-align:start}
+.vid .th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--raised)}
+.vid .th img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .th .pl{position:absolute;left:12px;bottom:12px;width:36px;height:36px;border-radius:50%;background:rgba(14,14,15,.82);display:flex;align-items:center;justify-content:center;color:var(--t1)}
+.vid .th .pl svg{width:14px;height:14px;fill:currentColor;stroke:none;margin-left:2px}
+.vid .vt{font-size:13px;color:var(--t2);margin-top:8px;line-height:1.4}
+.vid:hover .vt{color:var(--t1)}
+.links{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.links a{text-decoration:none}
+.opt .gal{margin:0 -20px;padding:0 20px 4px}
+
+/* ── 기타 ───────────────────────────────────────────────── */
+.toast{position:fixed;left:50%;transform:translate(-50%,8px);bottom:calc(80px + var(--safe-b));background:var(--raised-2);border:1px solid var(--line-2);color:var(--t1);font-size:13px;font-weight:500;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity 200ms var(--ease),transform 200ms var(--ease);pointer-events:none;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;font-size:12px;color:var(--t4);padding:24px 0 0}
+.leaflet-container{background:var(--raised)!important;font-family:var(--sans)!important}
+
+/* ── 데스크톱 (PC) ──────────────────────────────────────── */
+.cols{display:flex;flex-direction:column}
+.cols > .col{display:contents}
+.md-detail-wrap{display:none}
+@media (min-width:1024px){
+  body{font-size:15px}
+  nav.tabbar{display:none}
+  .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:var(--side);background:var(--deep);border-right:1px solid var(--line);padding:24px 16px;z-index:40}
+  .side .brand{padding:0 8px 24px}
+  .side .brand b{display:block;font-size:17px;font-weight:600}
+  .side .brand span{display:block;font-family:var(--mono);font-size:12px;color:var(--t3);margin-top:4px}
+  .side .slab{font-size:12px;color:var(--t3);padding:0 8px;margin:24px 0 8px}
+  .side .snav{display:flex;flex-direction:column;gap:2px}
+  .side .snav button{display:flex;align-items:center;gap:10px;height:36px;padding:0 8px;border:1px solid transparent;border-radius:8px;background:none;color:var(--t2);font-size:14px;cursor:pointer;text-align:left;transition:background-color 120ms var(--ease),color 120ms var(--ease)}
+  .side .snav button:hover{color:var(--t1);background:rgba(237,237,237,.04)}
+  .side .snav button.on{background:var(--raised);color:var(--t1);border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .side .snav button .i{color:var(--t3)}
+  .side .snav button.on .i{color:var(--t1)}
+  .side .snav button .meta{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--t3)}
+  .side .snav button .meta.gold{color:var(--gold-ink)}
+  .side .side-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--t4);line-height:1.6}
+  .app{max-width:none;margin:0 0 0 var(--side);padding:0 40px 64px}
+  .app > *{max-width:1240px}
+  header.top{padding:40px 0 8px}
+  header.top h1{font-size:34px}
+  footer{display:none}
+  .toast{bottom:32px;left:calc(50% + var(--side)/2)}
+
+  .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 24px;align-items:start}
+  .cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cols > .col{display:flex;flex-direction:column}
+  .cols > .col > .blk{order:0!important}
+
+  .pass{flex-direction:row}
+  .pass-main{flex:1;padding:24px}
+  .pass-num{font-size:72px}
+  .pass-cut{height:auto;width:0;border-top:none;border-left:1px dashed var(--line-2);margin:16px 0}
+  .pass-cut::before,.pass-cut::after{left:-10px;right:auto}
+  .pass-cut::before{top:-27px} .pass-cut::after{top:auto;bottom:-27px}
+  .pass-stub{width:320px;flex:none;padding:24px;display:flex;flex-direction:column;justify-content:center}
+
+  /* 목록 + 상세 (일정·명소·맛집) */
+  .md{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;align-items:start}
+  .md-list{margin:0}
+  .md-detail-wrap{display:block;position:sticky;top:24px}
+  .mdr{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;border-top:1px solid var(--line);cursor:pointer;transition:background-color 120ms var(--ease)}
+  .mdr:first-child{border-top:none}
+  .mdr:hover{background:rgba(237,237,237,.03)}
+  .mdr.on{background:var(--raised);box-shadow:inset 2px 0 0 var(--gold)}
+  .mdr .mt{flex:1;min-width:0}
+  .mdr .mt b{display:block;font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mdr .mt small{display:block;font-size:12px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mdr .md-date{font-family:var(--mono);font-size:12px;color:var(--t3);width:56px;flex:none}
+  .mdr.now .md-date{color:var(--gold-ink)}
+  .dd{padding:24px}
+  .dd-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+  .dd-head .t{flex:1;min-width:0}
+  .dd-head .t .mono{color:var(--t3)}
+  .dd-head .t h2{margin:4px 0 0;font-size:22px;font-weight:700;line-height:1.3}
+  .dd-head .t .gs-sub{font-size:13px;color:var(--t3);margin-top:4px}
+  .dd-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px}
+  .dd-tags:empty{display:none}
+  .dd-body{font-size:14px;color:var(--t2);line-height:1.75}
+  .dd-body .gal{margin:8px 0 16px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}
+  .dd-body .gal figure{width:auto;max-width:none}
+  .dd-body .gal .gal-note{grid-column:1/-1}
+  .dd ul.items li{font-size:15px}
+  .route .rmap{height:340px}
+
+  .guide-narrow{max-width:860px}
+  .cd-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .opt-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+  .vids{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);grid-auto-columns:auto;margin:0;padding:0;overflow:visible}
+  .opt .gal{margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}
+  .opt .gal figure{width:auto;max-width:none}
+  .pc{grid-template-columns:1fr 1fr}
+  .cd-intro{max-width:760px}
+}
+
 @media print{
-  header,nav,.gtools,.fchips,.gsub,.want,#foot,.toast{display:none!important}
-  .app{max-width:none;padding:0}
-  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  :root{color-scheme:light}
+  body{background:#fff;color:#000}
+  header.top .back,nav.tabbar,.side,.gtools,.fchips,.gsub,.want,#foot,.toast{display:none!important}
+  .app{max-width:none;padding:0;margin:0}
+  .card{border:1px solid #ddd;background:#fff;break-inside:avoid}
   .gs .gs-body{display:block!important}
   .gal{overflow:visible;flex-wrap:wrap}
   .gal figure{width:48%}
-  body{background:#fff;color:#000}
+  .route .rmap{display:none}
 }
-
-/* ── Food tab ───────────────────────────────────────────── */
-.fchips{display:flex;gap:6px;overflow-x:auto;padding:2px 4px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.fchips::-webkit-scrollbar{display:none}
-.fchips .fc,.gsub .fc{flex:none;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:99px;background:var(--card);color:var(--t3);border:1px solid var(--line);cursor:pointer;font-family:inherit;letter-spacing:-.02em}
-.fchips .fc.on,.gsub .fc.on{background:var(--t1);color:var(--card);border-color:var(--t1)}
-.food-row{border-top:1px solid var(--line);cursor:pointer}
-.food-row:first-child{border-top:none}
-.food-row .fr-head{display:flex;align-items:flex-start;gap:10px;padding:14px 20px}
-.food-row .fr-main{flex:1;min-width:0}
-.food-row .fr-main b{font-size:15.5px;font-weight:700;letter-spacing:-.03em}
-.food-row .fr-main .fr-sub{font-size:13px;color:var(--t3);margin-top:3px;line-height:1.5}
-.food-row .fr-rate{flex:none;text-align:right}
-.food-row .fr-rate b{font-size:15px;font-weight:800;color:var(--t1)}
-.food-row .fr-rate small{display:block;font-size:11.5px;color:var(--t4);margin-top:1px}
-.food-row .fr-body{display:none;padding:0 20px 14px;font-size:13.5px;color:var(--t2);line-height:1.6}
-.food-row.open .fr-body{display:block}
-.food-row .fr-body .btn{margin-top:10px}
-.star{color:#F5A623}
-
-/* ── Chips / Badges ─────────────────────────────────────── */
-.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:4px 8px;border-radius:var(--r-sm);background:var(--card-sub);color:var(--t2)}
-.chip.blue{background:var(--blue-bg);color:var(--blue)}
-.chip.red{background:var(--red-bg);color:var(--red)}
-.chip.green{background:var(--green-bg);color:var(--green)}
-.chip.orange{background:var(--orange-bg);color:var(--orange)}
-
-/* ── Hero (D-day) ───────────────────────────────────────── */
-.hero{background:linear-gradient(135deg,#3182F6,#2272EB);color:#fff;border-radius:var(--r-lg);padding:24px 20px;margin-bottom:12px}
-.hero .h-lab{font-size:13px;opacity:.85;font-weight:600}
-.hero .h-num{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1.1;margin-top:2px}
-.hero .h-sub{font-size:14px;opacity:.9;margin-top:6px}
-.hero .h-bar{height:6px;background:rgba(255,255,255,.25);border-radius:99px;margin-top:16px;overflow:hidden}
-.hero .h-bar i{display:block;height:100%;background:#fff;border-radius:99px}
-.hero .h-meta{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-top:8px}
-
-/* ── Progress ───────────────────────────────────────────── */
-.prog{display:flex;align-items:center;gap:14px;padding:20px}
-.ring{width:56px;height:56px;flex:none}
-.prog .pt b{font-size:17px;font-weight:700;display:block}
-.prog .pt small{font-size:13px;color:var(--t3)}
-
-/* ── Timeline ───────────────────────────────────────────── */
-.day{position:relative;padding:16px 20px 16px 52px;border-top:1px solid var(--line);cursor:pointer}
-.day:first-child{border-top:none}
-.day::before{content:"";position:absolute;left:27px;top:0;bottom:0;width:2px;background:var(--line)}
-.day:first-child::before{top:24px}
-.day:last-child::before{bottom:auto;height:24px}
-.day .dot{position:absolute;left:22px;top:19px;width:12px;height:12px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px currentColor;z-index:1}
-.day .dhead{display:flex;align-items:baseline;gap:8px}
-.day .ddate{font-size:13px;color:var(--t3);font-weight:700;width:58px;flex:none}
-.day .dlab{font-size:16px;font-weight:700;letter-spacing:-.03em;flex:1}
-.day .dmeta{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
-.day .dbody{display:none;margin-top:12px}
-.route{margin-top:14px;cursor:default}
-.route .rhead{font-size:13px;font-weight:800;color:var(--t1);margin:0 0 8px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
-.route .rhead .chip{font-size:11px;padding:2px 7px}
-.route .rmap{height:260px;border-radius:16px;overflow:hidden;background:var(--card-sub);position:relative;z-index:0}
-.route .rmap .gal-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--t3);padding:20px;text-align:center}
-.route .rnote{font-size:13px;color:var(--t2);line-height:1.55;margin:10px 0 0}
-.route .rstops{list-style:none;margin:10px 0 0;padding:0}
-.route .rstops li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:flex-start}
-.route .rstops li:first-child{border-top:none}
-.route .rstops .rn{width:22px;height:22px;flex:none;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.route .rstops .rt{flex:1;min-width:0}
-.route .rstops .rt b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
-.route .rstops .rt b span{color:var(--t3);font-weight:600;margin-right:6px}
-.route .rstops .rt small{display:block;font-size:12.5px;color:var(--t3);margin-top:2px;line-height:1.5}
-.route .rstops .rleg{font-size:12px;color:var(--t4);padding:0 0 0 32px;margin-top:-4px}
-.route .rstops .rleg.t{color:var(--t3);font-weight:600}
-.route .btn{margin-top:10px}
-.rmark{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-@media print{.route .rmap{display:none}}
-.day.open .dbody{display:block}
-.day ul{margin:0;padding:0;list-style:none}
-.day li{font-size:14px;color:var(--t2);padding:5px 0 5px 14px;position:relative}
-.day li::before{content:"";position:absolute;left:2px;top:12px;width:4px;height:4px;border-radius:50%;background:var(--t4)}
-.tip{margin-top:10px;background:var(--card-sub);border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;color:var(--t2);line-height:1.55}
-.tip b{color:var(--t1);display:block;margin-bottom:2px;font-size:13px}
-.opts{margin-top:10px}
-.opts .o{font-size:13.5px;color:var(--t2);background:var(--card-sub);border-radius:var(--r-md);padding:10px 12px;margin-top:6px;line-height:1.5}
-
-/* ── Checkbox row ───────────────────────────────────────── */
-.chk{display:flex;gap:12px;padding:14px 20px;border-top:1px solid var(--line);cursor:pointer;align-items:flex-start}
-.chk:first-child{border-top:none}
-.chk .box{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid var(--line-strong);margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.15s}
-.chk .box svg{opacity:0;width:12px;height:12px}
-.chk.on .box{background:var(--blue);border-color:var(--blue)}
-.chk.on .box svg{opacity:1}
-.chk .ct{flex:1;min-width:0}
-.chk .ct b{font-size:15.5px;font-weight:600;display:block;letter-spacing:-.03em}
-.chk.on .ct b{color:var(--t4);text-decoration:line-through}
-.chk .ct small{display:block;font-size:13px;color:var(--t3);margin-top:3px;line-height:1.5}
-.chk .rank{width:22px;height:22px;flex:none;border-radius:7px;background:var(--card-sub);color:var(--t3);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
-
-/* ── Buttons ────────────────────────────────────────────── */
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px;border-radius:var(--r-md);background:var(--card-sub);color:var(--t2);font-size:14.5px;font-weight:700;border:none;text-decoration:none;cursor:pointer;font-family:inherit;letter-spacing:-.02em}
-.btn.primary{background:var(--blue);color:#fff}
-.btn-row{display:flex;gap:8px;padding:0 20px 20px}
-
-/* ── Tab bar (floating) ─────────────────────────────────── */
-nav{position:fixed;left:0;right:0;bottom:calc(16px + var(--safe-b));display:flex;justify-content:center;pointer-events:none;z-index:50}
-nav .bar{pointer-events:auto;display:flex;gap:2px;background:var(--card);border-radius:99px;padding:6px;box-shadow:0 4px 20px rgba(0,0,0,.12);border:1px solid var(--line)}
-nav button{border:none;background:none;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--t3);padding:10px 18px;border-radius:99px;cursor:pointer;letter-spacing:-.02em}
-nav button.on{background:var(--t1);color:var(--card)}
-
-.hidden{display:none}
-.muted{font-size:13px;color:var(--t3);line-height:1.6}
-.note{padding:14px 20px;background:var(--card-sub);font-size:13.5px;color:var(--t2);line-height:1.6}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--safe-b));background:rgba(25,31,40,.92);color:#fff;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:99px;opacity:0;transition:.2s;pointer-events:none;z-index:60}
-.toast.on{opacity:1}
-footer{text-align:center;font-size:12px;color:var(--t4);padding:20px 0 0}
 </style>
 </head>
 <body>
+<aside class="side" id="side">
+  <div class="brand"><b id="sBrand"></b><span id="sPeriod"></span></div>
+  <div class="snav" id="snav"></div>
+  <div class="slab">결정할 것</div>
+  <div class="snav" id="snav2"></div>
+  <div class="side-foot" id="sideFoot"></div>
+</aside>
 <div class="app">
-  <header>
+  <header class="top">
+    <div id="hBack"></div>
     <div class="eyebrow" id="hEyebrow"></div>
     <h1 id="hTitle"></h1>
   </header>
@@ -836,11 +1072,12 @@ footer{text-align:center;font-size:12px;color:var(--t4);padding:20px 0 0}
   <main id="tab-book" class="hidden"></main>
   <main id="tab-guide" class="hidden"></main>
   <main id="tab-info" class="hidden"></main>
+  <main id="tab-countdown" class="hidden"></main>
 
   <footer id="foot"></footer>
 </div>
 
-<nav><div class="bar" id="nav"></div></nav>
+<nav class="tabbar" id="nav"></nav>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -848,6 +1085,8 @@ footer{text-align:center;font-size:12px;color:var(--t4);padding:20px 0 0}
    VIEW — 렌더링 로직
    공개 페이지라 비밀값·확인서·보기 전용 모드가 없습니다.
    체크 상태는 각자 브라우저(localStorage)에만 저장됩니다.
+   화면: 모바일은 아래 탭 바, PC(1024px 이상)는 왼쪽 사이드바 + 목록/상세 2단.
+   주소 끝 #home #plan #book #guide #info #countdown 으로 화면을 바로 열 수 있어요.
    ============================================================ */
 const $ = (s,r=document)=>r.querySelector(s);
 const el = (h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild;};
@@ -858,6 +1097,7 @@ const startOfDay = d => new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const parse = s => new Date(s.includes('T') ? s : s+'T00:00:00');
 const dayDiff = (a,b)=>Math.round((startOfDay(a)-startOfDay(b))/86400000);
 const fmtMD = s => { const d=parse(s); return (d.getMonth()+1)+'/'+d.getDate(); };
+const fmtDot = s => { const d=parse(s); return (d.getMonth()+1)+'.'+d.getDate(); };
 
 function ddayText(dateStr){
   const n = dayDiff(parse(dateStr), TODAY);
@@ -865,6 +1105,10 @@ function ddayText(dateStr){
   if(n===0) return 'D-DAY';
   return 'D+'+(-n);
 }
+
+/* ── 화면 폭 ────────────────────────────────────────────── */
+const MQ = window.matchMedia('(min-width:1024px)');
+const isDesk = ()=>MQ.matches;
 
 /* ── 상태 저장 ───────────────────────────────────────────── */
 const KEY='bkk2027.state', TAB_KEY='bkk2027.tab';
@@ -884,17 +1128,130 @@ function toast(msg){
   const t=$('#toast'); t.textContent=msg; t.classList.add('on');
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),1600);
 }
-function copy(text){
-  navigator.clipboard?.writeText(text).then(()=>toast('복사했어요')).catch(()=>toast('복사하지 못했어요'));
+function copy(text, done){
+  navigator.clipboard?.writeText(text).then(()=>toast(done||'복사했어요')).catch(()=>toast('복사하지 못했어요'));
 }
 
-/* ── 헤더 ───────────────────────────────────────────────── */
+/* ── 아이콘 — 선 아이콘 한 벌(24 그리드, 1.5 stroke) ─────── */
+const P = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',
+  calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
+  ticket:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>',
+  book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.5M12 8h.01"/>',
+  timer:'<path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+  plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  bed:'<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+  train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M12 3v7M8 21l2-4M16 21l-2-4M9 13.5h.01M15 13.5h.01"/>',
+  map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+  chevD:'<path d="m6 9 6 6 6-6"/>', chevR:'<path d="m9 6 6 6-6 6"/>', chevL:'<path d="m15 6-6 6 6 6"/>',
+  star:'<path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4 6.3 20.5l1.2-6.4L2.8 9.7l6.4-.8z"/>',
+  ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  share:'<path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'
+};
+const svg = (name, cls='i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[name]}</svg>`;
+const ICON_OF = { flight:'plane', train:'train', stay:'bed', ticket:'ticket', tour:'map', post:'doc' };
+const TYPE_LABEL = { flight:'항공', train:'기차', stay:'숙소', ticket:'입장권', tour:'일정', post:'준비' };
+function icon(type){
+  const t = ICON_OF[type] ? type : 'post';
+  return `<span class="ic" aria-label="${TYPE_LABEL[t]}"><svg viewBox="0 0 24 24">${P[ICON_OF[t]]}</svg></span>`;
+}
+function checkSvg(){
+  return '<svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2l2.6 2.6L10 3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+const chevSvg = '<span class="chev"><svg viewBox="0 0 24 24">'+P.chevD+'</svg></span>';
+const playSvg = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
+function moveTag(type){
+  if(type==='flight') return '<span class="chip">항공</span>';
+  if(type==='train')  return '<span class="chip">기차</span>';
+  return '';
+}
+
+/* ── 화면 목록 · 주소(#) ─────────────────────────────────── */
+const TABS=[{id:'home',label:'홈',ic:'home'},{id:'plan',label:'일정',ic:'calendar'},{id:'book',label:'예약',ic:'ticket'},{id:'guide',label:'가이드',ic:'book'},{id:'info',label:'정보',ic:'info'}];
+const PAGES=[{id:'countdown',label:'카운트다운',side:'카운트다운 비교',ic:'timer',parent:'home'}];
+const ROUTES=TABS.concat(PAGES);
+const routeOk = id => ROUTES.some(r=>r.id===id);
+let cur = (location.hash||'').slice(1);
+if(!routeOk(cur)){ cur = store.get(TAB_KEY) || 'home'; if(!TABS.some(t=>t.id===cur)) cur='home'; }
+
+function go(id){
+  if(!routeOk(id)) return;
+  cur=id;
+  if(TABS.some(t=>t.id===id)) store.set(TAB_KEY,id);
+  if(location.hash!=='#'+id){ try{ history.pushState(null,'','#'+id); }catch(e){ location.hash=id; } }
+  showRoute(); window.scrollTo(0,0);
+}
+window.addEventListener('popstate',()=>{ const h=location.hash.slice(1); cur=routeOk(h)?h:'home'; showRoute(); });
+window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(routeOk(h)&&h!==cur){ cur=h; showRoute(); } });
+
+function countdownDecided(){
+  const t=TRIP.todos.find(x=>x.id==='t-count');
+  return !!(t && (t.done||state[t.id]));
+}
+
+/* ── 헤더 · 내비게이션 ──────────────────────────────────── */
 function renderHeader(){
-  $('#hEyebrow').textContent = TRIP.subtitle + ' · ' + TRIP.period;
-  $('#hTitle').textContent = TRIP.title;
-  $('#foot').textContent = store.ok
-    ? '체크 표시는 이 기기에만 저장돼요. 다른 사람 화면에는 영향이 없습니다.'
-    : '이 브라우저에서는 체크 상태가 저장되지 않아요. 새로고침하면 초기화됩니다.';
+  const r=ROUTES.find(x=>x.id===cur)||TABS[0];
+  $('#hTitle').textContent = cur==='home' ? TRIP.title : r.label;
+  $('#hEyebrow').textContent = cur==='home' ? (TRIP.subtitle+' · '+TRIP.period)
+    : cur==='countdown' ? '12/31 밤 · 어디서 새해를 맞을까' : (TRIP.title+' · '+TRIP.period);
+  document.title = cur==='home' ? TRIP.title : (r.label+' · '+TRIP.title);
+  const hb=$('#hBack'); hb.innerHTML='';
+  if(r.parent){
+    const parent=ROUTES.find(x=>x.id===r.parent);
+    const b=el('<button class="back">'+svg('chevL')+esc(parent.label)+'</button>');
+    b.addEventListener('click',()=>go(r.parent));
+    hb.appendChild(b);
+  }
+  const footText = store.ok
+    ? '체크 표시는 이 기기에만 저장돼요. 다른 사람 화면에는 영향이 없어요.'
+    : '이 브라우저에서는 체크 상태가 저장되지 않아요. 새로고침하면 초기화돼요.';
+  $('#foot').textContent = footText;
+  $('#sideFoot').textContent = footText;
+  $('#sBrand').textContent = TRIP.title;
+  $('#sPeriod').textContent = TRIP.period;
+}
+function renderNav(){
+  const active = (ROUTES.find(r=>r.id===cur)||{}).parent || cur;
+  const nav=$('#nav'); nav.innerHTML='';
+  TABS.forEach(t=>{
+    const b=el(`<button class="${active===t.id?'on':''}" aria-label="${t.label}">${svg(t.ic)}<span>${t.label}</span></button>`);
+    b.addEventListener('click',()=>go(t.id));
+    nav.appendChild(b);
+  });
+  const left = TRIP.todos.filter(t=>!(t.done||state[t.id])).length;
+  const sn=$('#snav'); sn.innerHTML='';
+  TABS.forEach(t=>{
+    const meta = t.id==='book' && left ? '<span class="meta">'+left+'</span>' : '';
+    const b=el(`<button class="${cur===t.id?'on':''}">${svg(t.ic)}<span>${t.label}</span>${meta}</button>`);
+    b.addEventListener('click',()=>go(t.id));
+    sn.appendChild(b);
+  });
+  const sn2=$('#snav2'); sn2.innerHTML='';
+  PAGES.forEach(p=>{
+    const meta = p.id==='countdown' ? (countdownDecided()?'<span class="meta">정함</span>':'<span class="meta gold">미정</span>') : '';
+    const b=el(`<button class="${cur===p.id?'on':''}">${svg(p.ic)}<span>${p.side||p.label}</span>${meta}</button>`);
+    b.addEventListener('click',()=>go(p.id));
+    sn2.appendChild(b);
+  });
+}
+function showRoute(){
+  renderHeader(); renderNav();
+  ROUTES.forEach(r=>$('#tab-'+r.id).classList.toggle('hidden', r.id!==cur));
+  if(cur==='countdown') fillGalleries($('#tab-countdown'));
+}
+
+/* 모바일에선 순서대로 쌓이고, PC에선 두 칸으로 나뉘는 틀 */
+function cols(even){
+  const c=el('<div class="cols'+(even?' even':'')+'"><div class="col"></div><div class="col"></div></div>');
+  return [c, c.children[0], c.children[1]];
+}
+function blk(order, title, desc){
+  return el('<section class="blk" style="order:'+order+'">'+(title?'<div class="sec-title">'+title+'</div>':'')+(desc?'<div class="sec-desc">'+desc+'</div>':'')+'</section>');
 }
 
 /* ── 홈 ─────────────────────────────────────────────────── */
@@ -906,21 +1263,86 @@ function heroLabel(){
   if(dayDiff(e,TODAY)>=0) return {lab:'여행 중', num:(dayDiff(TODAY,s)+1)+'일째'};
   return {lab:'다녀왔어요', num:'끝'};
 }
+function heroHTML(done,total){
+  const h=heroLabel(), p=TRIP.pass||{};
+  const pct = total?Math.round(done/total*100):100;
+  let nextMarked=false;
+  const days=TRIP.itinerary.map(d=>{
+    const n=dayDiff(parse(d.date),TODAY);
+    let cls = n<0?'past':(n===0?'now':'');
+    if(n>0 && !nextMarked){ cls='next'; nextMarked=true; }
+    if(n===0) nextMarked=true;
+    return `<div class="td-d ${cls}" title="${esc(fmtMD(d.date)+' '+d.label)}"><i></i><span>${fmtDot(d.date)}</span></div>`;
+  }).join('');
+  return `
+    <div class="pass">
+      <div class="pass-main">
+        <div class="pass-lab">${h.lab}</div>
+        <div class="pass-num">${h.num}</div>
+        <div class="pass-sub">${esc(TRIP.departText)}</div>
+      </div>
+      <div class="pass-cut"></div>
+      <div class="pass-stub">
+        <div class="pass-route">
+          <div class="ap"><b>${esc(p.from||'')}</b><small>${esc(p.fromCity||'')}</small></div>
+          <div class="fl">${svg('plane')}</div>
+          <div class="ap r"><b>${esc(p.to||'')}</b><small>${esc(p.toCity||'')}</small></div>
+        </div>
+        <div class="pass-meta">
+          <span>편명<b>${esc(p.flight||'')}</b></span>
+          <span>출발<b>${esc((p.depDate||'')+' '+(p.dep||''))}</b></span>
+          <span>도착<b>${esc((p.arrDate||'')+' '+(p.arr||''))}</b></span>
+        </div>
+      </div>
+    </div>
+    <div class="trip">
+      <div class="trip-days">${days}</div>
+      <div class="prep"><span>준비 ${done}/${total}</span><div class="bar"><i style="width:${pct}%"></i></div><span class="mono">${pct}%</span></div>
+    </div>`;
+}
 function renderHome(){
   const root=$('#tab-home'); root.innerHTML='';
   const totalTodo = TRIP.todos.length;
   const doneTodo = TRIP.todos.filter(t=>t.done||state[t.id]).length;
-  const pct = totalTodo?Math.round(doneTodo/totalTodo*100):100;
-  const h=heroLabel();
+  const [wrap, A, B] = cols();
 
-  root.appendChild(el(`
-    <div class="hero">
-      <div class="h-lab">${h.lab}</div>
-      <div class="h-num">${h.num}</div>
-      <div class="h-sub">${esc(TRIP.departText)}</div>
-      <div class="h-bar"><i style="width:${pct}%"></i></div>
-      <div class="h-meta"><span>준비 ${doneTodo}/${totalTodo}</span><span>${pct}%</span></div>
-    </div>`));
+  /* 탑승권 */
+  const hero = blk(1); hero.appendChild(el('<div class="card" style="margin-top:16px">'+heroHTML(doneTodo,totalTodo)+'</div>'));
+  A.appendChild(hero);
+
+  /* 지금 할 일 */
+  const todoB = blk(3,'지금 할 일');
+  const next = TRIP.todos.filter(t=>!(t.done||state[t.id])).slice(0, isDesk()?5:3);
+  if(next.length===0){
+    todoB.appendChild(el('<div class="card"><div class="card-pad muted">남은 할 일이 없어요.</div></div>'));
+  } else {
+    const c = el('<div class="card"></div>');
+    next.forEach(t=>{
+      c.appendChild(el(`
+        <div class="chk" data-id="${t.id}">
+          <div class="box">${checkSvg()}</div>
+          <div class="ct"><b>${esc(t.title)}</b><small>${esc(t.when)}${t.urgent?' · <span style="color:var(--neg)">먼저</span>':''}</small></div>
+          ${icon(t.type)}
+        </div>`));
+    });
+    todoB.appendChild(c);
+  }
+  B.appendChild(todoB);
+
+  /* 카운트다운 비교로 가는 카드 */
+  if(TRIP.countdown){
+    const cd=TRIP.countdown, rec=cd.options.find(o=>o.rec)||cd.options[0];
+    const tb=blk(2,'12/31 카운트다운');
+    const card=el(`<div class="card"><div class="cd-teaser" role="button" tabindex="0">
+      ${svg('timer')}
+      <div class="rt"><b>어디서 볼지 ${cd.options.length}곳 비교</b><small>${countdownDecided()?'정했어요':'아직 안 정함'} · 추천 ${esc(rec.id)}. ${esc(rec.name)} · 영상·사진</small></div>
+      <span class="go">${svg('chevR')}</span></div></div>`);
+    const t=card.querySelector('.cd-teaser');
+    t.addEventListener('click',()=>go('countdown'));
+    t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go('countdown'); } });
+    tb.appendChild(card);
+    B.insertBefore(tb, todoB);
+  }
 
   /* 마감 — 남은 것을 먼저, 지난 항목은 뒤로 */
   const dl = TRIP.deadlines.slice().sort((a,b)=>{
@@ -928,87 +1350,48 @@ function renderHome(){
     if(pa!==pb) return pa?1:-1;
     return parse(a.date)-parse(b.date);
   });
+  const dlB = blk(4,'마감');
   const dlCard = el('<div class="card"></div>');
   dl.forEach(d=>{
     const n = dayDiff(parse(d.date), TODAY);
     const passed = n<0;
-    const tone = passed ? '' : ((n<=7 && d.tone==='red') ? 'red' : (d.tone==='blue'?'blue':(d.tone==='red'?'red':'')));
+    const hot = !passed && d.tone==='red' && n<=7;
     dlCard.appendChild(el(`
       <div class="row">
         <div class="rt">
           <b>${esc(d.label)}</b>
           <small>${fmtMD(d.date)} ${d.date.includes('T')?d.date.split('T')[1]:''} · ${esc(d.desc)}</small>
         </div>
-        <div class="rv"><span class="chip ${tone}">${passed?'지남':ddayText(d.date)}</span></div>
+        <div class="rv" style="color:${passed?'var(--t4)':(hot?'var(--neg)':'var(--t2)')}">${passed?'지남':ddayText(d.date)}</div>
       </div>`));
   });
-  root.appendChild(el('<div class="sec-title">마감</div>'));
-  root.appendChild(dlCard);
-
-  /* 가장 급한 일 */
-  const next = TRIP.todos.filter(t=>!(t.done||state[t.id])).slice(0,3);
-  root.appendChild(el('<div class="sec-title">지금 할 일</div>'));
-  if(next.length===0){
-    root.appendChild(el('<div class="card"><div class="card-pad muted">남은 할 일이 없어요.</div></div>'));
-  } else {
-    const c = el('<div class="card"></div>');
-    next.forEach(t=>{
-      c.appendChild(el(`
-        <div class="chk" data-id="${t.id}">
-          ${icon(t.type,true)}
-          <div class="ct"><b>${esc(t.title)}</b><small>${esc(t.when)}${t.why?' · '+esc(t.why):''}</small></div>
-          ${t.urgent?'<span class="chip red">먼저</span>':''}
-          <div class="box">${checkSvg()}</div>
-        </div>`));
-    });
-    root.appendChild(c);
-  }
+  dlB.appendChild(dlCard);
+  A.appendChild(dlB);
 
   /* 확정 요약 */
-  root.appendChild(el('<div class="sec-title">확정된 것</div>'));
+  const bkB = blk(5,'확정된 것');
   const cc = el('<div class="card"></div>');
   TRIP.bookings.forEach(b=>{
     cc.appendChild(el(`
       <div class="row">
-        ${icon(b.type,true)}
+        ${icon(b.type)}
         <div class="rt"><b>${esc(b.title)}</b><small>${esc(b.sub)}</small></div>
         <div class="rv">${fmtMD(b.date)}</div>
       </div>`));
   });
   if(!TRIP.bookings.length) cc.appendChild(el('<div class="card-pad muted">아직 확정된 예약이 없어요.</div>'));
-  root.appendChild(cc);
+  bkB.appendChild(cc);
+  B.appendChild(bkB);
+
+  root.appendChild(wrap);
   bindChecks(root);
-}
-
-function checkSvg(){
-  return '<svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2l2.6 2.6L10 3.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-}
-/* 항목 유형 아이콘 — 인라인 SVG (이모지 대신) */
-const ICONS = {
-  flight: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
-  train:  '<path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>',
-  stay:   '<path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/>',
-  ticket: '<path d="M22 10V6c0-1.11-.9-2-2-2H4c-1.1 0-1.99.89-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/>',
-  tour:   '<path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/>',
-  post:   '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>'
-};
-const TYPE_LABEL = { flight:'항공', train:'기차', stay:'숙소', ticket:'입장권', tour:'일정', post:'준비' };
-function icon(type, small){
-  const t = ICONS[type] ? type : 'post';
-  return `<div class="ic ${t} ${small?'sm':''}" aria-label="${TYPE_LABEL[t]}"><svg viewBox="0 0 24 24">${ICONS[t]}</svg></div>`;
-}
-const chevSvg = '<span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>';
-
-function moveIcon(type){
-  if(type==='flight') return '<span class="chip blue">항공</span>';
-  if(type==='train')  return '<span class="chip green">기차</span>';
-  return '';
 }
 
 /* ── 하루 동선 지도 (Leaflet + CARTO 타일, 키 불필요) ─────────────
    데이터: TRIP.routes["YYYY-MM-DD"] = {…} 또는 [{title,…},…] (안이 여러 개면 칩으로 전환)
    stop = {t,name,lat,lng,d,stay,move,by} — move는 이 정차까지 오는 방법 텍스트,
    by는 walk(기본)·transit·train·flight·bus·taxi·boat·run. walk가 아니면 걷기 합계에서 뺍니다. */
+const ROUTE_COLOR = '#e3b25a';
 let leafletP=null;
 function loadLeaflet(){
   if(window.L) return Promise.resolve(window.L);
@@ -1035,148 +1418,181 @@ function gmapsDirUrl(r){
   const wp=s.slice(1,-1).slice(0,9).map(p).join('|');
   return 'https://www.google.com/maps/dir/?api=1&origin='+p(s[0])+'&destination='+p(s[s.length-1])+(wp?'&waypoints='+encodeURIComponent(wp):'')+'&travelmode='+(r.mode||'walking');
 }
-function routeHTML(d, color){
+function routeHTML(d){
   const vs=routeVariants(d.date); if(!vs.length) return '';
   let idx=state['route.'+d.date]|0; if(idx>=vs.length) idx=0;
   const r=vs[idx]; if(!r.stops||r.stops.length<2) return '';
   const km=walkKm(r);
-  const tabs=vs.length>1?'<div class="gsub" style="padding:0 0 10px">'+vs.map((v,i)=>'<button class="fc '+(i===idx?'on':'')+'" data-rv="'+i+'">'+esc(v.title||('안 '+(i+1)))+'</button>').join('')+'</div>':'';
+  const tabs=vs.length>1?'<div class="gsub" style="padding:0 0 12px">'+vs.map((v,i)=>'<button class="fc '+(i===idx?'on':'')+'" data-rv="'+i+'">'+esc(v.title||('안 '+(i+1)))+'</button>').join('')+'</div>':'';
   const li=r.stops.map((x,i)=>{
-    const leg=i>0?'<div class="rleg'+(isWalkLeg(x)?'':' t')+'">↓ '+esc(legText(r.stops[i-1],x))+'</div>':'';
-    return leg+'<li><span class="rn" style="background:'+color+'">'+(i+1)+'</span><div class="rt"><b><span>'+esc(x.t||'')+'</span>'+esc(x.name)+(x.stay?' <span class="chip" style="font-size:11px;padding:1px 6px;margin-left:4px">'+esc(x.stay)+'</span>':'')+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</div></li>';
+    const leg=i>0?'<div class="rleg">'+esc(legText(r.stops[i-1],x))+'</div>':'';
+    return leg+'<li><span class="rn" style="background:'+ROUTE_COLOR+'">'+(i+1)+'</span><div class="rt"><b><span>'+esc(x.t||'')+'</span>'+esc(x.name)+(x.stay?' <span class="chip">'+esc(x.stay)+'</span>':'')+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</div></li>';
   }).join('');
-  return '<div class="route" data-route="'+esc(d.date)+'" data-rv-idx="'+idx+'"><div class="rhead">동선 <span class="chip">'+r.stops.length+'곳'+(km>0.3?' · 걷기 약 '+km.toFixed(1)+'km':'')+'</span>'+(r.tentative?'<span class="chip orange">확정 대기</span>':'')+'</div>'
+  return '<div class="route" data-route="'+esc(d.date)+'" data-rv-idx="'+idx+'"><div class="rhead">동선 <span class="chip">'+r.stops.length+'곳'+(km>0.3?' · 걷기 약 '+km.toFixed(1)+'km':'')+'</span>'+(r.tentative?'<span class="chip gold">확정 대기</span>':'')+'</div>'
     +tabs
-    +'<div class="rmap"><div class="gal-note">지도 불러오는 중…</div></div>'
+    +'<div class="rmap"><div class="gal-note">지도 불러오는 중</div></div>'
     +(r.note?'<div class="rnote">'+esc(r.note)+'</div>':'')
     +'<ul class="rstops">'+li+'</ul>'
-    +'<a class="btn" href="'+esc(gmapsDirUrl(r))+'" target="_blank" rel="noopener">구글맵 길찾기로 열기 (전체 경로)</a></div>';
+    +'<a class="btn" href="'+esc(gmapsDirUrl(r))+'" target="_blank" rel="noopener">구글맵 길찾기로 열기</a></div>';
 }
 let routeMaps={};
-function mountRouteMap(box, date, color){
+function mountRouteMap(box, date){
   const idx=box.dataset.rvIdx|0, key=date+'#'+idx;
   const r=routeVariants(date)[idx]; if(!r) return;
   const mapEl=box.querySelector('.rmap'); if(!mapEl) return;
   if(routeMaps[key]&&routeMaps[key]._container===mapEl){ setTimeout(()=>routeMaps[key].invalidateSize(),50); return; }
   loadLeaflet().then(L=>{
     mapEl.innerHTML='';
-    const dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
     const map=L.map(mapEl,{scrollWheelZoom:false,attributionControl:true});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(dark?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
     const pts=r.stops.map(x=>[x.lat,x.lng]);
     r.stops.forEach((x,i)=>{
       if(i===0) return;
       const seg=[[r.stops[i-1].lat,r.stops[i-1].lng],[x.lat,x.lng]];
-      if(isWalkLeg(x)) L.polyline(seg,{color:color,weight:4,opacity:.85,dashArray:'1 8',lineCap:'round'}).addTo(map);
-      else L.polyline(seg,{color:color,weight:2.5,opacity:.45}).addTo(map);
+      if(isWalkLeg(x)) L.polyline(seg,{color:ROUTE_COLOR,weight:4,opacity:.85,dashArray:'1 8',lineCap:'round'}).addTo(map);
+      else L.polyline(seg,{color:ROUTE_COLOR,weight:2.5,opacity:.45}).addTo(map);
     });
     r.stops.forEach((x,i)=>{
-      L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="rmark" style="background:'+color+'">'+(i+1)+'</div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup('<b>'+(i+1)+'. '+esc(x.name)+'</b>'+(x.t?'<br>'+esc(x.t):''));
+      L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="rmark" style="background:'+ROUTE_COLOR+'">'+(i+1)+'</div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup('<b>'+(i+1)+'. '+esc(x.name)+'</b>'+(x.t?'<br>'+esc(x.t):''));
     });
     map.fitBounds(pts,{padding:[28,28]});
     routeMaps[key]=map;
     setTimeout(()=>map.invalidateSize(),50);
-  }).catch(()=>{ mapEl.innerHTML='<div class="gal-note">지도를 불러오지 못했어요. 인터넷이 연결되면 다시 시도합니다. 아래 버튼으로 구글맵에서 볼 수 있어요.</div>'; });
+  }).catch(()=>{ mapEl.innerHTML='<div class="gal-note">지도를 불러오지 못했어요. 인터넷이 연결되면 다시 시도해요. 아래 버튼으로 구글맵에서 볼 수 있어요.</div>'; });
+}
+function bindRoute(scope, d){
+  const rb=scope.querySelector('.route'); if(!rb) return null;
+  rb.addEventListener('click',e=>e.stopPropagation());
+  rb.querySelectorAll('[data-rv]').forEach(b=>b.addEventListener('click',()=>{ state['route.'+d.date]=+b.dataset.rv; save(); render(); }));
+  return rb;
 }
 
 /* ── 일정 ───────────────────────────────────────────────── */
+function dayTags(d){
+  return (d.move?moveTag(d.move):'')
+    +(d.stay?`<span class="chip">${esc(d.stay)} 숙박${d.stayFixed?' · 확정':''}</span>`:'')
+    +(d.flexible?'<span class="chip gold">유연한 날</span>':'')
+    +(d.draft?'<span class="chip gold">제안</span>':'');
+}
+function dayExtrasHTML(d){
+  return `<ul class="items">${(d.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    ${d.options?`<div class="opts">${d.options.map(o=>`<div class="o">${esc(o)}</div>`).join('')}</div>`:''}
+    ${d.tip?`<div class="tip"><b>참고</b>${esc(d.tip)}</div>`:''}
+    ${d.link==='countdown'&&TRIP.countdown?`<div class="dguide"><button class="linkbtn" data-go="countdown">${svg('timer')}카운트다운 비교 보기</button></div>`:''}
+    ${routeHTML(d)}
+    ${dayGuideLinks(d.date)}`;
+}
+function bindDayLinks(scope){
+  scope.querySelectorAll('.dguide button[data-spot]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); openGuideSpot(b.dataset.spot); }));
+  scope.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); go(b.dataset.go); }));
+}
+function defaultDay(){
+  const it=TRIP.itinerary;
+  return (it.find(d=>dayDiff(parse(d.date),TODAY)>=0)||it[0]).date;
+}
+function staysCard(){
+  if(!(TRIP.stays && TRIP.stays.length)) return null;
+  return el(`<div class="card"><div class="card-pad">${TRIP.stays.map(s=>`<div class="kv"><div class="k">${esc(s.k)}</div><div class="v">${esc(s.v)}${s.fixed?' <span class="chip green">확정</span>':''}</div></div>`).join('')}</div></div>`);
+}
 function renderPlan(){
   const root=$('#tab-plan'); root.innerHTML=''; routeMaps={};
-  root.appendChild(el('<div class="sec-title">전체 일정</div>'));
-  root.appendChild(el('<div class="sec-desc">날짜를 누르면 상세가 열립니다.</div>'));
-  const card = el('<div class="card"></div>');
 
+  if(isDesk()){
+    let sel=state['plan.sel']; if(!TRIP.itinerary.some(d=>d.date===sel)) sel=defaultDay();
+    root.appendChild(el('<div class="sec-title">전체 일정</div>'));
+    const md=el('<div class="md"><div><div class="card md-list"></div><div class="sec-title">숙박</div></div><div class="md-detail-wrap"><div class="card dd"></div></div></div>');
+    const list=md.querySelector('.md-list');
+    TRIP.itinerary.forEach(d=>{
+      const n=dayDiff(parse(d.date),TODAY);
+      const row=el(`<div class="mdr ${d.date===sel?'on':''} ${n===0?'now':''}" style="${n<0?'opacity:.55':''}">
+        <span class="md-date">${fmtMD(d.date)} ${d.dow}</span>
+        <div class="mt"><b>${esc(d.label)}</b><small>${esc(d.stay?d.stay+' 숙박':'')}${d.draft?' · 제안':''}</small></div>
+        <span class="mono" style="color:var(--t3)">${ddayText(d.date)}</span></div>`);
+      row.addEventListener('click',()=>{ state['plan.sel']=d.date; save(); renderPlan(); });
+      list.appendChild(row);
+    });
+    const sc=staysCard(); if(sc) md.children[0].appendChild(sc); else md.children[0].lastChild.remove();
+    const d=TRIP.itinerary.find(x=>x.date===sel);
+    const dd=md.querySelector('.dd');
+    dd.innerHTML=`<div class="dd-head"><div class="t"><span class="mono">${fmtMD(d.date)} (${d.dow}) · ${ddayText(d.date)}</span><h2>${esc(d.label)}</h2></div></div>
+      <div class="dd-tags">${dayTags(d)}</div>${dayExtrasHTML(d)}`;
+    bindDayLinks(dd);
+    const rb=bindRoute(dd,d); if(rb) setTimeout(()=>mountRouteMap(rb,d.date),0);
+    root.appendChild(md);
+    return;
+  }
+
+  root.appendChild(el('<div class="sec-title">전체 일정</div>'));
+  root.appendChild(el('<div class="sec-desc">날짜를 누르면 상세가 열려요.</div>'));
+  const card = el('<div class="card"></div>');
   TRIP.itinerary.forEach(d=>{
-    /* 이동일은 도착 도시 색으로 표시 */
-    const cityKey = (d.city === '이동' && d.stay && TRIP.cities[d.stay]) ? d.stay : d.city;
-    const color = (TRIP.cities[cityKey]||{}).color || '#8B95A1';
     const openKey = 'day.'+d.date;
     const isOpen = !!state[openKey];
-    const past = dayDiff(parse(d.date), TODAY) < 0;
+    const n = dayDiff(parse(d.date), TODAY);
     const node = el(`
-      <div class="day ${isOpen?'open':''}" data-day="${openKey}" style="${past?'opacity:.5':''}">
-        <span class="dot" style="color:${color}"></span>
+      <div class="day ${isOpen?'open':''} ${n<0?'past':''} ${n===0?'now':''}" data-day="${openKey}">
+        <span class="tdot"></span>
         <div class="dhead">
           <span class="ddate">${fmtMD(d.date)} ${d.dow}</span>
           <span class="dlab">${esc(d.label)}</span>
-          <span class="chip">${ddayText(d.date)}</span>
+          <span class="mono" style="color:var(--t3)">${ddayText(d.date)}</span>
         </div>
-        <div class="dmeta">
-          ${d.move?moveIcon(d.move):''}
-          ${d.stay?`<span class="chip">${esc(d.stay)} 숙박${d.stayFixed?' · 확정':''}</span>`:''}
-          ${d.flexible?'<span class="chip orange">유연한 날</span>':''}
-          ${d.draft?'<span class="chip orange">제안</span>':''}
-        </div>
-        <div class="dbody">
-          <ul>${(d.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-          ${d.options?`<div class="opts">${d.options.map(o=>`<div class="o">${esc(o)}</div>`).join('')}</div>`:''}
-          ${d.tip?`<div class="tip"><b>참고</b>${esc(d.tip)}</div>`:''}
-          ${routeHTML(d, color)}
-          ${dayGuideLinks(d.date)}
-        </div>
+        <div class="dmeta">${dayTags(d)}</div>
+        <div class="dbody">${dayExtrasHTML(d)}</div>
       </div>`);
-    node.querySelectorAll('.dguide button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); openGuideSpot(b.dataset.spot); }));
-    const rb=node.querySelector('.route');
-    if(rb){
-      rb.addEventListener('click',e=>e.stopPropagation());
-      rb.querySelectorAll('[data-rv]').forEach(b=>b.addEventListener('click',()=>{ state['route.'+d.date]=+b.dataset.rv; save(); render(); }));
-      if(isOpen) setTimeout(()=>mountRouteMap(rb,d.date,color),0);
-    }
+    bindDayLinks(node);
+    const rb=bindRoute(node,d);
+    if(rb && isOpen) setTimeout(()=>mountRouteMap(rb,d.date),0);
+    node.addEventListener('click',()=>{
+      state[openKey]=!state[openKey]; save(); node.classList.toggle('open');
+      if(rb && node.classList.contains('open')) mountRouteMap(rb,d.date);
+    });
     card.appendChild(node);
   });
   root.appendChild(card);
-
-  if(TRIP.stays && TRIP.stays.length){
-    root.appendChild(el('<div class="sec-title">숙박</div>'));
-    root.appendChild(el(`<div class="card"><div class="card-pad">${TRIP.stays.map(s=>`<div class="kv"><div class="k">${esc(s.k)}</div><div class="v">${esc(s.v)}${s.fixed?' <span class="chip green">확정</span>':''}</div></div>`).join('')}</div></div>`));
-  }
-
-  root.querySelectorAll('.day').forEach(n=>{
-    n.addEventListener('click',()=>{ const k=n.dataset.day; state[k]=!state[k]; save(); n.classList.toggle('open');
-      const rb=n.querySelector('.route'); if(rb&&n.classList.contains('open')){ const date=rb.dataset.route; const color=getComputedStyle(n.querySelector('.dot')).color; mountRouteMap(rb,date,color); } });
-  });
+  const sc=staysCard();
+  if(sc){ root.appendChild(el('<div class="sec-title">숙박</div>')); root.appendChild(sc); }
 }
 
 /* ── 예약 ───────────────────────────────────────────────── */
 function renderBook(){
   const root=$('#tab-book'); root.innerHTML='';
+  const [wrap, A, B] = cols();
 
-  root.appendChild(el('<div class="sec-title">확정 예약</div>'));
-  root.appendChild(el('<div class="sec-desc">항목을 누르면 상세가 열립니다. 예약번호는 이 페이지에 없어요. 항공사·아고다 앱에서 확인하세요.</div>'));
+  const bkB = blk(1,'확정 예약','항목을 누르면 상세가 열려요. 예약번호는 이 페이지에 없어요. 항공사·아고다 앱에서 확인하세요.');
   TRIP.bookings.forEach(b=>{
     const key='bk.'+b.id, open=!!state[key];
     const card = el(`<div class="card bk ${open?'open':''}" data-key="${key}">
       <div class="bk-head">
         ${icon(b.type)}
         <div class="bt"><b>${esc(b.title)}</b><small>${fmtMD(b.date)} · ${esc(b.sub)}</small></div>
-        <span class="chip green">확정</span>
         ${chevSvg}
       </div>
       <div class="bk-body">
         <div class="card-pad">
-          ${b.rows.map(r=>`<div class="kv"><div class="k">${esc(r.k)}</div><div class="v ${r.warn?'warn':''}">${esc(r.v)}${r.copy?` <button class="chip blue" data-copy="${esc(r.v)}" style="border:none;cursor:pointer;font-family:inherit">복사</button>`:''}</div></div>`).join('')}
-          ${b.breakdown?`<div class="muted" style="margin-top:6px">${esc(b.breakdown)}</div>`:''}
-          ${b.channel?`<div class="muted" style="margin-top:6px">예약처 ${esc(b.channel)}</div>`:''}
+          ${b.rows.map(r=>`<div class="kv"><div class="k">${esc(r.k)}</div><div class="v ${r.warn?'warn':''}">${esc(r.v)}${r.copy?` <button class="copy" data-copy="${esc(r.v)}">복사</button>`:''}</div></div>`).join('')}
+          ${b.breakdown?`<div class="muted" style="margin-top:8px">${esc(b.breakdown)}</div>`:''}
+          ${b.channel?`<div class="muted" style="margin-top:8px">예약처 ${esc(b.channel)}</div>`:''}
         </div>
         ${b.note?`<div class="note">${esc(b.note)}</div>`:''}
-        ${b.map?`<div class="btn-row" style="padding-top:16px"><a class="btn" href="${esc(b.map)}" target="_blank" rel="noopener">지도</a></div>`:''}
+        ${b.map?`<div class="btn-row" style="padding-top:16px"><a class="btn" href="${esc(b.map)}" target="_blank" rel="noopener">${svg('pin')}지도</a></div>`:''}
       </div>
     </div>`);
     card.querySelector('.bk-head').addEventListener('click',()=>{ state[key]=!state[key]; save(); card.classList.toggle('open'); });
-    root.appendChild(card);
+    bkB.appendChild(card);
   });
+  A.appendChild(bkB);
 
-  root.appendChild(el('<div class="sec-title">남은 할 일</div>'));
-  root.appendChild(el('<div class="sec-desc">우선순위 순입니다. 줄을 누르면 설명이 열리고, 오른쪽 박스로 완료 표시를 해요.</div>'));
+  const tdB = blk(2,'남은 할 일','우선순위 순이에요. 줄을 누르면 설명이 열리고, 왼쪽 상자로 완료 표시를 해요.');
   const c = el('<div class="card"></div>');
   TRIP.todos.forEach(t=>{
-    const okey='td.'+t.id;
+    const okey='td.'+t.id, done=!!(t.done||state[t.id]);
     const node = el(`
-      <div class="td ${(t.done||state[t.id])?'done':''} ${state[okey]?'open':''}">
+      <div class="td ${done?'done':''} ${state[okey]?'open':''}">
         <div class="td-head">
-          ${icon(t.type)}
-          <div class="tt"><b>${esc(t.title)}</b><small>${esc(t.when)} · ${TYPE_LABEL[t.type]||''}${t.urgent && !(t.done||state[t.id])?' · <span class="chip red" style="padding:2px 6px;font-size:11px">먼저</span>':''}</small></div>
           <div class="box" data-id="${t.id}">${checkSvg()}</div>
+          <div class="tt"><b>${esc(t.title)}</b><small><span>${esc(t.when)}</span><span>${TYPE_LABEL[t.type]||''}</span>${t.urgent && !done?'<span style="color:var(--neg)">먼저</span>':''}</small></div>
+          ${icon(t.type)}
         </div>
         ${t.why?`<div class="td-body">${esc(t.why)}</div>`:''}
       </div>`);
@@ -1188,17 +1604,17 @@ function renderBook(){
     node.querySelector('.box').addEventListener('click',e=>{ e.stopPropagation(); if(t.done){ toast('끝난 항목이에요'); return; } toggle(t.id); });
     c.appendChild(node);
   });
-  root.appendChild(c);
+  tdB.appendChild(c);
+  B.appendChild(tdB);
 
-  root.appendChild(el('<div class="sec-title">확인한 자료</div>'));
-  root.appendChild(el('<div class="sec-desc">원본은 이 페이지에 올리지 않아요. 각 앱과 메일에서 보세요.</div>'));
+  const dcB = blk(3,'확인한 자료','원본은 이 페이지에 올리지 않아요. 각 앱과 메일에서 보세요.');
   const d = el('<div class="card"></div>');
   TRIP.docs.forEach(x=>{
     if(x.done){
       d.appendChild(el(`
         <div class="row">
           <div class="rt"><b>${esc(x.label)}</b><small>${esc(x.need)}</small></div>
-          <div class="rv"><span class="chip green">확인</span></div>
+          <span class="chip green">확인</span>
         </div>`));
     } else {
       d.appendChild(el(`
@@ -1208,8 +1624,10 @@ function renderBook(){
         </div>`));
     }
   });
-  root.appendChild(d);
+  dcB.appendChild(d);
+  B.appendChild(dcB);
 
+  root.appendChild(wrap);
   bindChecks(root);
   root.querySelectorAll('[data-copy]').forEach(b=>{
     b.addEventListener('click',e=>{e.stopPropagation();copy(b.dataset.copy);});
@@ -1217,7 +1635,12 @@ function renderBook(){
 }
 
 /* ── 맛집 ───────────────────────────────────────────────── */
-/* 맛집 — 가이드 탭 안의 하위 화면. root(컨테이너)와 도시를 받아 그립니다. */
+function foodDetailHTML(f){
+  return `<div><b style="color:var(--t1);font-weight:500">${esc(f.name)}</b></div>
+    <div style="margin-top:4px">추천 메뉴 — ${esc(f.menu)}</div>
+    <div style="margin-top:4px">${esc(f.note)}</div>
+    <a class="btn" href="${esc(f.gmaps)}" target="_blank" rel="noopener">${svg('pin')}구글맵에서 열기</a>`;
+}
 function renderFood(root, city){
   root.innerHTML='';
   const cats=[...new Set(TRIP.food.filter(f=>f.city===city).map(f=>f.cat))];
@@ -1236,26 +1659,35 @@ function renderFood(root, city){
   root.appendChild(catBar);
 
   const list=TRIP.food.filter(f=>f.city===city && (!cat || f.cat===cat));
+  const rate = f => f.rating!=null?`<b><span class="star">★</span> ${f.rating.toFixed(1)}</b><small>리뷰 ${f.reviews!=null?f.reviews.toLocaleString('ko-KR'):''}</small>`:'<small>평점 미확인</small>';
+
+  if(isDesk() && !document.body.classList.contains('guide-all') && list.length){
+    let sel=state['food.sel']; if(!list.some(f=>f.name===sel)) sel=list[0].name;
+    const md=el('<div class="md"><div class="card md-list"></div><div class="md-detail-wrap"><div class="card dd"></div></div></div>');
+    list.forEach(f=>{
+      const row=el(`<div class="mdr ${f.name===sel?'on':''}"><div class="mt"><b>${esc(f.name_ko)}${f.kr?'<span class="kr">한국인 추천</span>':''}</b><small>${esc(f.cat)} · ${esc(f.price||'')} · ${esc(f.area)}</small></div></div>`);
+      row.addEventListener('click',()=>{ state['food.sel']=f.name; save(); renderFood(root, city); });
+      md.querySelector('.md-list').appendChild(row);
+    });
+    const f=list.find(x=>x.name===sel);
+    md.querySelector('.dd').innerHTML=`<div class="dd-head"><div class="t"><span class="mono">${esc(f.cat)} · ${esc(f.price||'')}</span><h2>${esc(f.name_ko)}</h2><div class="gs-sub">${esc(f.area)}</div></div><div class="fr-rate" style="text-align:right">${rate(f)}</div></div>
+      <div class="dd-tags">${f.kr?'<span class="chip gold">한국인 추천</span>':''}</div><div class="dd-body">${foodDetailHTML(f)}</div>`;
+    root.appendChild(md);
+    return;
+  }
+
   const card=el('<div class="card"></div>');
   list.forEach(f=>{
-    const rev = f.reviews!=null ? f.reviews.toLocaleString('ko-KR') : null;
     const node=el(`
       <div class="food-row">
         <div class="fr-head">
           <div class="fr-main">
-            <b>${esc(f.name_ko)}</b> ${f.kr?'<span class="chip orange" style="font-size:11px;padding:2px 7px">한국인 추천</span>':''}
+            <b>${esc(f.name_ko)}</b>${f.kr?'<span class="kr">한국인 추천</span>':''}
             <div class="fr-sub">${esc(f.cat)} · ${esc(f.price||'')} · ${esc(f.area)}</div>
           </div>
-          <div class="fr-rate">
-            ${f.rating!=null?`<b><span class="star">★</span> ${f.rating.toFixed(1)}</b><small>리뷰 ${rev}</small>`:'<small>평점 미확인</small>'}
-          </div>
+          <div class="fr-rate">${rate(f)}</div>
         </div>
-        <div class="fr-body">
-          <div><b style="color:var(--t1)">${esc(f.name)}</b></div>
-          <div style="margin-top:4px">추천 — ${esc(f.menu)}</div>
-          <div style="margin-top:4px">${esc(f.note)}</div>
-          <a class="btn" href="${esc(f.gmaps)}" target="_blank" rel="noopener">구글맵에서 열기</a>
-        </div>
+        <div class="fr-body">${foodDetailHTML(f)}</div>
       </div>`);
     node.querySelector('.fr-head').addEventListener('click',()=>node.classList.toggle('open'));
     card.appendChild(node);
@@ -1269,7 +1701,7 @@ const G = ()=>TRIP.guide||{cities:[],spots:[],background:[],keywords:[],etiquett
 /* 문단 텍스트 → <p>. 빈 줄로 문단을 나눕니다. */
 const paras = (t)=> String(t||'').split(/\n\s*\n/).filter(p=>p.trim()).map(p=>'<p>'+esc(p.trim()).replace(/\n/g,'<br>')+'</p>').join('');
 
-/* 일정 탭에서 그날 방문하는 명소로 점프하는 칩 */
+/* 일정 탭에서 그날 방문하는 명소로 점프하는 버튼 */
 function dayGuideLinks(iso){
   const md=fmtMD(iso);
   const list=G().spots.filter(s=>(s.visit||'').split(',').map(x=>x.trim()).includes(md));
@@ -1278,9 +1710,9 @@ function dayGuideLinks(iso){
 }
 function openGuideSpot(id){
   const s=G().spots.find(x=>x.id===id); if(!s) return;
-  state['guide.city']=s.city; state['guide.sub']='spots'; state['guide.open.'+id]=true; save();
-  cur='guide'; store.set(TAB_KEY,cur); render();
-  const n=document.querySelector('[data-gs="'+id+'"]'); if(n) setTimeout(()=>n.scrollIntoView({block:'start',behavior:'smooth'}),50);
+  state['guide.city']=s.city; state['guide.sub']='spots'; state['guide.open.'+id]=true; state['guide.sel.'+s.city]=id; save();
+  render(); go('guide');
+  const n=document.querySelector('[data-gs="'+id+'"]'); if(n && !isDesk()) setTimeout(()=>n.scrollIntoView({block:'start',behavior:'smooth'}),50);
 }
 
 /* 사진: 위키백과 REST API(CORS 허용)에서 문서의 이미지 목록을 받아 앞쪽 3~4장을 씁니다.
@@ -1296,7 +1728,7 @@ function galleryHTML(spot){
     }).join('')+'</div>';
   }
   if(!spot.wiki) return '';
-  return '<div class="gal" data-wiki-gal="'+esc(spot.id)+'"><div class="gal-note">사진 불러오는 중…</div></div>';
+  return '<div class="gal" data-wiki-gal="'+esc(spot.id)+'"><div class="gal-note">사진 불러오는 중</div></div>';
 }
 function loadWikiGallery(spot, box){
   if(!spot.wiki){ box.innerHTML='<div class="gal-note">사진 없음</div>'; return; }
@@ -1319,50 +1751,76 @@ function loadWikiGallery(spot, box){
       return {src, caption:cap.length>70?cap.slice(0,70)+'…':cap};
     });
     imgCache[key]=out; paint(out);
-  }).catch(()=>{ box.innerHTML='<div class="gal-note">사진을 불러오지 못했어요. 인터넷이 연결되면 다시 시도합니다.</div>'; })
+  }).catch(()=>{ box.innerHTML='<div class="gal-note">사진을 불러오지 못했어요. 인터넷이 연결되면 다시 시도해요.</div>'; })
     .finally(()=>{ if(timer) clearTimeout(timer); });
 }
 function spotBodyHTML(s){
   const pr=s.practical||{};
-  const kv=[['운영',pr.hours],['요금',pr.price],['예약',pr.booking],['팁',pr.tip]].filter(x=>x[1]).map(x=>'<div class="kv"><div class="k">'+x[0]+'</div><div class="v" style="font-weight:500">'+esc(x[1])+'</div></div>').join('');
+  const kv=[['운영',pr.hours],['요금',pr.price],['예약',pr.booking],['팁',pr.tip]].filter(x=>x[1]).map(x=>'<div class="kv"><div class="k">'+x[0]+'</div><div class="v" style="font-weight:400;color:var(--t2)">'+esc(x[1])+'</div></div>').join('');
   const wikiUrl=s.wiki?('https://'+s.wiki.lang+'.wikipedia.org/wiki/'+encodeURIComponent(s.wiki.title.replace(/ /g,'_'))):null;
-  return (s.summary?'<p><b style="color:var(--t1)">'+esc(s.summary)+'</b></p>':'')
+  return (s.summary?'<p style="color:var(--t1)">'+esc(s.summary)+'</p>':'')
     + galleryHTML(s)
     + (s.history?'<h4>역사</h4>'+paras(s.history):'')
     + (s.see?'<h4>볼거리</h4>'+paras(s.see):'')
     + (s.trivia&&s.trivia.length?'<h4>여담</h4><ul class="tri">'+s.trivia.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')
     + (kv?'<h4>실용 정보</h4>'+kv:'')
-    + '<div class="btnrow">'+(s.map?'<a class="btn" href="'+esc(s.map)+'" target="_blank" rel="noopener">지도</a>':'')+(wikiUrl?'<a class="btn" href="'+wikiUrl+'" target="_blank" rel="noopener">위키백과</a>':'')+'</div>';
+    + '<div class="btnrow">'+(s.map?'<a class="btn" href="'+esc(s.map)+'" target="_blank" rel="noopener">'+svg('pin')+'지도</a>':'')+(wikiUrl?'<a class="btn" href="'+wikiUrl+'" target="_blank" rel="noopener">'+svg('ext')+'위키백과</a>':'')+'</div>';
+}
+function spotTags(s){
+  return (s.visit?'<span class="chip">'+esc(s.visit)+' 방문</span>':'')+(s.core?'<span class="chip green">일정 포함</span>':'')+(s.option?'<span class="chip">옵션</span>':'');
+}
+function wantBtn(s){
+  const on=!!state['want.'+s.id];
+  const b=el('<button class="want '+(on?'on':'')+'" title="가고 싶어요" aria-label="가고 싶어요"><svg viewBox="0 0 24 24">'+P.star+'</svg></button>');
+  b.addEventListener('click',e=>{
+    e.stopPropagation();
+    const k='want.'+s.id; state[k]=!state[k]; save(); b.classList.toggle('on', !!state[k]);
+    toast(state[k]?'가고 싶은 곳에 담았어요 (이 기기에만 저장)':'담기를 취소했어요');
+  });
+  return b;
 }
 function spotNode(s){
-  const openKey='guide.open.'+s.id, wantKey='want.'+s.id;
+  const openKey='guide.open.'+s.id;
   const isOpen=!!state[openKey]||document.body.classList.contains('guide-all');
   const node=el('<div class="gs '+(isOpen?'open':'')+'" data-gs="'+esc(s.id)+'">'
     +'<div class="gs-head"><div class="gs-main"><b>'+esc(s.name)+'</b>'
     +'<div class="gs-sub">'+esc(s.orig||'')+(s.tag?' · '+esc(s.tag):'')+'</div>'
-    +'<div class="gs-badges">'+(s.visit?'<span class="chip blue">'+esc(s.visit)+' 방문</span>':'')+(s.core?'<span class="chip green">일정 포함</span>':'')+(s.option?'<span class="chip">옵션</span>':'')+'</div>'
-    +'</div><button class="want '+(state[wantKey]?'on':'')+'" title="가고 싶어요"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4 6.3 20.5l1.2-6.4L2.8 9.7l6.4-.8z"/></svg></button></div>'
+    +'<div class="gs-badges">'+spotTags(s)+'</div>'
+    +'</div></div>'
     +'<div class="gs-body"></div></div>');
+  node.querySelector('.gs-head').appendChild(wantBtn(s));
   const body=node.querySelector('.gs-body');
   const fill=()=>{ if(body.dataset.filled) return; body.innerHTML=spotBodyHTML(s); body.dataset.filled='1';
     const gal=body.querySelector('[data-wiki-gal]'); if(gal) loadWikiGallery(s,gal); };
   if(isOpen) fill();
-  node.querySelector('.gs-head').addEventListener('click',e=>{
-    if(e.target.closest('.want')) return;
+  node.querySelector('.gs-head').addEventListener('click',()=>{
     if(document.body.classList.contains('guide-all')) return;
     state[openKey]=!state[openKey]; save(); node.classList.toggle('open'); if(node.classList.contains('open')) fill();
   });
-  node.querySelector('.want').addEventListener('click',()=>{
-    state[wantKey]=!state[wantKey]; save(); node.querySelector('.want').classList.toggle('on', !!state[wantKey]);
-    toast(state[wantKey]?'가고 싶은 곳에 담았어요 (이 기기에만 저장)':'담기를 취소했어요');
-  });
   return node;
+}
+function spotsDesktop(root, spots, cityId){
+  let sel=state['guide.sel.'+cityId]; if(!spots.some(s=>s.id===sel)) sel=spots[0].id;
+  const md=el('<div class="md"><div class="card md-list"></div><div class="md-detail-wrap"><div class="card dd"></div></div></div>');
+  spots.forEach(s=>{
+    const row=el(`<div class="mdr ${s.id===sel?'on':''}" data-gs="${esc(s.id)}"><div class="mt"><b>${esc(s.name)}</b><small>${esc(s.tag||s.orig||'')}</small></div></div>`);
+    row.appendChild(wantBtn(s));
+    row.addEventListener('click',()=>{ state['guide.sel.'+cityId]=s.id; save(); renderGuide(); });
+    md.querySelector('.md-list').appendChild(row);
+  });
+  const s=spots.find(x=>x.id===sel);
+  const dd=md.querySelector('.dd');
+  dd.innerHTML=`<div class="dd-head"><div class="t"><span class="mono">${esc(s.orig||'')}</span><h2>${esc(s.name)}</h2>${s.tag?'<div class="gs-sub">'+esc(s.tag)+'</div>':''}</div></div>
+    <div class="dd-tags">${spotTags(s)}</div><div class="dd-body">${spotBodyHTML(s)}</div>`;
+  dd.querySelector('.dd-head').appendChild(wantBtn(s));
+  const gal=dd.querySelector('[data-wiki-gal]'); if(gal) loadWikiGallery(s,gal);
+  root.appendChild(md);
 }
 function bgSectionHTML(sec){
   return '<div class="gbg">'+(sec.sections||[]).map(x=>'<h3>'+esc(x.h)+'</h3>'+(x.list?'<ul>'+x.list.map(li=>'<li>'+esc(li)+'</li>').join('')+'</ul>':'')+paras(x.body)).join('')+'</div>';
 }
 function keywordsHTML(list){
-  return '<div class="gbg">'+list.map(k=>'<div class="kw"><b>'+esc(k.name)+(k.orig?' <span style="font-weight:500;color:var(--t3);font-size:13px">'+esc(k.orig)+'</span>':'')+'</b>'+paras(k.body)+'</div>').join('')+'</div>';
+  return '<div class="gbg">'+list.map(k=>'<div class="kw"><b>'+esc(k.name)+(k.orig?' <span style="font-weight:400;color:var(--t3);font-size:13px">'+esc(k.orig)+'</span>':'')+'</b>'+paras(k.body)+'</div>').join('')+'</div>';
 }
 function etiquetteHTML(list){
   return '<div class="gbg">'+list.map(e=>'<h3>'+esc(e.title)+'</h3><ul>'+e.items.map(li=>'<li>'+esc(li)+'</li>').join('')+'</ul>').join('')+'</div>';
@@ -1371,22 +1829,22 @@ function etiquetteHTML(list){
 function renderGuide(){
   const root=$('#tab-guide'); root.innerHTML='';
   const g=G(); const all=document.body.classList.contains('guide-all');
-  root.appendChild(el('<div class="sec-title">가이드</div>'));
-  root.appendChild(el('<div class="sec-desc">'+esc(g.note||'명소·배경지식·맛집을 모았어요.')+(g.updated?' ('+esc(g.updated)+' 정리)':'')+'</div>'));
-  const tools=el('<div class="gtools"><button class="btn">'+(all?'접어서 보기':'전체 펼쳐 보기 · 인쇄용')+'</button></div>');
+  root.appendChild(el('<div class="sec-desc" style="margin-top:16px">'+esc(g.note||'명소·배경지식·맛집을 모았어요.')+(g.updated?' ('+esc(g.updated)+' 정리)':'')+'</div>'));
+  const tools=el('<div class="gtools"><button class="btn" style="width:auto">'+(all?'접어서 보기':'전체 펼쳐 보기 · 인쇄용')+'</button></div>');
   tools.querySelector('.btn').addEventListener('click',()=>{ document.body.classList.toggle('guide-all'); renderGuide(); window.scrollTo(0,0); if(document.body.classList.contains('guide-all')) toast('공유 → 인쇄 → PDF로 저장하면 오프라인 사본이 돼요'); });
   root.appendChild(tools);
   if(!g.cities.length){ root.appendChild(el('<div class="card"><div class="card-pad muted">가이드를 준비하고 있어요.</div></div>')); return; }
 
   if(all){ /* 전체 펼침: 도시 순서대로 명소 전부 + 배경지식 */
+    const box=el('<div class="guide-narrow"></div>'); root.appendChild(box);
     g.cities.forEach(c=>{
-      root.appendChild(el('<div class="gall-title" style="color:'+(c.color||'var(--t1)')+'">'+esc(c.name)+'</div>'));
-      if(c.intro) root.appendChild(el('<div class="gcity">'+esc(c.intro)+'</div>'));
-      const card=el('<div class="card"></div>'); g.spots.filter(s=>s.city===c.id).forEach(s=>card.appendChild(spotNode(s))); root.appendChild(card);
+      box.appendChild(el('<div class="gall-title">'+esc(c.name)+'</div>'));
+      if(c.intro) box.appendChild(el('<div class="gcity">'+esc(c.intro)+'</div>'));
+      const card=el('<div class="card"></div>'); g.spots.filter(s=>s.city===c.id).forEach(s=>card.appendChild(spotNode(s))); box.appendChild(card);
     });
-    g.background.forEach(b=>{ root.appendChild(el('<div class="gall-title">'+esc(b.title)+'</div>')); root.appendChild(el('<div class="card">'+bgSectionHTML(b)+'</div>')); });
-    if(g.keywords.length){ root.appendChild(el('<div class="gall-title">문화 키워드</div>')); root.appendChild(el('<div class="card">'+keywordsHTML(g.keywords)+'</div>')); }
-    if(g.etiquette.length){ root.appendChild(el('<div class="gall-title">에티켓 · 실용</div>')); root.appendChild(el('<div class="card">'+etiquetteHTML(g.etiquette)+'</div>')); }
+    g.background.forEach(b=>{ box.appendChild(el('<div class="gall-title">'+esc(b.title)+'</div>')); box.appendChild(el('<div class="card">'+bgSectionHTML(b)+'</div>')); });
+    if(g.keywords.length){ box.appendChild(el('<div class="gall-title">문화 키워드</div>')); box.appendChild(el('<div class="card">'+keywordsHTML(g.keywords)+'</div>')); }
+    if(g.etiquette.length){ box.appendChild(el('<div class="gall-title">에티켓 · 실용</div>')); box.appendChild(el('<div class="card">'+etiquetteHTML(g.etiquette)+'</div>')); }
     return;
   }
 
@@ -1407,9 +1865,10 @@ function renderGuide(){
     const sb=el('<div class="gsub"></div>');
     subs.forEach(s=>{ const b=el('<button class="fc '+(s.id===sub?'on':'')+'">'+esc(s.name)+'</button>'); b.addEventListener('click',()=>{ state['guide.sub']=s.id; save(); renderGuide(); }); sb.appendChild(b); });
     root.appendChild(sb);
-    if(sub==='kw') root.appendChild(el('<div class="card">'+keywordsHTML(g.keywords)+'</div>'));
-    else if(sub==='et') root.appendChild(el('<div class="card">'+etiquetteHTML(g.etiquette)+'</div>'));
-    else { const b=g.background.find(x=>x.id===sub); if(b) root.appendChild(el('<div class="card">'+bgSectionHTML(b)+'</div>')); }
+    const box=el('<div class="guide-narrow"></div>'); root.appendChild(box);
+    if(sub==='kw') box.appendChild(el('<div class="card">'+keywordsHTML(g.keywords)+'</div>'));
+    else if(sub==='et') box.appendChild(el('<div class="card">'+etiquetteHTML(g.etiquette)+'</div>'));
+    else { const b=g.background.find(x=>x.id===sub); if(b) box.appendChild(el('<div class="card">'+bgSectionHTML(b)+'</div>')); }
     return;
   }
 
@@ -1424,8 +1883,9 @@ function renderGuide(){
   }
 
   if(sub==='food'){ const box=el('<div></div>'); root.appendChild(box); renderFood(box, c.foodCity||c.name); return; }
-  if(c.intro) root.appendChild(el('<div class="gcity">'+esc(c.intro)+'</div>'));
+  if(c.intro) root.appendChild(el('<div class="gcity guide-narrow">'+esc(c.intro)+'</div>'));
   const spots=g.spots.filter(s=>s.city===c.id);
+  if(isDesk() && spots.length){ spotsDesktop(root, spots, c.id); return; }
   const card=el('<div class="card"></div>');
   spots.forEach(s=>card.appendChild(spotNode(s)));
   if(!spots.length) card.appendChild(el('<div class="card-pad muted">명소는 준비 중이에요.</div>'));
@@ -1435,24 +1895,23 @@ function renderGuide(){
 /* ── 정보 ───────────────────────────────────────────────── */
 function renderInfo(){
   const root=$('#tab-info'); root.innerHTML='';
+  const [wrap, A, B] = cols(true);
 
   /* 짐 체크리스트 — 체크 상태는 state['pack.<id>'], 기기별 저장 */
   if(TRIP.packing && TRIP.packing.groups){
-    const P=TRIP.packing;
-    const all=P.groups.flatMap(g=>g.items.map(i=>'pack.'+i.id));
+    const P_=TRIP.packing;
+    const all=P_.groups.flatMap(g=>g.items.map(i=>'pack.'+i.id));
     const done=all.filter(k=>state[k]).length;
-    root.appendChild(el('<div class="sec-title">짐 체크리스트</div>'));
-    root.appendChild(el(`<div class="sec-desc">${esc(P.note)} (${esc(P.updated)} 기준)</div>`));
+    const pk=blk(1,'짐 체크리스트',`${esc(P_.note)} (${esc(P_.updated)} 기준)`);
     const pct=all.length?Math.round(done/all.length*100):0;
-    root.appendChild(el(`
+    pk.appendChild(el(`
       <div class="card"><div class="prog">
-        <div class="pt" style="flex:1"><b>${done} / ${all.length} 챙김</b><small>${done===all.length?'다 쌌어요':(pct+'% · 체크는 이 기기에만 저장돼요')}</small>
-          <div style="height:6px;border-radius:99px;background:var(--card-sub);margin-top:10px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--blue);border-radius:99px;transition:width .2s"></div></div>
-        </div>
+        <b>${done} / ${all.length} 챙김</b><small>${done===all.length?'다 쌌어요':(pct+'% · 체크는 이 기기에만 저장돼요')}</small>
+        <div class="bar"><i style="width:${pct}%"></i></div>
       </div></div>`));
-    P.groups.forEach(g=>{
+    P_.groups.forEach(g=>{
       const gdone=g.items.filter(i=>state['pack.'+i.id]).length;
-      const card=el(`<div class="card"><div class="note" style="font-weight:700;color:var(--t1)">${esc(g.title)} <span style="font-weight:500;color:var(--t3)">${gdone}/${g.items.length}</span></div></div>`);
+      const card=el(`<div class="card"><div class="grp">${esc(g.title)} <span>${gdone}/${g.items.length}</span></div></div>`);
       g.items.forEach(i=>{
         card.appendChild(el(`
           <div class="chk ${state['pack.'+i.id]?'on':''}" data-id="pack.${i.id}">
@@ -1460,61 +1919,142 @@ function renderInfo(){
             <div class="ct"><b>${esc(i.t)}</b>${i.note?'<small>'+esc(i.note)+'</small>':''}</div>
           </div>`));
       });
-      root.appendChild(card);
+      pk.appendChild(card);
     });
-    bindChecks(root);
-    const pr=el('<div class="card"><div class="btn-row" style="padding:12px 20px"><button class="btn" id="btnPackReset">짐 체크만 초기화</button></div></div>');
-    root.appendChild(pr);
+    const pr=el('<div class="card"><div class="btn-row" style="padding:12px 16px"><button class="btn" id="btnPackReset">짐 체크만 초기화</button></div></div>');
+    pk.appendChild(pr);
     pr.querySelector('#btnPackReset').addEventListener('click',()=>{ if(confirm('짐 체크를 모두 지울까요?')){ all.forEach(k=>delete state[k]); save(); render(); toast('짐 체크를 비웠어요'); } });
+    A.appendChild(pk);
   }
 
-  root.appendChild(el('<div class="sec-title">알아둘 것</div>'));
+  const rk=blk(2,'알아둘 것');
   const r = el('<div class="card"></div>');
   TRIP.risks.forEach(x=>{
     r.appendChild(el(`<div class="row"><div class="rt"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></div>`));
   });
-  root.appendChild(r);
+  rk.appendChild(r);
+  B.appendChild(rk);
 
   /* 날씨 */
-  root.appendChild(el('<div class="sec-title">날씨</div>'));
-  root.appendChild(el(`<div class="sec-desc">${esc(TRIP.weather.note)} (${esc(TRIP.weather.updated)} 조사)</div>`));
+  const wb=blk(3,'날씨',`${esc(TRIP.weather.note)} (${esc(TRIP.weather.updated)} 조사)`);
   const w = el('<div class="card"></div>');
   TRIP.weather.cities.forEach(c=>{
-    const color=(TRIP.cities[c.city]||{}).color||'#8B95A1';
     w.appendChild(el(`
       <div class="row">
         <div class="rt">
-          <b><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${color};margin-right:6px;vertical-align:middle"></span>${esc(c.city)} <span class="muted" style="font-weight:600">${esc(c.when)}</span></b>
-          <small>비 ${esc(c.rain)}<br><span style="opacity:.9">${esc(c.tip)}</span></small>
+          <b>${esc(c.city)} <span style="font-weight:400;color:var(--t3);font-size:13px">${esc(c.when)}</span></b>
+          <small>비 ${esc(c.rain)}<br>${esc(c.tip)}</small>
         </div>
-        <div class="rv" style="white-space:nowrap"><b>${c.hi}°</b> <span class="muted">/ ${c.lo}°</span></div>
+        <div class="temp">${c.hi}° <span>/ ${c.lo}°</span></div>
       </div>`));
   });
-  root.appendChild(w);
-
+  wb.appendChild(w);
   const wh = el('<div class="card"></div>');
   TRIP.weather.highlights.forEach(x=>{
     wh.appendChild(el(`<div class="row"><div class="rt"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></div>`));
   });
   wh.appendChild(el(`<div class="note">챙길 것<br>${TRIP.weather.packing.map(x=>'· '+esc(x)).join('<br>')}</div>`));
-  root.appendChild(wh);
+  wb.appendChild(wh);
+  B.appendChild(wb);
 
   /* 연말연시 */
-  root.appendChild(el('<div class="sec-title">연말연시</div>'));
+  const eb=blk(4,'연말연시');
   const ev = el('<div class="card"></div>');
   (TRIP.events||[]).forEach(x=>{
     ev.appendChild(el(`<div class="row"><div class="rt"><b>${esc(x.t)}</b><small>${esc(x.when)} · ${esc(x.where)}<br>${esc(x.d)}</small></div></div>`));
   });
+  if(TRIP.countdown){
+    const lb=el(`<div class="btn-row" style="padding:12px 16px;border-top:1px solid var(--line)"><button class="btn">${svg('timer')}카운트다운 비교 보기</button></div>`);
+    lb.querySelector('button').addEventListener('click',()=>go('countdown'));
+    ev.appendChild(lb);
+  }
   if(TRIP.holidays && TRIP.holidays.length){
     ev.appendChild(el(`<div class="card-pad" style="border-top:1px solid var(--line)">${TRIP.holidays.map(h=>`<div class="kv"><div class="k">${esc(h.k)}</div><div class="v">${esc(h.v)}</div></div>`).join('')}</div>`));
   }
-  root.appendChild(ev);
+  eb.appendChild(ev);
+  B.appendChild(eb);
 
-  root.appendChild(el('<div class="sec-title">데이터 관리</div>'));
-  const reset = el('<div class="card"><div class="note">체크·펼침 상태는 이 브라우저에만 저장돼요.</div><div class="btn-row" style="padding:16px 20px"><button class="btn" id="btnReset">체크 상태 초기화</button></div></div>');
-  root.appendChild(reset);
-  $('#btnReset').addEventListener('click',()=>{
+  const db=blk(5,'데이터 관리');
+  const reset = el('<div class="card"><div class="note">체크·펼침 상태는 이 브라우저에만 저장돼요.</div><div class="btn-row" style="padding:16px"><button class="btn" id="btnReset">체크 상태 초기화</button></div></div>');
+  db.appendChild(reset);
+  B.appendChild(db);
+  reset.querySelector('#btnReset').addEventListener('click',()=>{
     if(confirm('체크한 내용을 모두 지울까요?')){ store.del(KEY); for(const k in state) delete state[k]; render(); toast('초기화했어요'); }
+  });
+
+  root.appendChild(wrap);
+  bindChecks(root);
+}
+
+/* ── 카운트다운 비교 ────────────────────────────────────── */
+function shareUrl(){ return location.href.split('#')[0]+'#countdown'; }
+function videoHTML(v){
+  const id=encodeURIComponent(v.id);
+  return `<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
+    <div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" onerror="this.remove()"><span class="pl">${playSvg}</span></div>
+    <div class="vt">${esc(v.t)}</div></a>`;
+}
+function renderCountdown(){
+  const root=$('#tab-countdown'); root.innerHTML='';
+  const cd=TRIP.countdown; if(!cd) return;
+
+  const intro=el(`<div class="cd-intro" style="margin-top:16px"><p>${esc(cd.intro)}</p><p>${esc(cd.conditions)}</p>
+    <div class="cd-share"><button class="btn primary" data-act="share">${svg('share')}친구에게 보내기</button><button class="btn" data-act="copy">${svg('link')}링크 복사</button></div></div>`);
+  intro.querySelector('[data-act="share"]').addEventListener('click',()=>{
+    const url=shareUrl();
+    if(navigator.share) navigator.share({title:'방콕 12/31 카운트다운 비교', url}).catch(()=>{});
+    else copy(url,'링크를 복사했어요. 친구에게 붙여 넣으면 이 화면이 열려요');
+  });
+  intro.querySelector('[data-act="copy"]').addEventListener('click',()=>copy(shareUrl(),'링크를 복사했어요. 친구에게 붙여 넣으면 이 화면이 열려요'));
+  root.appendChild(intro);
+
+  /* 한눈에 비교 */
+  root.appendChild(el('<div class="sec-title">한눈에 비교</div>'));
+  if(!isDesk()) root.appendChild(el('<div class="sec-desc">표는 옆으로 밀어서 볼 수 있어요. 이름을 누르면 자세한 설명으로 가요.</div>'));
+  const head='<tr><th></th>'+cd.options.map(o=>`<th class="${o.rec?'rec':''}" data-opt="${esc(o.id)}" style="cursor:pointer"><span class="k">${esc(o.id)}</span>${esc(o.name)}${o.rec?' · 추천':''}</th>`).join('')+'</tr>';
+  const body=cd.rows.map(r=>'<tr><th>'+esc(r.label)+'</th>'+cd.options.map(o=>`<td class="${o.rec?'rec':''}">${esc(o[r.k]||'')}</td>`).join('')+'</tr>').join('');
+  const table=el(`<div class="cmp-wrap"><table class="cmp"><thead>${head}</thead><tbody>${body}</tbody></table></div>`);
+  table.querySelectorAll('[data-opt]').forEach(th=>th.addEventListener('click',()=>{
+    const t=document.getElementById('opt-'+th.dataset.opt); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+  root.appendChild(table);
+
+  /* 하나씩 */
+  root.appendChild(el('<div class="sec-title">하나씩 보기</div>'));
+  root.appendChild(el('<div class="sec-desc">영상은 지난 몇 해 행사를 찍은 것이라 올해와 다를 수 있어요. 누르면 유튜브에서 열려요.</div>'));
+  cd.options.forEach(o=>{
+    const vids=(o.videos||[]);
+    const card=el(`<div class="card opt ${o.rec?'rec':''}" id="opt-${esc(o.id)}">
+      <div class="opt-head"><span class="k">${esc(o.id)}</span><div class="t"><b>${esc(o.name)}${o.rec?'<span class="chip gold">추천</span>':''}</b><small>${esc(o.place)} · ${esc(o.when)}</small></div></div>
+      <div class="opt-body"><div class="opt-cols">
+        <div>
+          <p>${esc(o.what)}</p>
+          <div class="pc"><div><b>맞는 점</b>${esc(o.good)}</div><div><b>걸리는 점</b>${esc(o.bad)}</div></div>
+          <div class="kv"><div class="k">숙소에서</div><div class="v" style="font-weight:400;color:var(--t2)">${esc(o.distance)}</div></div>
+          <div class="kv"><div class="k">귀가</div><div class="v" style="font-weight:400;color:var(--t2)">${esc(o.back)}</div></div>
+          <div class="kv"><div class="k">비용</div><div class="v" style="font-weight:400;color:var(--t2)">${esc(o.cost)}</div></div>
+          <div class="links">${(o.links||[]).map(l=>`<a class="linkbtn" href="${esc(l.url)}" target="_blank" rel="noopener">${svg('ext')}${esc(l.t)}</a>`).join('')}</div>
+        </div>
+        <div>
+          ${vids.length?`<div class="media-h">영상</div><div class="vids">${vids.map(videoHTML).join('')}</div>`:''}
+          ${o.wiki?`<div class="media-h">사진</div><div class="gal" data-cd-gal="${esc(o.id)}"><div class="gal-note">사진 불러오는 중</div></div>`:''}
+        </div>
+      </div></div>
+    </div>`);
+    root.appendChild(card);
+  });
+
+  /* 공통 팁 */
+  root.appendChild(el('<div class="sec-title">어디로 가든</div>'));
+  root.appendChild(el(`<div class="card"><div class="gbg"><ul style="margin-top:16px">${cd.common.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p class="muted" style="margin:0">${esc(cd.updated)} 조사 · 사진은 위키백과(Wikimedia Commons), 영상은 유튜브 업로더의 것이에요.</p></div></div>`));
+  if(cur==='countdown') fillGalleries(root);
+}
+function fillGalleries(root){
+  const cd=TRIP.countdown; if(!cd) return;
+  root.querySelectorAll('[data-cd-gal]').forEach(box=>{
+    if(box.dataset.filled) return; box.dataset.filled='1';
+    const o=cd.options.find(x=>x.id===box.dataset.cdGal);
+    if(o&&o.wiki) loadWikiGallery({id:'cd-'+o.id, wiki:o.wiki, imgCount:4}, box);
   });
 }
 
@@ -1524,25 +2064,13 @@ function bindChecks(root){
   });
 }
 
-/* ── 탭 ─────────────────────────────────────────────────── */
-const TABS=[{id:'home',label:'홈'},{id:'plan',label:'일정'},{id:'book',label:'예약'},{id:'guide',label:'가이드'},{id:'info',label:'정보'}];
-let cur = store.get(TAB_KEY) || 'home';
-if(!TABS.some(t=>t.id===cur)) cur='home';
-function renderNav(){
-  const nav=$('#nav'); nav.innerHTML='';
-  TABS.forEach(t=>{
-    const b=el(`<button class="${cur===t.id?'on':''}">${t.label}</button>`);
-    b.addEventListener('click',()=>{ cur=t.id; store.set(TAB_KEY,cur); render(); window.scrollTo(0,0); });
-    nav.appendChild(b);
-  });
-  TABS.forEach(t=>$('#tab-'+t.id).classList.toggle('hidden', t.id!==cur));
-}
-
+/* ── 그리기 ─────────────────────────────────────────────── */
 function render(){
-  renderHeader();
-  renderHome(); renderPlan(); renderBook(); renderGuide(); renderInfo();
-  renderNav();
+  renderHome(); renderPlan(); renderBook(); renderGuide(); renderInfo(); renderCountdown();
+  showRoute();
 }
+if(location.hash.slice(1)!==cur){ try{ history.replaceState(null,'','#'+cur); }catch(e){} }
+(MQ.addEventListener ? MQ.addEventListener('change',render) : MQ.addListener(render));
 render();
 </script>
 </body>
