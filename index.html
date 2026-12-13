@@ -130,9 +130,9 @@ const TRIP = {
       items: ["늦잠 · 조식", "낮 수영장", "오후 마사지", "저녁 맛집", "밤 카오산"],
       tip: "1/1은 공휴일이라 쉬는 식당이 있을 수 있어요. 가려는 곳 영업 여부를 전날 확인하세요." },
 
-    { date: "2027-01-02", dow: "토", city: "방콕", label: "무에타이 체험",
+    { date: "2027-01-02", dow: "토", city: "방콕", label: "무에타이 체험", link: "muaythai",
       stay: "방콕", stayFixed: true, draft: true,
-      items: ["늦잠 · 수영장", "오후 무에타이 체험 클래스 (카오산 근처 체육관)", "마사지로 회복", "저녁 맛집 · 밤 카오산"],
+      items: ["늦잠 · 수영장", "오후 무에타이 체험 (무에타이 비교 화면 · 추천은 카오산 쪽 체육관)", "마사지로 회복", "저녁 맛집 · 밤 카오산"],
       tip: "체험 클래스는 보통 1~1.5시간이에요. 물·수건을 챙기고 장갑·핸드랩 대여 여부를 확인하세요. 1/2는 은행 등이 쉬는 추가 휴일이에요." },
 
     { date: "2027-01-03", dow: "일", city: "방콕", label: "쉬는 날",
@@ -171,8 +171,8 @@ const TRIP = {
       why: "새벽 택시비용 바트 현금을 조금 들고 가면 편해요. 태국 ATM은 해외 카드 인출마다 200바트대 수수료가 붙어 한 번에 넉넉히 뽑는 게 낫습니다." },
     { id: "t-count", rank: 7, type: "tour", title: "카운트다운 장소 정하기", when: "이번 주",
       why: "비교는 홈 → 카운트다운 비교(주소 끝 #countdown, 친구에게 이 링크를 보내면 돼요). 추천은 파아팃 방콕시 축제(숙소에서 걸어서 돌아올 수 있고 카오산 바로 옆). 크루즈나 루프톱을 고르면 바로 예약해야 해요." },
-    { id: "t-muay", rank: 7.5, type: "tour", title: "무에타이 체험 체육관 정하기", when: "출발 전",
-      why: "카오산 근처 체육관 1회 체험은 300~1,500바트 선이에요. 관람은 랏차담넌 스타디움(숙소와 가까움) — 경기 일정은 rajadamnern.com." },
+    { id: "t-muay", rank: 7.5, type: "tour", title: "무에타이 체험 장소 정하기", when: "출발 전",
+      why: "비교는 홈 → 무에타이 체험 비교(주소 끝 #muaythai). 추천은 짜런통 카오산(그룹 90분 600바트 안팎, 끝나고 마사지·카오산으로 이어짐). 예약 사이트 상품을 고르면 미리 예약하고, 체육관에 바로 가는 경우엔 전날 수업 시간만 확인하면 돼요." },
     { id: "t-friend", rank: 7.8, type: "flight", title: "친구 항공편 확인", when: "완료", done: true,
       why: "VZ851 12/31 16:20 수완나품 도착 · 1/5 18:40 FD3414 돈므앙 출발 (12/13 확인)." },
     { id: "t-plan", rank: 8, type: "tour", title: "1/1~1/4 제안 일정 확정", when: "출발 전",
@@ -286,6 +286,19 @@ const TRIP = {
   },
 
   // ── 맛집 (가이드 탭 하위 화면 · 비어 있으면 칩이 안 보임) ───
+  massageMeta: { updated: "2026-12-13", note: "웹 검색 요약과 지도 데이터로 모았어요. 가격은 대부분 예약 사이트·안내 사이트 기준이라 들어가기 전에 가게 가격표를 보고 정하세요. 팁은 의무가 아니지만 50~100바트 정도 주는 경우가 많아요." },
+  massage: [
+    {"city": "방콕", "name": "Wat Pho Thai Traditional Massage", "name_ko": "왓 포 타이 마사지", "cat": "전통", "short": "520", "unit": "60분 · 바트", "price": "60분 520바트 · 30분 340바트 · 발 마사지도 같은 값", "area": "왓 포 사원 · 숙소 약 2.7km", "hours": "08:00~19:30 전후 (출처마다 달라요)", "note": "타이 마사지를 가르치는 왓 포 학교가 운영해요. 예약 없이 가서 15~30분 기다리는 게 보통이에요. 사원 안 마사지 정자는 사원 입장권(외국인 300바트)이 있어야 하고, 사원 밖 분원(타띠엔 시장 쪽 마하랏 거리)은 입장권 없이 받을 수 있어요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Wat%20Pho%20Thai%20Traditional%20Massage%20School"},
+    {"city": "방콕", "name": "Shewa Spa", "name_ko": "쉬와 스파", "cat": "카오산·람부뜨리", "short": "", "unit": "가격 미확인", "price": "확인 못 했어요 (람부뜨리 일대 60분 300~400바트 선)", "area": "람부뜨리 골목 · 숙소 약 1.9km · 카오산 100m", "hours": "10:00~01:00", "note": "카오산보다 조용하고 깨끗하다는 평이에요. 새벽 1시까지 열어서 밤 카오산 전후로 받기 좋아요. 타이·오일·발·허브볼 마사지가 있어요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Shewa%20Spa%20Rambuttri%20Bangkok"},
+    {"city": "방콕", "name": "Pian Massage", "name_ko": "피안 마사지", "cat": "카오산·람부뜨리", "short": "250~350", "unit": "60분 · 바트 (일대 시세)", "price": "카오산 길가 시세 60분 250~350바트", "area": "카오산 거리 한가운데 · 숙소 약 1.9km", "hours": "낮~밤 늦게 (확인 필요)", "note": "조사 사이트 기준 구글 4.4(리뷰 90개). 마사지 학교도 같이 해요. 길가 자리라 저녁엔 음악 소리가 커요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Pian%20Massage%20Khaosan%20Road"},
+    {"city": "방콕", "name": "Health Massage", "name_ko": "헬스 마사지", "cat": "카오산·람부뜨리", "short": "250~350", "unit": "60분 · 바트", "price": "타이 60분 250~350바트 · 오일 500~700바트", "area": "카오산 거리 바로 옆 · 숙소 약 1.9km", "hours": "확인 필요", "note": "꾸밈없는 동네 가게예요. 앞쪽은 발 마사지 의자, 위층은 커튼으로 나눈 침대예요. 가격은 카오산 안내 사이트 기준이에요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Health%20Massage%20Khao%20San%20Road"},
+    {"city": "방콕", "name": "Namo Thai Massage", "name_ko": "나모 타이 마사지", "cat": "카오산·람부뜨리", "short": "400~", "unit": "60분 · 바트", "price": "60분 400바트부터 (한 가이드 기준)", "area": "람부뜨리 거리 · 숙소 약 2km", "hours": "확인 필요", "note": "카오산 길가보다 조금 비싸지만 조용한 편이에요. 정보가 한 곳뿐이라 가기 전에 가격표를 보고 정하세요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Namo%20Thai%20Massage%20Rambuttri"},
+    {"city": "방콕", "name": "Darawadee Spa", "name_ko": "다라와디 스파 (숙소 건물 안)", "cat": "숙소 근처", "short": "", "unit": "프런트에 확인", "price": "프런트에서 확인", "area": "프린스 팰리스 호텔 건물 · 숙소 안", "hours": "09:00~18:00", "note": "수영장에서 나와 바로 받기 가장 편해요. 방이 좁다는 후기가 있어요. 18시에 닫으니 오후에 받는 날에 맞아요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Darawadee%20Spa%20Bo%20Bae%20Tower"},
+    {"city": "방콕", "name": "Putthinan Thai Massage & Spa", "name_ko": "풋티난 타이 마사지 & 스파", "cat": "숙소 근처", "short": "800", "unit": "60분 오일 · 바트", "price": "타이 오일 60분 800바트 (예약 사이트 기준, 타이 마사지는 더 쌀 수 있어요)", "area": "랏차담넌 거리 · 민주기념탑 근처", "hours": "확인 필요", "note": "카오산까지 걸어가는 길 중간이에요. 가격 정보가 출처마다 엇갈려서(300바트 / 800바트) 가기 전에 확인하세요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Putthinan%20Thai%20Massage%20Ratchadamnoen"},
+    {"city": "방콕", "name": "Let's Relax Spa · I'm Chinatown", "name_ko": "렛츠 릴랙스 · 아임 차이나타운", "cat": "체인", "short": "22~25", "unit": "60분 · 달러 (예약 사이트)", "price": "예약 사이트 기준 60분 등·어깨 패키지 약 22~25달러 (음료·간식 포함)", "area": "아임 차이나타운 3층 · MRT 왓망꼰 · 숙소 약 1.5km", "hours": "확인 필요", "note": "태국 전역에 있는 체인 스파라 시설·위생이 고르게 좋아요. 예약 사이트에서 미리 시간을 잡으면 기다리지 않아요. 야오와랏 저녁과 묶기 좋아요.", "gmaps": "https://www.google.com/maps/search/?api=1&query=Let%27s%20Relax%20Spa%20I%27m%20Chinatown"},
+    {"city": "방콕", "name": "Lek Massage · Chinatown", "name_ko": "렉 마사지 · 차이나타운", "cat": "체인", "short": "450~500", "unit": "60분 · 바트 (다른 지점)", "price": "다른 지점 기준 타이 60분 450~500바트", "area": "야오와랏 거리 · MRT 왓망꼰 · 숙소 약 1.6km", "hours": "확인 필요", "note": "방콕 여러 곳에 지점이 있는 마사지 체인이에요. 이 지점은 예약제라 바로 가면 못 받을 수 있어요(예약 사이트 안내 기준).", "gmaps": "https://www.google.com/maps/search/?api=1&query=Lek%20Massage%20Chinatown%20Yaowarat"}
+  ],
+
   foodMeta: { updated: "2026-12-13", note: "웹 검색 요약으로 모은 정보예요. 구글맵 평점은 아직 못 넣었어요. 영업시간은 출처마다 달라서 가기 전에 꼭 확인하세요. 1/1 공휴일엔 쉬는 곳이 있을 수 있어요." },
   food: [
     {"city": "방콕", "name": "Krua Apsorn · Ratchaphruek (ครัวอัปษร ราชพฤกษ์)", "name_ko": "크루아 압손 · 라차프룩 지점 (지난 여행 때 간 곳)", "cat": "태국 요리", "rating": null, "reviews": null, "price": "฿฿", "area": "톤부리 서쪽 · 숙소에서 직선 약 7.4km", "menu": "게살 오믈렛(카이찌여우 뿌), 노란 고추 게살볶음(뿌 팟 프릭 르엉)", "note": "지난 방콕 여행 사진 위치에서 약 30m 떨어진 지점이에요. 주소 309/1 Ratchaphruek Rd, Bang Waek, Phasi Charoen. 미쉐린 빕 구르망은 이 체인의 삼센(두씻) 지점에 붙어 있어요. 같은 맛을 숙소 근처에서 먹으려면 딘소 지점이 가까워요. 영업시간·휴무일은 가기 전에 확인하세요.", "kr": false, "gmaps": "https://www.google.com/maps/search/?api=1&query=%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%A7%E0%B8%AD%E0%B8%B1%E0%B8%9B%E0%B8%A9%E0%B8%A3%20%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%9E%E0%B8%A4%E0%B8%81%E0%B8%A9%E0%B9%8C"},
@@ -315,6 +328,12 @@ const TRIP = {
    거리는 숙소(프린스 팰리스) 기준 직선거리. 2026-12-13 조사. */
 TRIP.countdown = {
   updated: "2026-12-13",
+  todo: "t-count",
+  eyebrow: "12/31 밤 · 어디서 새해를 맞을까",
+  shareTitle: "방콕 12/31 카운트다운 비교",
+  teaser: "어디서 볼지",
+  vidNote: "영상은 지난 몇 해 행사를 찍은 것이라 올해와 다를 수 있어요. 누르면 유튜브에서 열려요.",
+  cardRows: ["distance", "back", "cost"],
   intro: "12/31 밤에 어디서 새해를 맞을지 비교해요. 이 화면 링크를 친구에게 보내서 같이 고르면 돼요.",
   conditions: "새벽 3시에 도착해서 피곤한 날이고, 친구는 18:30~19:00에 숙소에 와요. 숙소는 구시가 동쪽이라 BTS·MRT 역과 멀어요. 그래서 '가까운가'와 '자정 뒤 어떻게 돌아오나'를 가장 크게 봤어요.",
   rows: [
@@ -394,6 +413,93 @@ TRIP.countdown = {
     "통신이 몰려 연락이 안 될 수 있으니 만날 장소를 미리 정해 두기",
     "보조배터리, 물, 현금 소액",
     "BTS·MRT 연장 운행이 발표되면 이 화면에 반영할게요"
+  ]
+};
+
+// ── 무에타이 체험 비교 (화면: #muaythai) ─────────────────────
+// countdown과 같은 구조: rows의 k가 options의 필드 이름. cardRows는 카드에 따로 보여 줄 행.
+TRIP.muaythai = {
+  updated: "2026-12-13",
+  todo: "t-muay",
+  eyebrow: "1/2(토) 오후 · 어디서 배울까",
+  shareTitle: "방콕 무에타이 체험 비교",
+  teaser: "어디서 배울지",
+  vidNote: "체육관 영상은 몇 년 전 것도 있어요. 누르면 유튜브에서 열려요.",
+  intro: "1/2(토) 오후 무에타이 체험을 어디서 할지 비교해요. 둘 다 처음이라고 보고, 숙소와 카오산에서 가까운 곳만 골랐어요.",
+  conditions: "그룹 수업은 보통 90분이고 처음 온 사람도 같이 해요. 가격과 시간표는 예약 사이트·현지 매체·유튜브에서 모은 것이라 출처마다 조금씩 달라요. 정하면 전날 메신저나 전화로 수업 시간을 확인하세요.",
+  cardRows: ["distance", "price", "times", "booking"],
+  rows: [
+    { k: "distance", label: "숙소에서" },
+    { k: "price", label: "1회 가격" },
+    { k: "times", label: "수업 시간" },
+    { k: "style", label: "분위기" },
+    { k: "beginner", label: "처음인 사람" },
+    { k: "booking", label: "예약" },
+    { k: "after", label: "끝나고" }
+  ],
+  options: [
+    { id: "A", name: "짜런통 카오산", place: "Jaroenthong Muaythai Khaosan · 카오산 북쪽 파아팃·타니 거리 쪽", rec: true,
+      when: "매일 09:00~20:00",
+      what: "방콕·푸껫·사무이에 지점이 있는 체육관의 카오산 지점이에요. 옥상 훈련장이 있고, 초급부터 상급까지 반이 나뉘어 있어요.",
+      distance: "직선 2.4km · 택시 10분, 카오산에서 걸어서 7분", price: "그룹 90분 600바트 · 개인 1,200바트",
+      times: "하루 여러 번 (오전·오후·19:00, 브랜드 공통 시간표)", style: "관광객이 많은 체육관, 옥상 훈련장",
+      beginner: "초급반이 따로 있어요", booking: "바로 가도 되는 편 (확인 필요) · 전화·홈페이지", after: "람부뜨리 마사지 → 카오산 저녁으로 바로 이어져요",
+      good: "수업 시간이 많아서 늦잠 자고 수영장까지 갔다가 가도 돼요. 끝나면 걸어서 마사지와 카오산으로 이어져서, 휴식 위주 일정과 가장 잘 맞아요.",
+      bad: "가격은 몇 년 전 현지 매체 기준(다른 곳엔 480바트)이고, 지점 주소도 출처마다 조금 달라요. 가기 전에 확인이 필요해요.",
+      videos: [ { id: "5VvTFVal4gA", t: "짜런통 체육관에서 운동하는 모습 (방콕, 어느 지점인지는 불분명)" }, { id: "gslHx8YlDCg", t: "카오산 로드의 무에타이 체육관 (예전 영상)" } ],
+      links: [
+        { t: "체육관 홈페이지", url: "https://jaroenthongmuaythaikhaosan.com/" },
+        { t: "구글맵", url: "https://www.google.com/maps/search/?api=1&query=Jaroenthong%20Muaythai%20Khaosan" },
+        { t: "유튜브에서 더 보기", url: "https://www.youtube.com/results?search_query=Jaroenthong+Muay+Thai+Khaosan" }
+      ] },
+    { id: "B", name: "상모라꼿", place: "Sangmorakot Muay Thai Academy · 담롱락 거리 왓 시타람 안",
+      when: "07:00~09:00 · 15:00~17:00",
+      what: "선수들이 훈련하는 전통 체육관이에요. 사원(왓 시타람) 안쪽에 있어서 큰길에선 잘 안 보여요. 영어 하는 트레이너가 기본기를 가르쳐요.",
+      distance: "숙소와 같은 담롱락 거리 · 600m, 걸어서 8분", price: "그룹 500~800바트 (출처마다 달라요)",
+      times: "오후는 15:00 한 번 (영상 기준)", style: "선수들 사이에서 하는 진짜 체육관",
+      beginner: "가능하지만 운동량이 많을 수 있어요", booking: "전화·메신저로 문의", after: "걸어서 숙소 → 샤워 → 수영장",
+      good: "숙소에서 가장 가까워요. 관광용이 아닌 체육관 분위기를 그대로 볼 수 있어요.",
+      bad: "오후 수업이 15:00 하나뿐이라 시간 맞추기가 덜 자유로워요. 시간표·가격이 몇 년 전 영상 기준이라 꼭 확인해야 해요.",
+      videos: [ { id: "V_WNuqOr6J8", t: "상모라꼿 체육관 소개" }, { id: "lM5EQND1M-M", t: "Fightlore가 찍은 상모라꼿 체육관" } ],
+      links: [
+        { t: "구글맵", url: "https://www.google.com/maps/search/?api=1&query=Sangmorakot%20Muay%20Thai%20Wat%20Sitaram" },
+        { t: "유튜브에서 더 보기", url: "https://www.youtube.com/results?search_query=Sangmorakot+gym" }
+      ] },
+    { id: "C", name: "크루담 짐 카오산", place: "Krudam Gym · 카오산 거리 2번지 건물 4층",
+      when: "매일 09:45~19:00 · 90분",
+      what: "수쿰윗 36에 본점이 있는 체육관의 카오산 지점이에요. 처음 해 보는 관광객 대상 수업이고, 예약 사이트에서 날짜를 정해 미리 결제할 수 있어요.",
+      distance: "직선 2.2km · 카오산 거리 동쪽 입구", price: "그룹 600바트 안팎 · 2인 개인 수업 약 60달러부터 (예약 사이트)",
+      times: "09:45~19:00 사이", style: "카오산 한가운데 건물 안, 관광객 위주",
+      beginner: "15세 이상 누구나, 처음인 사람 대상", booking: "클룩·펠라고에서 날짜 정해 예약", after: "건물 밖이 바로 카오산",
+      good: "앱으로 예약하고 결제까지 끝낼 수 있어서 가장 간단해요. 둘이서 개인 수업을 받기도 쉬워요.",
+      bad: "카오산 지점 후기가 아직 적어요(클룩 2개). 본점과 분위기가 다를 수 있어요.",
+      videos: [ { id: "eB0QjlMqoEo", t: "크루담 짐 훈련 방식 (다른 지점)" } ],
+      links: [
+        { t: "클룩 예약 페이지", url: "https://www.klook.com/activity/108583-kru-dam-muay-thai-class-bangkok" },
+        { t: "펠라고 예약 페이지", url: "https://pelago.com/en/activity/p8tadi1b1-kru-dam-gym-muay-thai-class-at-khaosan-road-bangkok-thailand-bangkok" }
+      ] },
+    { id: "D", name: "수업 + 랏차담넌 경기", place: "협력 체육관 수업 → 랏차담넌 스타디움 관람",
+      when: "오후 수업 + 저녁 경기 · 4시간 안팎",
+      what: "낮에 수업을 받고 저녁에 랏차담넌 스타디움에서 진짜 경기를 봐요. 예약 사이트 패키지(차량·표 포함)로 사거나, A~C 수업을 받고 경기표를 따로 사도 돼요.",
+      distance: "스타디움은 숙소에서 1km 안팎, 걸어서 15분", price: "패키지 약 3,000바트부터 · 따로 사면 경기 1,600~2,500바트",
+      times: "경기는 저녁 (요일·대진은 공식 일정 확인)", style: "배우고 그날 밤 진짜 경기까지",
+      beginner: "수업은 초보용, 경기는 보기만", booking: "패키지는 예약 사이트, 경기표는 공식 사이트·현장", after: "경기 끝나고 걸어서 숙소",
+      good: "배운 동작을 그날 밤 진짜 경기에서 보니까 기억에 남아요. 스타디움이 숙소에서 걸어갈 거리예요.",
+      bad: "가장 비싸고 저녁 하나가 통째로 들어가요. 경기 요일이 출처마다 달라서(매일 / 일~목 등) 공식 일정을 먼저 봐야 해요.",
+      wiki: { lang: "en", title: "Rajadamnern Stadium" },
+      videos: [ { id: "5N7AXQZ5JiI", t: "랏차담넌 스타디움 경기 관람" }, { id: "YJa5WwXedo0", t: "방콕에서 무에타이 경기 직접 보기" }, { id: "IY5ul42MADo", t: "수업 + 경기 관람 체험" } ],
+      links: [
+        { t: "랏차담넌 공식 사이트 (경기 일정)", url: "https://www.rajadamnern.com" },
+        { t: "경기표 (공식)", url: "https://rajadamnern.com/tickets" },
+        { t: "수업+경기 패키지 (클룩)", url: "https://www.klook.com/activity/185230-bangkok-muay-thai-experience-with-live-match-at-rajadamnern-stadium/" }
+      ] }
+  ],
+  common: [
+    "처음이면 그룹 수업 한 번(90분)으로 충분해요. 보통 줄넘기·몸풀기 → 기본 동작 → 미트 치기 → 스트레칭 순서예요",
+    "물, 수건, 갈아입을 옷을 챙기세요. 장갑은 대부분 빌려주고, 손에 감는 핸드랩은 사거나 빌려요",
+    "점심은 수업 2시간 전에 가볍게. 마사지는 끝나고 30분쯤 쉬었다가 받는 게 좋아요",
+    "1/1(금)은 쉬는 체육관이 있을 수 있어요. 1/2(토)는 대부분 열지만 전날 수업 시간을 확인하세요",
+    "경기 관람만 하고 싶으면 일정 탭 1/3에 넣어 둔 랏차담넌 관람(선택)과 묶어도 돼요"
   ]
 };
 
@@ -566,14 +672,7 @@ TRIP.guide = {
     ]},
     { id: "massage", title: "마사지", sections: [
       { h: "가격 감", body: "2026-12-13 웹 검색 요약 기준이에요. 카오산 일대 타이 마사지는 60분 250~350바트, 발 마사지는 200~300바트 안팎이에요. 동네 가게는 시간당 150~250바트도 있어요. 팁은 의무가 아니지만 50~100바트 정도 주는 경우가 많아요." },
-      { h: "후보", list: [
-        "왓 포 타이 마사지 — 태국 전통 마사지로 가장 유명한 곳. 공식 가격 30/60/120분 340/520/1,040바트, 08:00~19:30. 예약 없이 가서 15~30분 기다리는 게 보통이에요. 사원 밖 분원(Soi Phen Phat 1)은 사원 입장권이 필요 없어요",
-        "Shewa Spa (람부뜨리 골목) — 카오산보다 조용하고 깨끗하다는 평. 10:00~01:00이라 밤 카오산 뒤에 받기 좋아요. 숙소에서 약 1.9km",
-        "Pian Massage (카오산 거리) — 조사 사이트 기준 구글 4.4(리뷰 90개). 저녁엔 시끄러워요",
-        "Putthinan (민주기념탑 옆 골목) — 가격 정보가 엇갈려요(60분 300바트 / 800바트). 가기 전에 확인",
-        "Darawadee Spa (프린스 팰리스 호텔 안) — 09:00~18:00. 방이 좁다는 후기가 있지만 수영장 다음에 바로 받기 편해요. 가격은 프런트에서 확인",
-        "체인(헬스랜드·렛츠릴렉스)은 구시가에 지점이 없어요. 가장 가까운 헬스랜드는 강 건너 삔까오, 렛츠릴렉스는 아이콘시암 쪽이에요"
-      ]},
+      { h: "가게 목록", body: "가게별 가격·영업시간·위치는 가이드 → 방콕 → 마사지에 따로 모았어요(왓 포, 람부뜨리 골목, 숙소 건물 안, 차이나타운 체인 등 9곳)." },
       { h: "고르는 요령", list: [
         "카오산 길가 마사지는 싸고 편하지만 시끄러워요. 조용하게 받으려면 람부뜨리 골목 쪽",
         "인기 가게는 저녁·주말에 기다릴 수 있어요. 시간이 정해지면 미리 예약",
@@ -751,6 +850,7 @@ nav.tabbar button.on{color:var(--t1)}
 .cd-teaser .rt small{display:block;font-size:13px;color:var(--t3);margin-top:2px}
 .cd-teaser .go{color:var(--t3);display:flex}
 .cd-teaser > .i{width:20px;height:20px;color:var(--t2)}
+.cd-teaser + .cd-teaser{border-top:1px solid var(--line)}
 
 /* ── 할 일 / 체크 ───────────────────────────────────────── */
 .td{border-top:1px solid var(--line)}
@@ -1073,6 +1173,7 @@ footer{text-align:center;font-size:12px;color:var(--t4);padding:24px 0 0}
   <main id="tab-guide" class="hidden"></main>
   <main id="tab-info" class="hidden"></main>
   <main id="tab-countdown" class="hidden"></main>
+  <main id="tab-muaythai" class="hidden"></main>
 
   <footer id="foot"></footer>
 </div>
@@ -1086,7 +1187,7 @@ footer{text-align:center;font-size:12px;color:var(--t4);padding:24px 0 0}
    공개 페이지라 비밀값·확인서·보기 전용 모드가 없습니다.
    체크 상태는 각자 브라우저(localStorage)에만 저장됩니다.
    화면: 모바일은 아래 탭 바, PC(1024px 이상)는 왼쪽 사이드바 + 목록/상세 2단.
-   주소 끝 #home #plan #book #guide #info #countdown 으로 화면을 바로 열 수 있어요.
+   주소 끝 #home #plan #book #guide #info #countdown #muaythai 로 화면을 바로 열 수 있어요.
    ============================================================ */
 const $ = (s,r=document)=>r.querySelector(s);
 const el = (h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild;};
@@ -1140,6 +1241,7 @@ const P = {
   book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
   info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.5M12 8h.01"/>',
   timer:'<path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+  glove:'<path d="M7 13V8a5 5 0 0 1 5-5h1a5 5 0 0 1 5 5v4a5 5 0 0 1-4 4.9V21H9v-4.2A3.5 3.5 0 0 1 7 13z"/><path d="M7 11h3.5a2 2 0 0 1 0 4H8"/><path d="M9 18h5"/>',
   plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
   bed:'<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
   train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M12 3v7M8 21l2-4M16 21l-2-4M9 13.5h.01M15 13.5h.01"/>',
@@ -1172,7 +1274,12 @@ function moveTag(type){
 
 /* ── 화면 목록 · 주소(#) ─────────────────────────────────── */
 const TABS=[{id:'home',label:'홈',ic:'home'},{id:'plan',label:'일정',ic:'calendar'},{id:'book',label:'예약',ic:'ticket'},{id:'guide',label:'가이드',ic:'book'},{id:'info',label:'정보',ic:'info'}];
-const PAGES=[{id:'countdown',label:'카운트다운',side:'카운트다운 비교',ic:'timer',parent:'home'}];
+/* 결정할 것 — 탭 바엔 없고 홈·사이드바에서 들어가는 비교 화면. 내용은 TRIP[key] */
+const PAGES=[
+  {id:'countdown',label:'카운트다운',side:'카운트다운 비교',ic:'timer',parent:'home',key:'countdown'},
+  {id:'muaythai',label:'무에타이',side:'무에타이 체험 비교',ic:'glove',parent:'home',key:'muaythai'}
+].filter(p=>TRIP[p.key]);
+const pageData = p => TRIP[p.key];
 const ROUTES=TABS.concat(PAGES);
 const routeOk = id => ROUTES.some(r=>r.id===id);
 let cur = (location.hash||'').slice(1);
@@ -1188,8 +1295,8 @@ function go(id){
 window.addEventListener('popstate',()=>{ const h=location.hash.slice(1); cur=routeOk(h)?h:'home'; showRoute(); });
 window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(routeOk(h)&&h!==cur){ cur=h; showRoute(); } });
 
-function countdownDecided(){
-  const t=TRIP.todos.find(x=>x.id==='t-count');
+function decided(p){
+  const d=pageData(p); const t=TRIP.todos.find(x=>x.id===d.todo);
   return !!(t && (t.done||state[t.id]));
 }
 
@@ -1198,7 +1305,7 @@ function renderHeader(){
   const r=ROUTES.find(x=>x.id===cur)||TABS[0];
   $('#hTitle').textContent = cur==='home' ? TRIP.title : r.label;
   $('#hEyebrow').textContent = cur==='home' ? (TRIP.subtitle+' · '+TRIP.period)
-    : cur==='countdown' ? '12/31 밤 · 어디서 새해를 맞을까' : (TRIP.title+' · '+TRIP.period);
+    : (r.key && pageData(r).eyebrow) ? pageData(r).eyebrow : (TRIP.title+' · '+TRIP.period);
   document.title = cur==='home' ? TRIP.title : (r.label+' · '+TRIP.title);
   const hb=$('#hBack'); hb.innerHTML='';
   if(r.parent){
@@ -1233,7 +1340,7 @@ function renderNav(){
   });
   const sn2=$('#snav2'); sn2.innerHTML='';
   PAGES.forEach(p=>{
-    const meta = p.id==='countdown' ? (countdownDecided()?'<span class="meta">정함</span>':'<span class="meta gold">미정</span>') : '';
+    const meta = decided(p)?'<span class="meta">정함</span>':'<span class="meta gold">미정</span>';
     const b=el(`<button class="${cur===p.id?'on':''}">${svg(p.ic)}<span>${p.side||p.label}</span>${meta}</button>`);
     b.addEventListener('click',()=>go(p.id));
     sn2.appendChild(b);
@@ -1242,7 +1349,7 @@ function renderNav(){
 function showRoute(){
   renderHeader(); renderNav();
   ROUTES.forEach(r=>$('#tab-'+r.id).classList.toggle('hidden', r.id!==cur));
-  if(cur==='countdown') fillGalleries($('#tab-countdown'));
+  const pg=PAGES.find(p=>p.id===cur); if(pg) fillGalleries(pg);
 }
 
 /* 모바일에선 순서대로 쌓이고, PC에선 두 칸으로 나뉘는 틀 */
@@ -1329,17 +1436,20 @@ function renderHome(){
   }
   B.appendChild(todoB);
 
-  /* 카운트다운 비교로 가는 카드 */
-  if(TRIP.countdown){
-    const cd=TRIP.countdown, rec=cd.options.find(o=>o.rec)||cd.options[0];
-    const tb=blk(2,'12/31 카운트다운');
-    const card=el(`<div class="card"><div class="cd-teaser" role="button" tabindex="0">
-      ${svg('timer')}
-      <div class="rt"><b>어디서 볼지 ${cd.options.length}곳 비교</b><small>${countdownDecided()?'정했어요':'아직 안 정함'} · 추천 ${esc(rec.id)}. ${esc(rec.name)} · 영상·사진</small></div>
-      <span class="go">${svg('chevR')}</span></div></div>`);
-    const t=card.querySelector('.cd-teaser');
-    t.addEventListener('click',()=>go('countdown'));
-    t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go('countdown'); } });
+  /* 결정할 것 — 비교 화면으로 가는 카드 */
+  if(PAGES.length){
+    const tb=blk(2,'결정할 것');
+    const card=el('<div class="card"></div>');
+    PAGES.forEach(p=>{
+      const d=pageData(p), rec=d.options.find(o=>o.rec)||d.options[0];
+      const t=el(`<div class="cd-teaser" role="button" tabindex="0">
+        ${svg(p.ic)}
+        <div class="rt"><b>${esc(p.label)} · ${esc(d.teaser||'')} ${d.options.length}곳</b><small>${decided(p)?'정했어요':'아직 안 정함'} · 추천 ${esc(rec.id)}. ${esc(rec.name)} · 영상·링크</small></div>
+        <span class="go">${svg('chevR')}</span></div>`);
+      t.addEventListener('click',()=>go(p.id));
+      t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(p.id); } });
+      card.appendChild(t);
+    });
     tb.appendChild(card);
     B.insertBefore(tb, todoB);
   }
@@ -1478,7 +1588,7 @@ function dayExtrasHTML(d){
   return `<ul class="items">${(d.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     ${d.options?`<div class="opts">${d.options.map(o=>`<div class="o">${esc(o)}</div>`).join('')}</div>`:''}
     ${d.tip?`<div class="tip"><b>참고</b>${esc(d.tip)}</div>`:''}
-    ${d.link==='countdown'&&TRIP.countdown?`<div class="dguide"><button class="linkbtn" data-go="countdown">${svg('timer')}카운트다운 비교 보기</button></div>`:''}
+    ${(()=>{ const p=d.link&&PAGES.find(x=>x.id===d.link); return p?`<div class="dguide"><button class="linkbtn" data-go="${p.id}">${svg(p.ic)}${esc(p.side)} 보기</button></div>`:''; })()}
     ${routeHTML(d)}
     ${dayGuideLinks(d.date)}`;
 }
@@ -1634,44 +1744,62 @@ function renderBook(){
   });
 }
 
-/* ── 맛집 ───────────────────────────────────────────────── */
+/* ── 맛집 · 마사지 (같은 틀: 분류 칩 + 목록, PC는 목록·상세) ── */
 function foodDetailHTML(f){
   return `<div><b style="color:var(--t1);font-weight:500">${esc(f.name)}</b></div>
     <div style="margin-top:4px">추천 메뉴 — ${esc(f.menu)}</div>
     <div style="margin-top:4px">${esc(f.note)}</div>
     <a class="btn" href="${esc(f.gmaps)}" target="_blank" rel="noopener">${svg('pin')}구글맵에서 열기</a>`;
 }
-function renderFood(root, city){
-  root.innerHTML='';
-  const cats=[...new Set(TRIP.food.filter(f=>f.city===city).map(f=>f.cat))];
-  let cat = state['food.cat']; if(cat && !cats.includes(cat)) cat = null;
-  root.appendChild(el(`<div class="sec-desc" style="margin-top:0">${esc(TRIP.foodMeta.note)}${TRIP.foodMeta.updated?' ('+esc(TRIP.foodMeta.updated)+' 조사)':''}</div>`));
+function massageDetailHTML(m){
+  return `<div><b style="color:var(--t1);font-weight:500">${esc(m.name)}</b></div>
+    <div class="kv"><div class="k">가격</div><div class="v" style="font-weight:400;color:var(--t2)">${esc(m.price)}</div></div>
+    <div class="kv"><div class="k">영업</div><div class="v" style="font-weight:400;color:var(--t2)">${esc(m.hours)}</div></div>
+    <div style="margin-top:8px">${esc(m.note)}</div>
+    <a class="btn" href="${esc(m.gmaps)}" target="_blank" rel="noopener">${svg('pin')}구글맵에서 열기</a>`;
+}
+const foodRate = f => f.rating!=null?`<b><span class="star">★</span> ${f.rating.toFixed(1)}</b><small>리뷰 ${f.reviews!=null?f.reviews.toLocaleString('ko-KR'):''}</small>`:'<small>평점 미확인</small>';
+const PLACES = {
+  food: { list:()=>TRIP.food||[], meta:()=>TRIP.foodMeta||{},
+    sub:f=>`${f.cat} · ${f.price||''} · ${f.area}`, right:foodRate, detail:foodDetailHTML,
+    badge:f=>f.kr?'<span class="kr">한국인 추천</span>':'', tags:f=>f.kr?'<span class="chip gold">한국인 추천</span>':'',
+    kicker:f=>`${f.cat} · ${f.price||''}`, empty:'이 분류에는 아직 없어요.' },
+  massage: { list:()=>TRIP.massage||[], meta:()=>TRIP.massageMeta||{},
+    sub:m=>`${m.cat} · ${m.area}`, right:m=>(m.short?`<b class="mono">${esc(m.short)}</b>`:'')+`<small>${esc(m.unit||'')}</small>`, detail:massageDetailHTML,
+    badge:()=>'', tags:()=>'', kicker:m=>m.cat, empty:'이 분류에는 아직 없어요.' }
+};
+function renderPlaces(root, city, kind){
+  const K=PLACES[kind]; root.innerHTML='';
+  const all=K.list().filter(f=>f.city===city);
+  const cats=[...new Set(all.map(f=>f.cat))];
+  let cat = state[kind+'.cat']; if(cat && !cats.includes(cat)) cat = null;
+  const meta=K.meta();
+  root.appendChild(el(`<div class="sec-desc" style="margin-top:0">${esc(meta.note||'')}${meta.updated?' ('+esc(meta.updated)+' 조사)':''}</div>`));
 
   const catBar=el('<div class="fchips"></div>');
   const allBtn=el(`<button class="fc ${!cat?'on':''}">전체</button>`);
-  allBtn.addEventListener('click',()=>{ state['food.cat']=null; save(); renderFood(root, city); });
+  allBtn.addEventListener('click',()=>{ state[kind+'.cat']=null; save(); renderPlaces(root, city, kind); });
   catBar.appendChild(allBtn);
   cats.forEach(c=>{
     const b=el(`<button class="fc ${c===cat?'on':''}">${esc(c)}</button>`);
-    b.addEventListener('click',()=>{ state['food.cat']=c; save(); renderFood(root, city); });
+    b.addEventListener('click',()=>{ state[kind+'.cat']=c; save(); renderPlaces(root, city, kind); });
     catBar.appendChild(b);
   });
   root.appendChild(catBar);
 
-  const list=TRIP.food.filter(f=>f.city===city && (!cat || f.cat===cat));
-  const rate = f => f.rating!=null?`<b><span class="star">★</span> ${f.rating.toFixed(1)}</b><small>리뷰 ${f.reviews!=null?f.reviews.toLocaleString('ko-KR'):''}</small>`:'<small>평점 미확인</small>';
+  const list=all.filter(f=>!cat || f.cat===cat);
 
   if(isDesk() && !document.body.classList.contains('guide-all') && list.length){
-    let sel=state['food.sel']; if(!list.some(f=>f.name===sel)) sel=list[0].name;
+    let sel=state[kind+'.sel']; if(!list.some(f=>f.name===sel)) sel=list[0].name;
     const md=el('<div class="md"><div class="card md-list"></div><div class="md-detail-wrap"><div class="card dd"></div></div></div>');
     list.forEach(f=>{
-      const row=el(`<div class="mdr ${f.name===sel?'on':''}"><div class="mt"><b>${esc(f.name_ko)}${f.kr?'<span class="kr">한국인 추천</span>':''}</b><small>${esc(f.cat)} · ${esc(f.price||'')} · ${esc(f.area)}</small></div></div>`);
-      row.addEventListener('click',()=>{ state['food.sel']=f.name; save(); renderFood(root, city); });
+      const row=el(`<div class="mdr ${f.name===sel?'on':''}"><div class="mt"><b>${esc(f.name_ko)}${K.badge(f)}</b><small>${esc(K.sub(f))}</small></div></div>`);
+      row.addEventListener('click',()=>{ state[kind+'.sel']=f.name; save(); renderPlaces(root, city, kind); });
       md.querySelector('.md-list').appendChild(row);
     });
     const f=list.find(x=>x.name===sel);
-    md.querySelector('.dd').innerHTML=`<div class="dd-head"><div class="t"><span class="mono">${esc(f.cat)} · ${esc(f.price||'')}</span><h2>${esc(f.name_ko)}</h2><div class="gs-sub">${esc(f.area)}</div></div><div class="fr-rate" style="text-align:right">${rate(f)}</div></div>
-      <div class="dd-tags">${f.kr?'<span class="chip gold">한국인 추천</span>':''}</div><div class="dd-body">${foodDetailHTML(f)}</div>`;
+    md.querySelector('.dd').innerHTML=`<div class="dd-head"><div class="t"><span class="mono">${esc(K.kicker(f))}</span><h2>${esc(f.name_ko)}</h2><div class="gs-sub">${esc(f.area)}</div></div><div class="fr-rate" style="text-align:right">${K.right(f)}</div></div>
+      <div class="dd-tags">${K.tags(f)}</div><div class="dd-body">${K.detail(f)}</div>`;
     root.appendChild(md);
     return;
   }
@@ -1682,17 +1810,17 @@ function renderFood(root, city){
       <div class="food-row">
         <div class="fr-head">
           <div class="fr-main">
-            <b>${esc(f.name_ko)}</b>${f.kr?'<span class="kr">한국인 추천</span>':''}
-            <div class="fr-sub">${esc(f.cat)} · ${esc(f.price||'')} · ${esc(f.area)}</div>
+            <b>${esc(f.name_ko)}</b>${K.badge(f)}
+            <div class="fr-sub">${esc(K.sub(f))}</div>
           </div>
-          <div class="fr-rate">${rate(f)}</div>
+          <div class="fr-rate">${K.right(f)}</div>
         </div>
-        <div class="fr-body">${foodDetailHTML(f)}</div>
+        <div class="fr-body">${K.detail(f)}</div>
       </div>`);
     node.querySelector('.fr-head').addEventListener('click',()=>node.classList.toggle('open'));
     card.appendChild(node);
   });
-  if(list.length===0) card.appendChild(el('<div class="card-pad muted">이 분류에는 아직 없어요.</div>'));
+  if(list.length===0) card.appendChild(el('<div class="card-pad muted">'+K.empty+'</div>'));
   root.appendChild(card);
 }
 
@@ -1873,8 +2001,9 @@ function renderGuide(){
   }
 
   const c=g.cities.find(x=>x.id===city);
-  const hasFood=TRIP.food.some(f=>f.city===c.foodCity||f.city===c.name);
-  const subs=[{id:'spots',name:'명소'}].concat(hasFood?[{id:'food',name:'맛집'}]:[]);
+  const pc=c.foodCity||c.name;
+  const has = kind => PLACES[kind].list().some(f=>f.city===pc);
+  const subs=[{id:'spots',name:'명소'}].concat(has('food')?[{id:'food',name:'맛집'}]:[]).concat(has('massage')?[{id:'massage',name:'마사지'}]:[]);
   let sub=state['guide.sub']; if(!subs.some(s=>s.id===sub)) sub='spots';
   if(subs.length>1){
     const sb=el('<div class="gsub"></div>');
@@ -1882,7 +2011,7 @@ function renderGuide(){
     root.appendChild(sb);
   }
 
-  if(sub==='food'){ const box=el('<div></div>'); root.appendChild(box); renderFood(box, c.foodCity||c.name); return; }
+  if(sub==='food'||sub==='massage'){ const box=el('<div></div>'); root.appendChild(box); renderPlaces(box, pc, sub); return; }
   if(c.intro) root.appendChild(el('<div class="gcity guide-narrow">'+esc(c.intro)+'</div>'));
   const spots=g.spots.filter(s=>s.city===c.id);
   if(isDesk() && spots.length){ spotsDesktop(root, spots, c.id); return; }
@@ -1986,26 +2115,28 @@ function renderInfo(){
   bindChecks(root);
 }
 
-/* ── 카운트다운 비교 ────────────────────────────────────── */
-function shareUrl(){ return location.href.split('#')[0]+'#countdown'; }
+/* ── 비교 화면 (카운트다운 · 무에타이) ─────────────────── */
+function shareUrl(p){ return location.href.split('#')[0]+'#'+p.id; }
 function videoHTML(v){
   const id=encodeURIComponent(v.id);
   return `<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
     <div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" onerror="this.remove()"><span class="pl">${playSvg}</span></div>
     <div class="vt">${esc(v.t)}</div></a>`;
 }
-function renderCountdown(){
-  const root=$('#tab-countdown'); root.innerHTML='';
-  const cd=TRIP.countdown; if(!cd) return;
+function renderCompare(p){
+  const root=$('#tab-'+p.id); root.innerHTML='';
+  const cd=pageData(p); if(!cd) return;
+  const rowLabel = k => (cd.rows.find(r=>r.k===k)||{label:k}).label;
+  const msg='링크를 복사했어요. 친구에게 붙여 넣으면 이 화면이 열려요';
 
   const intro=el(`<div class="cd-intro" style="margin-top:16px"><p>${esc(cd.intro)}</p><p>${esc(cd.conditions)}</p>
     <div class="cd-share"><button class="btn primary" data-act="share">${svg('share')}친구에게 보내기</button><button class="btn" data-act="copy">${svg('link')}링크 복사</button></div></div>`);
   intro.querySelector('[data-act="share"]').addEventListener('click',()=>{
-    const url=shareUrl();
-    if(navigator.share) navigator.share({title:'방콕 12/31 카운트다운 비교', url}).catch(()=>{});
-    else copy(url,'링크를 복사했어요. 친구에게 붙여 넣으면 이 화면이 열려요');
+    const url=shareUrl(p);
+    if(navigator.share) navigator.share({title:cd.shareTitle||p.side, url}).catch(()=>{});
+    else copy(url,msg);
   });
-  intro.querySelector('[data-act="copy"]').addEventListener('click',()=>copy(shareUrl(),'링크를 복사했어요. 친구에게 붙여 넣으면 이 화면이 열려요'));
+  intro.querySelector('[data-act="copy"]').addEventListener('click',()=>copy(shareUrl(p),msg));
   root.appendChild(intro);
 
   /* 한눈에 비교 */
@@ -2015,24 +2146,23 @@ function renderCountdown(){
   const body=cd.rows.map(r=>'<tr><th>'+esc(r.label)+'</th>'+cd.options.map(o=>`<td class="${o.rec?'rec':''}">${esc(o[r.k]||'')}</td>`).join('')+'</tr>').join('');
   const table=el(`<div class="cmp-wrap"><table class="cmp"><thead>${head}</thead><tbody>${body}</tbody></table></div>`);
   table.querySelectorAll('[data-opt]').forEach(th=>th.addEventListener('click',()=>{
-    const t=document.getElementById('opt-'+th.dataset.opt); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+    const t=document.getElementById(p.id+'-opt-'+th.dataset.opt); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
   }));
   root.appendChild(table);
 
   /* 하나씩 */
   root.appendChild(el('<div class="sec-title">하나씩 보기</div>'));
-  root.appendChild(el('<div class="sec-desc">영상은 지난 몇 해 행사를 찍은 것이라 올해와 다를 수 있어요. 누르면 유튜브에서 열려요.</div>'));
+  if(cd.vidNote) root.appendChild(el('<div class="sec-desc">'+esc(cd.vidNote)+'</div>'));
+  const kvRows=(cd.cardRows||[]).map(k=>({k,label:rowLabel(k)}));
   cd.options.forEach(o=>{
     const vids=(o.videos||[]);
-    const card=el(`<div class="card opt ${o.rec?'rec':''}" id="opt-${esc(o.id)}">
+    const card=el(`<div class="card opt ${o.rec?'rec':''}" id="${p.id}-opt-${esc(o.id)}">
       <div class="opt-head"><span class="k">${esc(o.id)}</span><div class="t"><b>${esc(o.name)}${o.rec?'<span class="chip gold">추천</span>':''}</b><small>${esc(o.place)} · ${esc(o.when)}</small></div></div>
       <div class="opt-body"><div class="opt-cols">
         <div>
           <p>${esc(o.what)}</p>
           <div class="pc"><div><b>맞는 점</b>${esc(o.good)}</div><div><b>걸리는 점</b>${esc(o.bad)}</div></div>
-          <div class="kv"><div class="k">숙소에서</div><div class="v" style="font-weight:400;color:var(--t2)">${esc(o.distance)}</div></div>
-          <div class="kv"><div class="k">귀가</div><div class="v" style="font-weight:400;color:var(--t2)">${esc(o.back)}</div></div>
-          <div class="kv"><div class="k">비용</div><div class="v" style="font-weight:400;color:var(--t2)">${esc(o.cost)}</div></div>
+          ${kvRows.map(r=>`<div class="kv"><div class="k">${esc(r.label)}</div><div class="v" style="font-weight:400;color:var(--t2)">${esc(o[r.k]||'')}</div></div>`).join('')}
           <div class="links">${(o.links||[]).map(l=>`<a class="linkbtn" href="${esc(l.url)}" target="_blank" rel="noopener">${svg('ext')}${esc(l.t)}</a>`).join('')}</div>
         </div>
         <div>
@@ -2046,15 +2176,16 @@ function renderCountdown(){
 
   /* 공통 팁 */
   root.appendChild(el('<div class="sec-title">어디로 가든</div>'));
-  root.appendChild(el(`<div class="card"><div class="gbg"><ul style="margin-top:16px">${cd.common.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p class="muted" style="margin:0">${esc(cd.updated)} 조사 · 사진은 위키백과(Wikimedia Commons), 영상은 유튜브 업로더의 것이에요.</p></div></div>`));
-  if(cur==='countdown') fillGalleries(root);
+  const src = cd.options.some(o=>o.wiki) ? '사진은 위키백과(Wikimedia Commons), 영상은 유튜브 업로더의 것이에요.' : '영상은 유튜브 업로더의 것이에요.';
+  root.appendChild(el(`<div class="card"><div class="gbg"><ul style="margin-top:16px">${cd.common.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p class="muted" style="margin:0">${esc(cd.updated)} 조사 · ${src}</p></div></div>`));
+  if(cur===p.id) fillGalleries(p);
 }
-function fillGalleries(root){
-  const cd=TRIP.countdown; if(!cd) return;
-  root.querySelectorAll('[data-cd-gal]').forEach(box=>{
+function fillGalleries(p){
+  const cd=pageData(p); if(!cd) return;
+  $('#tab-'+p.id).querySelectorAll('[data-cd-gal]').forEach(box=>{
     if(box.dataset.filled) return; box.dataset.filled='1';
     const o=cd.options.find(x=>x.id===box.dataset.cdGal);
-    if(o&&o.wiki) loadWikiGallery({id:'cd-'+o.id, wiki:o.wiki, imgCount:4}, box);
+    if(o&&o.wiki) loadWikiGallery({id:p.id+'-'+o.id, wiki:o.wiki, imgCount:4}, box);
   });
 }
 
@@ -2066,7 +2197,7 @@ function bindChecks(root){
 
 /* ── 그리기 ─────────────────────────────────────────────── */
 function render(){
-  renderHome(); renderPlan(); renderBook(); renderGuide(); renderInfo(); renderCountdown();
+  renderHome(); renderPlan(); renderBook(); renderGuide(); renderInfo(); PAGES.forEach(renderCompare);
   showRoute();
 }
 if(location.hash.slice(1)!==cur){ try{ history.replaceState(null,'','#'+cur); }catch(e){} }
