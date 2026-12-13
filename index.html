@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F4F6">
+<meta name="robots" content="noindex">
+<title>방콕 여행</title>
+
+<!-- ============================================================
+     DATA — 이 블록만 고치면 화면이 바뀝니다. 렌더링 로직과 분리.
+     공개 페이지입니다. 예약번호·항공권번호·PIN·실명·연락처는 넣지 않습니다.
+     ============================================================ -->
+<script>
+const TRIP = {
+  title: "방콕 여행",
+  subtitle: "태국 · 친구와 2인",
+  period: "2026.12.30 ~ 2027.1.5",
+  startDate: "2026-12-30",
+  endDate:   "2027-01-05",
+  departText: "2026년 12월 30일 수요일 21:25 · 대구공항 출발",
+
+  // 도시 색상 (타임라인 구분)
+  cities: {
+    "방콕": { color: "#3182F6" },
+    "이동": { color: "#8B95A1" }
+  },
+
+  // ── 확정 예약 ──────────────────────────────────────────────
+  // 공개 저장소입니다. 예약번호·항공권번호·회원 ID·이름·결제수단은 넣지 않습니다.
+  bookings: [
+    {
+      id: "flight-out",
+      type: "flight",
+      title: "대구 → 방콕",
+      sub: "TW0105 · 트리니티항공 · 직항 · 6시간 5분",
+      date: "2026-12-30",
+      rows: [
+        { k: "출발", v: "12/30(수) 21:25  대구(TAE) 대구국제공항" },
+        { k: "도착", v: "12/31(목) 01:30  방콕(BKK) 수완나품공항", warn: true },
+        { k: "좌석", v: "일반석" },
+        { k: "수하물", v: "무료 위탁 15kg" }
+      ],
+      note: "도착이 새벽 1시 30분이에요. 공항철도(ARL)는 24시에 운행이 끝나니 택시나 Grab으로 숙소까지 갑니다. 공항 택시는 1층 4~7번 게이트 사이 승강장에서 타고, 미터 요금에 공항 수수료 50바트와 고속도로 통행료가 따로 붙어요.",
+      channel: "마이리얼트립"
+    },
+    {
+      id: "stay-bkk",
+      type: "stay",
+      title: "프린스 팰리스 호텔 방콕",
+      sub: "디럭스룸 · 2인 · 트윈 요청 · 조식 포함",
+      date: "2026-12-30",
+      rows: [
+        { k: "체크인",  v: "12/30(수) · 실제 도착은 12/31 03시 전후" },
+        { k: "체크아웃", v: "1/5(화) · 1/4 밤 공항 갈 때까지 방 사용" },
+        { k: "주소",    v: "488/800 Bobae Tower, Damrongrak Rd, Khlong Mahanak, Pom Prap, Bangkok 10100" },
+        { k: "숙소 전화", v: "+66 2 628 1111" },
+        { k: "요청",    v: "금연 · 트윈 침대 (체크인 때 반영 여부 결정)" },
+        { k: "무료취소", v: "12/15까지 · 12/16부터 취소하면 전액 부과", warn: true },
+        { k: "요금",    v: "THB 18,899.15 · 6박 · 나중에 결제" }
+      ],
+      breakdown: "37% 할인 프로모션. 결제일 환율로 원화 청구(5% 조정 포함). 포함: 조식, 무료 Wi-Fi, 생수, 커피·차, 피트니스, 주차",
+      map: "https://www.google.com/maps/search/?api=1&query=Prince+Palace+Hotel+Bangkok",
+      note: "확인서에 '객실은 체크인 당일에만 보장되고 노쇼면 취소'라고 적혀 있어요. 12/30 체크인인데 실제 도착은 12/31 새벽이니, 아고다 메시지로 늦은 도착을 미리 알려 두세요. 체크인 때 대표 투숙객의 사진 신분증(여권)이 필요합니다. 보베 타워(의류 도매 상가) 위에 있는 호텔이고, 바로 옆 센샙 운하 보트 선착장에서 쁘라뚜남·시암 방향 보트를 탈 수 있어요. MRT 왓망꼰역까지는 걸어서 20분 남짓입니다.",
+      channel: "아고다",
+      cancelDeadline: "2026-12-15T23:59"
+    },
+    {
+      id: "flight-in",
+      type: "flight",
+      title: "방콕 → 대구",
+      sub: "TW0106 · 트리니티항공 · 직항 · 5시간 10분",
+      date: "2027-01-05",
+      rows: [
+        { k: "출발", v: "1/5(화) 02:30  방콕(BKK) 수완나품공항", warn: true },
+        { k: "도착", v: "1/5(화) 09:40  대구(TAE) 대구국제공항" },
+        { k: "좌석", v: "일반석" },
+        { k: "수하물", v: "무료 위탁 15kg" }
+      ],
+      note: "1/5 새벽 2시 30분 출발이라 실제로는 1/4(월) 밤에 공항으로 갑니다. 날짜를 헷갈리기 쉬운 편이에요. 연휴 끝이라 붐빌 수 있으니 23시 30분 전후 공항 도착을 목표로 잡았습니다. 쇼핑을 많이 하면 15kg을 넘기기 쉬우니 짐 무게를 확인하세요.",
+      channel: "마이리얼트립"
+    }
+  ],
+
+  // ── 마감 카운트다운 ────────────────────────────────────────
+  deadlines: [
+    { id: "d-cancel", label: "숙소 무료 취소 마감", date: "2026-12-15T23:59", tone: "red",
+      desc: "12/16부터는 취소해도 6박 요금 전액이 부과돼요." },
+    { id: "d-tdac", label: "TDAC 입국신고 제출 시작", date: "2026-12-28", tone: "blue",
+      desc: "도착 72시간 전부터. 2인 각자 제출, 공식 사이트는 무료." },
+    { id: "d-depart", label: "출국", date: "2026-12-30T21:25", tone: "blue",
+      desc: "TW0105 · 대구국제공항. 2시간 전 도착." },
+    { id: "d-return", label: "귀국편 — 호텔에서 공항으로", date: "2027-01-04T22:30", tone: "blue",
+      desc: "TW0106은 1/5 02:30 출발이라 1/4 밤에 나서요." }
+  ],
+
+  // ── 일정 ───────────────────────────────────────────────────
+  itinerary: [
+    { date: "2026-12-30", dow: "수", city: "이동", label: "대구 → 방콕",
+      move: "flight", stay: "방콕", stayFixed: true,
+      items: ["19:25 전후 대구공항 도착 (국제선 2시간 전)", "21:25 TW0105 출발 · 6시간 5분", "기내에서 자정을 넘깁니다"],
+      tip: "호텔 체크인 날짜를 12/30으로 잡아 둬서 새벽에 도착해도 바로 방에 들어갈 수 있어요. 대구는 밤에 영하권일 수 있으니 겨울 외투는 출발 때만 입고 캐리어에 넣을 수 있는 것으로." },
+
+    { date: "2026-12-31", dow: "목", city: "방콕", label: "새벽 도착 · 새해 전야",
+      stay: "방콕", stayFixed: true,
+      items: ["01:30 수완나품 도착 → 입국심사·짐 (연말이라 줄이 길 수 있어요)", "택시 또는 Grab으로 호텔 (공항철도는 운행 종료 시간)", "03시 전후 호텔 도착", "오전은 쉬기 · 오후 일정 미정", "밤 — 새해 카운트다운 (장소 미정)"],
+      tip: "12/31은 태국 공휴일이에요. 카운트다운 후보는 가이드 탭 '배경지식 → 연말연시'에 정리해 뒀어요. 자정 직후엔 교통이 몰리니 돌아오는 방법을 미리 정해 두세요." },
+
+    { date: "2027-01-01", dow: "금", city: "방콕", label: "신정",
+      stay: "방콕", stayFixed: true,
+      items: ["일정 미정"],
+      tip: "1/1은 공휴일이에요. 관광지는 대부분 열지만 왕궁은 왕실 행사로 예고 없이 닫는 날이 있어 전날 공식 사이트(royalgrandpalace.th)를 확인하세요." },
+
+    { date: "2027-01-02", dow: "토", city: "방콕", label: "주말",
+      stay: "방콕", stayFixed: true,
+      items: ["일정 미정"],
+      tip: "짜뚜짝 주말시장이 열리는 날이에요(토·일). 1/2는 은행 등이 쉬는 추가 휴일로 발표돼 있어요." },
+
+    { date: "2027-01-03", dow: "일", city: "방콕", label: "주말",
+      stay: "방콕", stayFixed: true,
+      items: ["일정 미정"],
+      tip: "짜뚜짝 주말시장의 이번 여행 마지막 날이에요." },
+
+    { date: "2027-01-04", dow: "월", city: "방콕", label: "마지막 날 · 밤에 공항",
+      stay: "방콕", stayFixed: true,
+      items: ["낮 일정 미정", "22:30 전후 호텔 출발 (Grab·택시, 여유 있게 1시간)", "23:30 전후 수완나품 도착 → 체크인·출국심사"],
+      tip: "체크아웃이 1/5라 밤까지 방을 쓸 수 있어요. 샤워하고 짐 무게(15kg) 확인한 뒤 나서면 됩니다." },
+
+    { date: "2027-01-05", dow: "화", city: "이동", label: "방콕 → 대구",
+      move: "flight",
+      items: ["02:30 TW0106 출발 · 5시간 10분", "09:40 대구국제공항 도착"] }
+  ],
+
+  // 숙박 배분 (일정 탭)
+  stays: [
+    { k: "방콕", v: "6박 · 12/30~1/5 · 프린스 팰리스 호텔", fixed: true },
+    { k: "기내", v: "12/30 밤 출국편 · 1/4 밤 귀국편" }
+  ],
+
+  // ── 남은 할 일 (우선순위 순) ───────────────────────────────
+  todos: [
+    { id: "t-late", rank: 1, type: "stay", title: "숙소에 새벽 도착 알리기", when: "지금", urgent: true,
+      why: "체크인 날짜는 12/30인데 실제 도착은 12/31 03시 전후예요. 확인서에 '객실은 체크인 당일에만 보장, 노쇼면 취소'라고 돼 있어서, 아고다 메시지로 '12/31 새벽 3시경 도착'을 남기고 답을 받아 두면 안전해요." },
+    { id: "t-pay", rank: 2, type: "stay", title: "숙소 결제 카드 확인", when: "12/15까지",
+      why: "나중에 결제 예약이라 결제일에 THB 18,899.15 상당이 원화로 청구돼요. 12/16부터는 취소해도 전액 부과입니다." },
+    { id: "t-tdac", rank: 3, type: "post", title: "TDAC 입국신고 제출 (2인 각자)", when: "12/28~12/30",
+      why: "도착 72시간 전부터 제출할 수 있어요. 도착 일시는 12/31 01:30, 편명 TW0105. 공식 사이트(tdac.immigration.go.th)는 무료이고, 비슷하게 생긴 유료 대행 사이트가 많으니 주의하세요. 메일로 온 QR을 캡처해 두세요." },
+    { id: "t-ins", rank: 4, type: "post", title: "여행자보험 (2인)", when: "출발 전" },
+    { id: "t-sim", rank: 5, type: "post", title: "eSIM·유심 준비", when: "출발 전",
+      why: "새벽에 도착하자마자 Grab을 불러야 해서 착륙 직후 데이터가 되는 게 중요해요." },
+    { id: "t-cash", rank: 6, type: "post", title: "환전·트래블카드", when: "출발 전",
+      why: "새벽 택시비용 바트 현금을 조금 들고 가면 편해요. 태국 ATM은 해외 카드 인출마다 200바트대 수수료가 붙어 한 번에 넉넉히 뽑는 게 낫습니다." },
+    { id: "t-count", rank: 7, type: "tour", title: "카운트다운 장소 정하기", when: "12/31 밤",
+      why: "아이콘시암(강 위 불꽃놀이)과 센트럴월드(시내 중심) 중 고르기. 루프톱 바는 12/31에 특별 요금이나 사전 예약을 받는 곳이 많아요." },
+    { id: "t-plan", rank: 8, type: "tour", title: "1/1~1/4 하고 싶은 것 정하기", when: "출발 전",
+      why: "후보는 가이드 탭에 있어요. 정해지면 일정 탭에 날짜별로 넣고 동선 지도도 붙일게요." },
+    { id: "t-checkin", rank: 9, type: "flight", title: "온라인 체크인", when: "열리는 대로",
+      why: "같은 예약이면 둘이 붙은 좌석을 잡을 수 있어요." }
+  ],
+
+  // ── 확인한 자료 ────────────────────────────────────────────
+  // 원본(PDF·캡처)은 저장소에 올리지 않습니다. 앱·메일에서 보세요.
+  docs: [
+    { id: "doc-flight", label: "항공권 e-티켓 (TW0105 · TW0106)", need: "12/13 확인 · 원본은 마이리얼트립 앱", done: true },
+    { id: "doc-stay", label: "숙소 예약 확인서 (프린스 팰리스)", need: "12/13 확인 · 원본은 아고다 앱", done: true },
+    { id: "doc-friend", label: "친구 항공권", need: "같은 편(TW0105·TW0106)인지 확인", done: false },
+    { id: "doc-tdac", label: "TDAC QR (2인)", need: "12/28 이후 제출하고 캡처", done: false }
+  ],
+
+  // ── 연말연시 ───────────────────────────────────────────────
+  events: [
+    { t: "어메이징 타일랜드 카운트다운 2027", when: "12/27~31", where: "아이콘시암 리버파크 (짜오프라야 강변)",
+      d: "태국관광청·아이콘시암 공동 행사. 12/31 자정에 강 위로 1,400m 길이 불꽃놀이. 세부 시간과 공연진은 확정 발표 전이에요." },
+    { t: "센트럴월드 방콕 카운트다운 2027", when: "12/31", where: "랏차쁘라송 (센트럴월드 앞 광장)",
+      d: "시내 한복판 대형 카운트다운. 자정 불꽃놀이와 주변 대형 스크린. 세부 프로그램은 확정 발표 전이에요." }
+  ],
+  holidays: [
+    { k: "12/31(목)", v: "새해 전야 · 공휴일" },
+    { k: "1/1(금)",  v: "신정 · 공휴일" },
+    { k: "1/2(토)",  v: "추가 휴일 (은행 등)" }
+  ],
+
+  // ── 날씨 (기후 평년값 기반 예상) ────────────────────────────
+  weather: {
+    updated: "2026-12-13",
+    note: "평년값 기준 예상이에요. 실시간 예보가 아닙니다. 출발 1주 전쯤 예보로 바꿔 둘게요.",
+    cities: [
+      { city: "방콕", when: "12/31~1/4", hi: 32, lo: 22, rain: "건기라 거의 오지 않아요",
+        tip: "1년 중 가장 선선한 때지만 낮은 한여름 날씨예요. 아침저녁만 20℃대 초반이라 얇은 긴팔 하나면 충분합니다." }
+    ],
+    highlights: [
+      { t: "출발·귀국 때 온도차", d: "12/30 밤과 1/5 아침 대구는 영하권일 수 있어요. 방콕에선 외투를 캐리어에 넣어야 하니 부피 작은 것으로 고르세요." },
+      { t: "한낮 야외 일정", d: "왕궁·사원·짜뚜짝은 그늘이 적어요. 오전 일찍이나 오후 늦게 가고 물을 자주 마시세요." },
+      { t: "실내 냉방", d: "쇼핑몰·BTS·식당은 냉방이 강해요. 얇은 겉옷이 있으면 편합니다." }
+    ],
+    packing: [
+      "반팔·얇은 바지 위주",
+      "사원용 긴바지와 어깨를 덮는 상의",
+      "냉방 대비 얇은 긴팔이나 셔츠",
+      "선크림·선글라스·모자"
+    ]
+  },
+
+  // ── 알아둘 것 ──────────────────────────────────────────────
+  risks: [
+    { t: "입국", d: "한국 여권은 관광 목적 단기 체류면 무비자예요. 여권 유효기간은 6개월 이상 남아 있어야 하고, TDAC(디지털 입국신고서)는 2인 각자 제출해야 합니다." },
+    { t: "전자담배", d: "태국에선 반입·소지·사용 모두 불법이에요. 공항에서 압수·벌금 사례가 계속 나오니 아예 가져가지 마세요." },
+    { t: "술 판매 시간", d: "11:00~24:00 (2026년 5월 개정 기준). 편의점은 이 시간 밖에서는 팔지 않아요." },
+    { t: "택시", d: "미터를 안 켜거나 흥정하는 택시가 있어요. Grab·Bolt 앱이 편합니다. 공항 택시는 미터 요금 + 공항 수수료 50바트 + 통행료." },
+    { t: "흔한 수법", d: "'오늘 왕궁 문 닫았다'며 툭툭 투어나 보석 가게로 데려가는 호객이 있어요. 왕궁 앞 호객은 무시하고 정문으로 바로 들어가세요." },
+    { t: "왕실", d: "왕실을 비하하는 말이나 행동은 형사처벌 대상이에요. 국왕 얼굴이 있는 지폐를 밟지 마세요." },
+    { t: "수하물 15kg", d: "출국·귀국 모두 무료 위탁 15kg이에요. 귀국 때 쇼핑으로 넘기기 쉬워요." }
+  ],
+
+  // ── 짐 체크리스트 (정보 탭 · 체크는 기기별 localStorage) ────
+  packing: {
+    updated: "2026-12-13",
+    note: "위탁 15kg 기준. 방콕은 낮 30℃ 안팎, 대구 출발·도착은 겨울입니다.",
+    groups: [
+      { id: "doc", title: "서류·돈", items: [
+        { id: "passport", t: "여권 (유효기간 6개월+) + 폰에 사진" },
+        { id: "eticket", t: "e-티켓 캡처 — TW0105 · TW0106" },
+        { id: "hotel", t: "숙소 확인서 캡처 (아고다 앱)", note: "체크인 때 제시" },
+        { id: "tdac", t: "TDAC QR 캡처 (2인 각자)" },
+        { id: "cards", t: "카드 2장 — 트래블카드 + 신용카드" },
+        { id: "baht", t: "바트 현금 소액 — 새벽 택시비용" },
+        { id: "insurance", t: "여행자보험 가입 + 증권 캡처" }
+      ]},
+      { id: "cloth", title: "옷", items: [
+        { id: "coat", t: "대구 출발·도착용 겨울 외투", note: "방콕에선 캐리어에 들어가는 부피로" },
+        { id: "tees", t: "반팔 4~5벌" },
+        { id: "pants", t: "얇은 바지·반바지" },
+        { id: "temple", t: "사원용 긴바지 + 어깨 덮는 셔츠", note: "왕궁은 민소매·반바지·찢어진 바지 입장 불가" },
+        { id: "layer", t: "얇은 긴팔 — 냉방·아침저녁용" },
+        { id: "shoes", t: "편한 운동화 + 샌들" },
+        { id: "swim", t: "수영복 (필요하면)" }
+      ]},
+      { id: "gear", title: "전자기기", items: [
+        { id: "charger", t: "휴대폰 충전기·케이블" },
+        { id: "powerbank", t: "보조배터리", note: "위탁 불가, 기내 반입만. 기내 사용은 항공사 규정 확인" },
+        { id: "adapter", t: "멀티 어댑터", note: "220V. 한국 플러그가 대부분 꽂히지만 안 맞는 콘센트도 있어요" },
+        { id: "esim", t: "eSIM·유심 설치 확인" }
+      ]},
+      { id: "life", title: "생활", items: [
+        { id: "sun", t: "선크림·선글라스·모자" },
+        { id: "bug", t: "모기 기피제" },
+        { id: "meds", t: "상비약 — 지사제·소화제·진통제" },
+        { id: "tissue", t: "휴대용 휴지·물티슈" }
+      ]},
+      { id: "pre", title: "출발 전", items: [
+        { id: "pre-hotel", t: "숙소에 새벽 도착 메시지 보내기" },
+        { id: "pre-checkin", t: "온라인 체크인" },
+        { id: "pre-vape", t: "전자담배 안 챙겼는지 확인" },
+        { id: "pre-share", t: "가족에게 대시보드 링크 공유" }
+      ]}
+    ]
+  },
+
+  // ── 맛집 (가이드 탭 하위 화면 · 비어 있으면 칩이 안 보임) ───
+  foodMeta: { updated: "", note: "평점·리뷰 수는 조사 시점 구글맵 기준이에요. 방문 전 최신 영업시간을 확인하세요." },
+  food: []
+};
+
+/* 하루 동선 — 일정 탭에서 지도로 표시.
+   stop = {t 시각, name, lat, lng, d 메모, stay 체류, move 이 정차까지 오는 방법, by 이동수단}
+   by를 안 적으면 도보로 보고 직선거리×1.3·시속 4km로 시간을 추정합니다(걷기 합계에도 포함).
+   안이 여러 개인 날은 배열로 두고 title을 붙이면 칩으로 전환됩니다.
+   일정이 정해지면 날짜별로 채웁니다. 좌표는 구글맵에서 확인한 값만 넣습니다. */
+TRIP.routes = {};
+</script>
+<script>
+/* GUIDE-DATA — 가이드 탭 데이터. 직접 고쳐도 됩니다.
+   spot = {id, city, name, orig, tag, visit("1/2" 콤마로 복수 → 일정 탭 그날에 칩), core|option, summary,
+           wiki{lang,title}(사진은 위키백과 API에서 실시간), history, see, trivia[], practical{hours,price,booking,tip}, map} */
+TRIP.guide = {
+  updated: "2026-12-13",
+  note: "명소·배경지식을 모았어요. 요금·운영시간은 조사 시점 값이라 방문 전에 한 번 더 확인하세요.",
+  cities: [
+    { id: "bkk", name: "방콕", color: "#3182F6",
+      intro: "숙소는 구시가(라따나꼬신) 동쪽 끝, 보베 시장 옆이에요. 왕궁·왓포·카오산 같은 구시가 명소는 가깝고, 시암·아속 같은 신시가지는 BTS·MRT 역이 멀어서 Grab이나 운하 보트로 이동하게 됩니다." }
+  ],
+  spots: [
+    {
+      id: "grand-palace", city: "bkk", name: "왕궁 · 왓 프라깨우", orig: "Grand Palace · Wat Phra Kaew", tag: "구시가",
+      summary: "1782년부터 이어진 짜끄리 왕조의 왕궁과, 에메랄드 불상을 모신 왕실 사원.",
+      wiki: { lang: "en", title: "Grand Palace" },
+      history: "1782년 라마 1세가 수도를 강 건너 톤부리에서 지금 자리로 옮기면서 지었어요. 지금 국왕은 이곳에 살지 않고, 왕실 의식과 국가 행사에 씁니다.",
+      see: "왓 프라깨우의 에메랄드 불상(녹색 옥으로 된 작은 불상), 회랑을 따라 이어진 라마끼엔(태국판 라마야나) 벽화, 서양식 건물에 태국식 지붕을 얹은 짜끄리 마하 쁘라삿 궁전.",
+      practical: {
+        hours: "08:30~16:30 · 매표 15:30까지",
+        price: "500바트",
+        tip: "복장 규정이 가장 엄격한 곳이에요. 민소매·반바지·찢어진 바지는 입장 불가. 왕실 행사로 예고 없이 닫는 날이 있어 전날 royalgrandpalace.th 확인. 문 앞 '오늘 닫았다' 호객은 무시."
+      },
+      map: "https://www.google.com/maps/search/?api=1&query=Grand+Palace+Bangkok"
+    },
+    {
+      id: "wat-pho", city: "bkk", name: "왓 포", orig: "Wat Pho (Wat Phra Chetuphon)", tag: "구시가 · 왕궁 남쪽",
+      summary: "길이 46m 와불이 누워 있는 사원이자 태국 전통 마사지의 본산.",
+      wiki: { lang: "en", title: "Wat Pho" },
+      history: "왕궁보다 먼저 있던 절을 라마 1세가 크게 다시 지었고, 라마 3세 때 의학·문학을 새긴 비문을 모아 '태국 최초의 대학'으로도 불려요. 경내에 전통 마사지 학교가 있습니다.",
+      see: "와불의 발바닥 자개 문양, 108개 동전 그릇(동전을 하나씩 넣으며 걷는 풍습), 경내의 크고 작은 탑들.",
+      practical: {
+        hours: "08:00~18:30 전후 (출처마다 조금씩 달라요)",
+        price: "300바트",
+        tip: "왕궁에서 걸어서 갈 수 있어요. 경내 마사지는 줄이 길면 대기표를 받고 주변을 먼저 보세요."
+      },
+      map: "https://www.google.com/maps/search/?api=1&query=Wat+Pho+Bangkok"
+    },
+    {
+      id: "wat-arun", city: "bkk", name: "왓 아룬", orig: "Wat Arun", tag: "강 건너 톤부리",
+      summary: "강 건너편에 선 '새벽 사원'. 도자기 조각으로 덮인 탑이 특징.",
+      wiki: { lang: "en", title: "Wat Arun" },
+      history: "톤부리가 수도였던 시절 왕실 사원이었어요. 지금의 높은 탑은 19세기 라마 2세·3세 때 올렸습니다.",
+      see: "가까이서 보면 탑 전체가 중국 도자기 조각으로 꽃무늬를 만든 모자이크예요. 해 질 무렵엔 강 건너(왓포 쪽 강변)에서 보는 모습이 유명합니다.",
+      practical: {
+        hours: "08:00~18:00 전후",
+        price: "200바트 전후 (공식 페이지에서 확인하지 못했어요)",
+        tip: "왓포 옆 타띠엔 선착장에서 강을 건너는 배가 자주 있어요."
+      },
+      map: "https://www.google.com/maps/search/?api=1&query=Wat+Arun+Bangkok"
+    },
+    {
+      id: "golden-mount", city: "bkk", name: "황금산 사원 (왓 사켓)", orig: "Wat Saket · Golden Mount", tag: "구시가 · 숙소 근처",
+      summary: "인공 언덕 위 황금 탑. 구시가를 내려다보는 전망대.",
+      wiki: { lang: "en", title: "Wat Saket" },
+      history: "무너진 탑 자리에 쌓인 흙더미를 다듬어 언덕으로 만들고, 그 위에 황금 탑을 올렸어요. 고층 건물이 없던 시절엔 방콕에서 가장 높은 곳이었습니다.",
+      see: "나선형 계단 300여 개를 오르면 옥상에서 왕궁 방향 구시가 전망이 펼쳐져요. 해 질 녘이 좋습니다.",
+      practical: {
+        tip: "숙소와 가까운 편이라 첫날이나 마지막 날 가볍게 다녀오기 좋아요. 경로는 지도 버튼으로 확인하세요."
+      },
+      map: "https://www.google.com/maps/search/?api=1&query=Wat+Saket+Golden+Mount+Bangkok"
+    },
+    {
+      id: "chatuchak", city: "bkk", name: "짜뚜짝 주말시장", orig: "Chatuchak Weekend Market", tag: "북쪽 · 토·일만",
+      summary: "점포 1만 개가 넘는 초대형 주말시장. 옷·잡화·골동품·먹거리까지.",
+      wiki: { lang: "en", title: "Chatuchak Weekend Market" },
+      see: "구역 번호로 나뉘어 있어 입구에서 지도를 받아 두면 길을 덜 잃어요. 코코넛 아이스크림, 빠에야 같은 길거리 음식도 유명합니다.",
+      trivia: ["이번 여행에선 1/2(토)·1/3(일)에 열려요."],
+      practical: {
+        hours: "토·일 09:00~18:00 전후",
+        tip: "MRT 깜팽펫역이 시장 바로 앞, BTS 머칫역에서도 걸어갈 수 있어요. 한낮엔 매우 더우니 오전에 가세요. 큰 짐은 15kg 수하물을 생각해서."
+      },
+      map: "https://www.google.com/maps/search/?api=1&query=Chatuchak+Weekend+Market"
+    },
+    {
+      id: "iconsiam", city: "bkk", name: "아이콘시암", orig: "ICONSIAM", tag: "강변 · 카운트다운 장소",
+      summary: "짜오프라야 강변의 대형 쇼핑몰. 12/31 카운트다운 불꽃놀이 장소.",
+      wiki: { lang: "en", title: "Iconsiam" },
+      see: "G층의 실내 수상시장 '쑥시암'(태국 각 지방 음식·공예품), 강변 테라스. 12/27~31엔 강변 리버파크에서 카운트다운 행사가 열려요.",
+      practical: {
+        hours: "10:00~22:00 전후 (12/31은 행사 시간 별도)",
+        tip: "BTS 골드라인 짜런나콘역과 연결되고, 사톤 선착장(BTS 사판딱신역)에서 무료 셔틀보트가 다녀요."
+      },
+      map: "https://www.google.com/maps/search/?api=1&query=ICONSIAM+Bangkok"
+    },
+    {
+      id: "yaowarat", city: "bkk", name: "차이나타운 (야오와랏)", orig: "Yaowarat Road", tag: "구시가 남쪽 · 저녁",
+      summary: "해가 지면 길거리 음식 노점이 줄지어 서는 방콕 차이나타운.",
+      wiki: { lang: "en", title: "Yaowarat Road" },
+      see: "네온 간판이 겹겹이 걸린 큰길, 해산물·국수·디저트 노점. 저녁 6~7시 이후가 본격적이에요.",
+      practical: {
+        tip: "MRT 왓망꼰역이 가까워요. 숙소와 같은 구시가 쪽이라 저녁에 다녀오기 좋습니다."
+      },
+      map: "https://www.google.com/maps/search/?api=1&query=Yaowarat+Road+Bangkok"
+    },
+    {
+      id: "khaosan", city: "bkk", name: "카오산 로드", orig: "Khaosan Road", tag: "구시가 · 밤",
+      summary: "배낭여행자 거리. 밤이면 바·클럽·노점으로 시끌벅적해요.",
+      wiki: { lang: "en", title: "Khaosan Road" },
+      see: "큰길보다 옆 람부뜨리 거리가 조금 더 차분하고 식당이 많아요.",
+      practical: {
+        tip: "숙소에서 차로 10분 안팎이라는 안내가 많아요. 소지품 주의."
+      },
+      map: "https://www.google.com/maps/search/?api=1&query=Khaosan+Road+Bangkok"
+    }
+  ],
+  background: [
+    { id: "basics", title: "방콕 기본", sections: [
+      { h: "숫자로 보는 기본", list: [
+        "시차: 한국보다 2시간 늦어요 (한국 12시 = 방콕 10시)",
+        "통화: 태국 바트(THB)",
+        "전압: 220V",
+        "비행: 대구에서 갈 때 6시간 5분, 올 때 5시간 10분"
+      ]},
+      { h: "교통", body: "BTS(지상철)와 MRT(지하철)는 시내 동쪽과 중심가 위주라, 숙소가 있는 구시가는 역에서 조금 멀어요. 구시가 안에서는 Grab·택시, 강변(왕궁 타창 선착장·왓포 타띠엔 선착장·아이콘시암)은 짜오프라야 익스프레스 보트, 시암·쁘라뚜남 쪽은 숙소 옆 센샙 운하 보트를 섞어 쓰면 됩니다. 운하 보트는 저녁에 운행이 끝나요." },
+      { h: "팁", body: "의무는 아니에요. 식당에선 잔돈을 두고 오는 정도, 마사지는 받고 나서 조금 건네는 경우가 많아요." }
+    ]},
+    { id: "newyear", title: "연말연시", sections: [
+      { h: "공휴일", list: [
+        "12/31(목) 새해 전야 — 공휴일",
+        "1/1(금) 신정 — 공휴일",
+        "1/2(토) 추가 휴일 — 은행 등 휴무"
+      ], body: "관공서·은행은 쉬지만 쇼핑몰·식당·관광지는 대부분 열어요. 왕궁처럼 왕실과 관련된 곳은 행사로 닫을 수 있으니 전날 확인하세요." },
+      { h: "카운트다운 후보", list: [
+        "아이콘시암 '어메이징 타일랜드 카운트다운 2027' — 12/27~31, 강변 리버파크. 12/31 자정 강 위로 1,400m 불꽃놀이",
+        "센트럴월드 '방콕 카운트다운 2027' — 12/31, 랏차쁘라송. 시내 한복판 자정 불꽃놀이"
+      ], body: "두 행사 모두 세부 시간과 공연진은 아직 확정 발표 전이에요. 발표되면 갱신할게요." },
+      { h: "자정 이후 돌아오기", body: "자정 직후엔 BTS·MRT·Grab이 한꺼번에 몰리고 Grab 요금도 크게 올라요. BTS·MRT는 해마다 12/31 연장 운행을 따로 발표하니 그날 전에 확인하세요. 아이콘시암이라면 강 건너 구시가 쪽으로, 센트럴월드라면 쁘라뚜남에서 숙소 방향으로 1~2시간 늦게 움직이는 것도 방법입니다." }
+    ]}
+  ],
+  keywords: [],
+  etiquette: [
+    { title: "사원", items: [
+      "어깨와 무릎을 가리는 옷. 왕궁은 특히 엄격해요",
+      "법당에 들어갈 때 신발을 벗어요",
+      "불상보다 높은 곳에 올라가거나 발끝을 불상 쪽으로 향하지 않기",
+      "승려에게 여성이 직접 몸이 닿지 않도록 해요"
+    ]},
+    { title: "사람", items: [
+      "남의 머리를 만지지 않아요",
+      "발로 사람이나 물건을 가리키지 않아요",
+      "왕실을 비하하는 말·행동은 형사처벌 대상. 국왕 얼굴이 있는 지폐를 밟지 않기",
+      "영화관에선 상영 전 국왕 찬가가 나오면 일어서요"
+    ]},
+    { title: "실용", items: [
+      "수돗물은 마시지 않아요 (숙소 생수 포함)",
+      "전자담배는 반입·사용 모두 불법",
+      "흥정은 시장·노점에서만. 쇼핑몰·편의점은 정가",
+      "술은 11:00~24:00에만 판매"
+    ]}
+  ]
+};
+</script>
+
+<style>
+/* ── Design tokens (Toss 계열) ───────────────────────────── */
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --card-sub:#F9FAFB;
+  --t1:#191F28; --t2:#4E5968; --t3:#8B95A1; --t4:#B0B8C1;
+  --line:#E5E8EB; --line-strong:#D1D6DB;
+  --blue:#3182F6; --blue-bg:#E8F3FF;
+  --red:#F04452;  --red-bg:#FFEBEE;
+  --green:#00B26D;--green-bg:#E5F8F0;
+  --orange:#FF8A00;--orange-bg:#FFF3E0;
+  --purple:#8B5CF6;--purple-bg:#F1ECFE;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+  --r-lg:20px; --r-md:14px; --r-sm:8px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101114; --card:#1B1D22; --card-sub:#232630;
+    --t1:#EDEFF3; --t2:#B0B8C1; --t3:#8B95A1; --t4:#6B7684;
+    --line:#2A2E37; --line-strong:#3A3F4A;
+    --blue-bg:#152742; --red-bg:#3A1A20; --green-bg:#0E2B22; --orange-bg:#3A2A12; --purple-bg:#261C3F;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--t1);
+  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; letter-spacing:-.02em;
+  font-size:15px; line-height:1.5;
+}
+.app{max-width:460px;margin:0 auto;padding:0 16px calc(112px + var(--safe-b));}
+
+/* ── Header ─────────────────────────────────────────────── */
+header{padding:28px 4px 12px}
+header .eyebrow{font-size:13px;color:var(--t3);font-weight:600}
+header h1{margin:2px 0 0;font-size:26px;font-weight:800;letter-spacing:-.04em}
+
+/* ── Card / ListRow ─────────────────────────────────────── */
+.card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.card-pad{padding:20px}
+.sec-title{font-size:19px;font-weight:800;margin:24px 4px 10px;letter-spacing:-.03em}
+.sec-desc{font-size:13px;color:var(--t3);margin:-6px 4px 10px}
+
+.row{display:flex;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:none}
+.row .rt{flex:1;min-width:0}
+.row .rt b{display:block;font-size:16px;font-weight:600;letter-spacing:-.03em}
+.row .rt small{display:block;font-size:13px;color:var(--t3);margin-top:2px;line-height:1.45}
+.row .rv{font-size:14px;color:var(--t2);font-weight:600;white-space:nowrap}
+
+.kv{display:flex;gap:12px;padding:7px 0;font-size:14.5px;align-items:flex-start}
+.kv .k{width:62px;flex:none;color:var(--t3);font-weight:500}
+.kv .v{flex:1;color:var(--t1);font-weight:600;word-break:break-word}
+.kv .v.warn{color:var(--red)}
+
+/* ── Type icon (Toss style: 둥근 사각 바탕 + 단색 픽토그램) ── */
+.ic{width:40px;height:40px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--card-sub);color:var(--t3)}
+.ic svg{width:22px;height:22px;fill:currentColor}
+.ic.flight{background:var(--blue-bg);color:var(--blue)}
+.ic.seat{background:var(--blue-bg);color:var(--blue)}
+.ic.train{background:var(--green-bg);color:var(--green)}
+.ic.tour{background:var(--green-bg);color:var(--green)}
+.ic.stay{background:var(--orange-bg);color:var(--orange)}
+.ic.ticket{background:var(--purple-bg);color:var(--purple)}
+.ic.sm{width:34px;height:34px;border-radius:11px}
+.ic.sm svg{width:19px;height:19px}
+
+/* ── Collapsible booking card ─────────────────────────── */
+.bk .bk-head{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer}
+.bk .bk-head .bt{flex:1;min-width:0}
+.bk .bk-head .bt b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.03em}
+.bk .bk-head .bt small{display:block;font-size:13px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk .bk-head .chev{width:20px;height:20px;flex:none;color:var(--t4);transition:transform .18s}
+.bk .bk-head .chev svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bk.open .bk-head .chev{transform:rotate(180deg)}
+.bk .bk-body{display:none;border-top:1px solid var(--line)}
+.bk.open .bk-body{display:block}
+.bk .bk-body .card-pad{padding-top:14px}
+
+/* ── Todo row (expandable) ─────────────────────────────── */
+.td{border-top:1px solid var(--line)}
+.td:first-child{border-top:none}
+.td .td-head{display:flex;align-items:center;gap:12px;padding:13px 20px;cursor:pointer}
+.td .td-head .tt{flex:1;min-width:0}
+.td .td-head .tt b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.03em}
+.td .td-head .tt small{display:block;font-size:12.5px;color:var(--t3);margin-top:2px}
+.td.done .td-head .tt b{color:var(--t4);text-decoration:line-through}
+.td.done .ic{background:var(--card-sub);color:var(--t4)}
+.td .box{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid var(--line-strong);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.td .box svg{opacity:0;width:12px;height:12px}
+.td.done .box{background:var(--blue);border-color:var(--blue)}
+.td.done .box svg{opacity:1}
+.td .td-body{display:none;padding:0 20px 14px 72px;font-size:13.5px;color:var(--t2);line-height:1.55}
+.td.open .td-body{display:block}
+
+
+/* ── Guide tab ──────────────────────────────────────────── */
+.gsub{display:flex;gap:6px;padding:0 4px 12px;flex-wrap:wrap}
+.gsub .fc{font-size:13px;padding:7px 12px;margin:0}
+.gcity{font-size:14px;color:var(--t2);line-height:1.65;padding:0 4px 12px}
+.gs{border-top:1px solid var(--line)}
+.gs:first-child{border-top:none}
+.gs .gs-head{display:flex;align-items:flex-start;gap:10px;padding:14px 20px;cursor:pointer}
+.gs .gs-main{flex:1;min-width:0}
+.gs .gs-main b{font-size:15.5px;font-weight:700;letter-spacing:-.03em}
+.gs .gs-main .gs-sub{font-size:13px;color:var(--t3);margin-top:3px;line-height:1.5}
+.gs .gs-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.gs .gs-badges .chip{font-size:11px;padding:2px 7px}
+.gs .want{flex:none;width:34px;height:34px;border-radius:11px;border:none;background:var(--card-sub);color:var(--t4);display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
+.gs .want svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.gs .want.on{background:var(--orange-bg);color:var(--orange)}
+.gs .want.on svg{fill:currentColor}
+.gs .gs-body{display:none;padding:0 20px 18px;font-size:14px;color:var(--t2);line-height:1.7}
+.gs.open .gs-body{display:block}
+.gs .gs-body p{margin:0 0 10px}
+.gs .gs-body h4{font-size:13px;font-weight:800;color:var(--t1);margin:16px 0 6px;letter-spacing:-.02em}
+.gs .gs-body h4:first-child{margin-top:4px}
+.gs .gs-body ul.tri{margin:0;padding-left:18px}
+.gs .gs-body ul.tri li{margin:0 0 6px}
+.gs .gs-body .kv{font-size:13.5px;padding:5px 0}
+.gs .gs-body .kv .k{width:58px}
+.gs .gs-body .btn{margin-top:10px}
+.gs .gs-body .btnrow{display:flex;gap:8px}
+.gs .gs-body .btnrow .btn{flex:1;margin-top:10px}
+.gal{display:flex;gap:8px;overflow-x:auto;margin:6px -20px 12px;padding:0 20px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x mandatory}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:82%;max-width:340px;margin:0;scroll-snap-align:start}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-md);background:var(--card-sub)}
+.gal figcaption{font-size:11px;color:var(--t4);margin-top:4px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gal .gal-note{flex:none;width:100%;font-size:12.5px;color:var(--t4);padding:14px 0}
+.gbg{padding:4px 20px 18px;font-size:14px;color:var(--t2);line-height:1.75}
+.gbg h3{font-size:16px;font-weight:800;color:var(--t1);margin:18px 0 8px;letter-spacing:-.03em}
+.gbg h3:first-child{margin-top:12px}
+.gbg p{margin:0 0 10px}
+.gbg ul{margin:0 0 10px;padding-left:18px}
+.gbg li{margin:0 0 5px}
+.gbg .kw{border-top:1px solid var(--line);padding:12px 0}
+.gbg .kw:first-child{border-top:none}
+.gbg .kw b{display:block;font-size:15px;color:var(--t1);margin-bottom:4px}
+.gtools{display:flex;gap:8px;margin:0 0 12px}
+.gtools .btn{margin:0}
+body.guide-all .gs .gs-body{display:block}
+body.guide-all .gs .gs-head{cursor:default}
+.gall-title{font-size:22px;font-weight:800;margin:28px 4px 6px;letter-spacing:-.04em;page-break-before:always}
+.gall-title:first-child{page-break-before:auto}
+.dguide{margin-top:10px;font-size:13px;color:var(--t3);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dguide button{font-family:inherit;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--blue);cursor:pointer}
+@media print{
+  header,nav,.gtools,.fchips,.gsub,.want,#foot,.toast{display:none!important}
+  .app{max-width:none;padding:0}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .gs .gs-body{display:block!important}
+  .gal{overflow:visible;flex-wrap:wrap}
+  .gal figure{width:48%}
+  body{background:#fff;color:#000}
+}
+
+/* ── Food tab ───────────────────────────────────────────── */
+.fchips{display:flex;gap:6px;overflow-x:auto;padding:2px 4px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fchips::-webkit-scrollbar{display:none}
+.fchips .fc,.gsub .fc{flex:none;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:99px;background:var(--card);color:var(--t3);border:1px solid var(--line);cursor:pointer;font-family:inherit;letter-spacing:-.02em}
+.fchips .fc.on,.gsub .fc.on{background:var(--t1);color:var(--card);border-color:var(--t1)}
+.food-row{border-top:1px solid var(--line);cursor:pointer}
+.food-row:first-child{border-top:none}
+.food-row .fr-head{display:flex;align-items:flex-start;gap:10px;padding:14px 20px}
+.food-row .fr-main{flex:1;min-width:0}
+.food-row .fr-main b{font-size:15.5px;font-weight:700;letter-spacing:-.03em}
+.food-row .fr-main .fr-sub{font-size:13px;color:var(--t3);margin-top:3px;line-height:1.5}
+.food-row .fr-rate{flex:none;text-align:right}
+.food-row .fr-rate b{font-size:15px;font-weight:800;color:var(--t1)}
+.food-row .fr-rate small{display:block;font-size:11.5px;color:var(--t4);margin-top:1px}
+.food-row .fr-body{display:none;padding:0 20px 14px;font-size:13.5px;color:var(--t2);line-height:1.6}
+.food-row.open .fr-body{display:block}
+.food-row .fr-body .btn{margin-top:10px}
+.star{color:#F5A623}
+
+/* ── Chips / Badges ─────────────────────────────────────── */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:4px 8px;border-radius:var(--r-sm);background:var(--card-sub);color:var(--t2)}
+.chip.blue{background:var(--blue-bg);color:var(--blue)}
+.chip.red{background:var(--red-bg);color:var(--red)}
+.chip.green{background:var(--green-bg);color:var(--green)}
+.chip.orange{background:var(--orange-bg);color:var(--orange)}
+
+/* ── Hero (D-day) ───────────────────────────────────────── */
+.hero{background:linear-gradient(135deg,#3182F6,#2272EB);color:#fff;border-radius:var(--r-lg);padding:24px 20px;margin-bottom:12px}
+.hero .h-lab{font-size:13px;opacity:.85;font-weight:600}
+.hero .h-num{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1.1;margin-top:2px}
+.hero .h-sub{font-size:14px;opacity:.9;margin-top:6px}
+.hero .h-bar{height:6px;background:rgba(255,255,255,.25);border-radius:99px;margin-top:16px;overflow:hidden}
+.hero .h-bar i{display:block;height:100%;background:#fff;border-radius:99px}
+.hero .h-meta{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-top:8px}
+
+/* ── Progress ───────────────────────────────────────────── */
+.prog{display:flex;align-items:center;gap:14px;padding:20px}
+.ring{width:56px;height:56px;flex:none}
+.prog .pt b{font-size:17px;font-weight:700;display:block}
+.prog .pt small{font-size:13px;color:var(--t3)}
+
+/* ── Timeline ───────────────────────────────────────────── */
+.day{position:relative;padding:16px 20px 16px 52px;border-top:1px solid var(--line);cursor:pointer}
+.day:first-child{border-top:none}
+.day::before{content:"";position:absolute;left:27px;top:0;bottom:0;width:2px;background:var(--line)}
+.day:first-child::before{top:24px}
+.day:last-child::before{bottom:auto;height:24px}
+.day .dot{position:absolute;left:22px;top:19px;width:12px;height:12px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px currentColor;z-index:1}
+.day .dhead{display:flex;align-items:baseline;gap:8px}
+.day .ddate{font-size:13px;color:var(--t3);font-weight:700;width:58px;flex:none}
+.day .dlab{font-size:16px;font-weight:700;letter-spacing:-.03em;flex:1}
+.day .dmeta{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.day .dbody{display:none;margin-top:12px}
+.route{margin-top:14px;cursor:default}
+.route .rhead{font-size:13px;font-weight:800;color:var(--t1);margin:0 0 8px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.route .rhead .chip{font-size:11px;padding:2px 7px}
+.route .rmap{height:260px;border-radius:16px;overflow:hidden;background:var(--card-sub);position:relative;z-index:0}
+.route .rmap .gal-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--t3);padding:20px;text-align:center}
+.route .rnote{font-size:13px;color:var(--t2);line-height:1.55;margin:10px 0 0}
+.route .rstops{list-style:none;margin:10px 0 0;padding:0}
+.route .rstops li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:flex-start}
+.route .rstops li:first-child{border-top:none}
+.route .rstops .rn{width:22px;height:22px;flex:none;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.route .rstops .rt{flex:1;min-width:0}
+.route .rstops .rt b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.route .rstops .rt b span{color:var(--t3);font-weight:600;margin-right:6px}
+.route .rstops .rt small{display:block;font-size:12.5px;color:var(--t3);margin-top:2px;line-height:1.5}
+.route .rstops .rleg{font-size:12px;color:var(--t4);padding:0 0 0 32px;margin-top:-4px}
+.route .rstops .rleg.t{color:var(--t3);font-weight:600}
+.route .btn{margin-top:10px}
+.rmark{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+@media print{.route .rmap{display:none}}
+.day.open .dbody{display:block}
+.day ul{margin:0;padding:0;list-style:none}
+.day li{font-size:14px;color:var(--t2);padding:5px 0 5px 14px;position:relative}
+.day li::before{content:"";position:absolute;left:2px;top:12px;width:4px;height:4px;border-radius:50%;background:var(--t4)}
+.tip{margin-top:10px;background:var(--card-sub);border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;color:var(--t2);line-height:1.55}
+.tip b{color:var(--t1);display:block;margin-bottom:2px;font-size:13px}
+.opts{margin-top:10px}
+.opts .o{font-size:13.5px;color:var(--t2);background:var(--card-sub);border-radius:var(--r-md);padding:10px 12px;margin-top:6px;line-height:1.5}
+
+/* ── Checkbox row ───────────────────────────────────────── */
+.chk{display:flex;gap:12px;padding:14px 20px;border-top:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.chk:first-child{border-top:none}
+.chk .box{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid var(--line-strong);margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.15s}
+.chk .box svg{opacity:0;width:12px;height:12px}
+.chk.on .box{background:var(--blue);border-color:var(--blue)}
+.chk.on .box svg{opacity:1}
+.chk .ct{flex:1;min-width:0}
+.chk .ct b{font-size:15.5px;font-weight:600;display:block;letter-spacing:-.03em}
+.chk.on .ct b{color:var(--t4);text-decoration:line-through}
+.chk .ct small{display:block;font-size:13px;color:var(--t3);margin-top:3px;line-height:1.5}
+.chk .rank{width:22px;height:22px;flex:none;border-radius:7px;background:var(--card-sub);color:var(--t3);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px;border-radius:var(--r-md);background:var(--card-sub);color:var(--t2);font-size:14.5px;font-weight:700;border:none;text-decoration:none;cursor:pointer;font-family:inherit;letter-spacing:-.02em}
+.btn.primary{background:var(--blue);color:#fff}
+.btn-row{display:flex;gap:8px;padding:0 20px 20px}
+
+/* ── Tab bar (floating) ─────────────────────────────────── */
+nav{position:fixed;left:0;right:0;bottom:calc(16px + var(--safe-b));display:flex;justify-content:center;pointer-events:none;z-index:50}
+nav .bar{pointer-events:auto;display:flex;gap:2px;background:var(--card);border-radius:99px;padding:6px;box-shadow:0 4px 20px rgba(0,0,0,.12);border:1px solid var(--line)}
+nav button{border:none;background:none;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--t3);padding:10px 18px;border-radius:99px;cursor:pointer;letter-spacing:-.02em}
+nav button.on{background:var(--t1);color:var(--card)}
+
+.hidden{display:none}
+.muted{font-size:13px;color:var(--t3);line-height:1.6}
+.note{padding:14px 20px;background:var(--card-sub);font-size:13.5px;color:var(--t2);line-height:1.6}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--safe-b));background:rgba(25,31,40,.92);color:#fff;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:99px;opacity:0;transition:.2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+footer{text-align:center;font-size:12px;color:var(--t4);padding:20px 0 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="eyebrow" id="hEyebrow"></div>
+    <h1 id="hTitle"></h1>
+  </header>
+
+  <main id="tab-home"></main>
+  <main id="tab-plan" class="hidden"></main>
+  <main id="tab-book" class="hidden"></main>
+  <main id="tab-guide" class="hidden"></main>
+  <main id="tab-info" class="hidden"></main>
+
+  <footer id="foot"></footer>
+</div>
+
+<nav><div class="bar" id="nav"></div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   VIEW — 렌더링 로직
+   공개 페이지라 비밀값·확인서·보기 전용 모드가 없습니다.
+   체크 상태는 각자 브라우저(localStorage)에만 저장됩니다.
+   ============================================================ */
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild;};
+const esc = (s)=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const TODAY = new Date();
+const startOfDay = d => new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const parse = s => new Date(s.includes('T') ? s : s+'T00:00:00');
+const dayDiff = (a,b)=>Math.round((startOfDay(a)-startOfDay(b))/86400000);
+const fmtMD = s => { const d=parse(s); return (d.getMonth()+1)+'/'+d.getDate(); };
+
+function ddayText(dateStr){
+  const n = dayDiff(parse(dateStr), TODAY);
+  if(n>0) return 'D-'+n;
+  if(n===0) return 'D-DAY';
+  return 'D+'+(-n);
+}
+
+/* ── 상태 저장 ───────────────────────────────────────────── */
+const KEY='bkk2027.state', TAB_KEY='bkk2027.tab';
+/* file:// 또는 시크릿 모드에서 저장소가 막혀도 화면은 동작하도록 감쌉니다. */
+const store = (()=>{
+  try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t');
+       return { get:k=>localStorage.getItem(k), set:(k,v)=>localStorage.setItem(k,v), del:k=>localStorage.removeItem(k), ok:true };
+  }catch(e){ const mem={}; return { get:k=>mem[k]??null, set:(k,v)=>{mem[k]=v}, del:k=>{delete mem[k]}, ok:false }; }
+})();
+let state={};
+try{ state = JSON.parse(store.get(KEY) || '{}') || {}; }catch(e){ state={}; }
+const save = ()=>{ try{ store.set(KEY, JSON.stringify(state)); }catch(e){} };
+function toggle(id){ state[id] = !state[id]; save(); render(); }
+
+let toastTimer;
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),1600);
+}
+function copy(text){
+  navigator.clipboard?.writeText(text).then(()=>toast('복사했어요')).catch(()=>toast('복사하지 못했어요'));
+}
+
+/* ── 헤더 ───────────────────────────────────────────────── */
+function renderHeader(){
+  $('#hEyebrow').textContent = TRIP.subtitle + ' · ' + TRIP.period;
+  $('#hTitle').textContent = TRIP.title;
+  $('#foot').textContent = store.ok
+    ? '체크 표시는 이 기기에만 저장돼요. 다른 사람 화면에는 영향이 없습니다.'
+    : '이 브라우저에서는 체크 상태가 저장되지 않아요. 새로고침하면 초기화됩니다.';
+}
+
+/* ── 홈 ─────────────────────────────────────────────────── */
+function heroLabel(){
+  const s=parse(TRIP.startDate), e=parse(TRIP.endDate);
+  const dLeft=dayDiff(s,TODAY);
+  if(dLeft>0) return {lab:'출발까지', num:'D-'+dLeft};
+  if(dLeft===0) return {lab:'오늘 출발', num:'D-DAY'};
+  if(dayDiff(e,TODAY)>=0) return {lab:'여행 중', num:(dayDiff(TODAY,s)+1)+'일째'};
+  return {lab:'다녀왔어요', num:'끝'};
+}
+function renderHome(){
+  const root=$('#tab-home'); root.innerHTML='';
+  const totalTodo = TRIP.todos.length;
+  const doneTodo = TRIP.todos.filter(t=>t.done||state[t.id]).length;
+  const pct = totalTodo?Math.round(doneTodo/totalTodo*100):100;
+  const h=heroLabel();
+
+  root.appendChild(el(`
+    <div class="hero">
+      <div class="h-lab">${h.lab}</div>
+      <div class="h-num">${h.num}</div>
+      <div class="h-sub">${esc(TRIP.departText)}</div>
+      <div class="h-bar"><i style="width:${pct}%"></i></div>
+      <div class="h-meta"><span>준비 ${doneTodo}/${totalTodo}</span><span>${pct}%</span></div>
+    </div>`));
+
+  /* 마감 — 남은 것을 먼저, 지난 항목은 뒤로 */
+  const dl = TRIP.deadlines.slice().sort((a,b)=>{
+    const pa = dayDiff(parse(a.date),TODAY) < 0, pb = dayDiff(parse(b.date),TODAY) < 0;
+    if(pa!==pb) return pa?1:-1;
+    return parse(a.date)-parse(b.date);
+  });
+  const dlCard = el('<div class="card"></div>');
+  dl.forEach(d=>{
+    const n = dayDiff(parse(d.date), TODAY);
+    const passed = n<0;
+    const tone = passed ? '' : ((n<=7 && d.tone==='red') ? 'red' : (d.tone==='blue'?'blue':(d.tone==='red'?'red':'')));
+    dlCard.appendChild(el(`
+      <div class="row">
+        <div class="rt">
+          <b>${esc(d.label)}</b>
+          <small>${fmtMD(d.date)} ${d.date.includes('T')?d.date.split('T')[1]:''} · ${esc(d.desc)}</small>
+        </div>
+        <div class="rv"><span class="chip ${tone}">${passed?'지남':ddayText(d.date)}</span></div>
+      </div>`));
+  });
+  root.appendChild(el('<div class="sec-title">마감</div>'));
+  root.appendChild(dlCard);
+
+  /* 가장 급한 일 */
+  const next = TRIP.todos.filter(t=>!(t.done||state[t.id])).slice(0,3);
+  root.appendChild(el('<div class="sec-title">지금 할 일</div>'));
+  if(next.length===0){
+    root.appendChild(el('<div class="card"><div class="card-pad muted">남은 할 일이 없어요.</div></div>'));
+  } else {
+    const c = el('<div class="card"></div>');
+    next.forEach(t=>{
+      c.appendChild(el(`
+        <div class="chk" data-id="${t.id}">
+          ${icon(t.type,true)}
+          <div class="ct"><b>${esc(t.title)}</b><small>${esc(t.when)}${t.why?' · '+esc(t.why):''}</small></div>
+          ${t.urgent?'<span class="chip red">먼저</span>':''}
+          <div class="box">${checkSvg()}</div>
+        </div>`));
+    });
+    root.appendChild(c);
+  }
+
+  /* 확정 요약 */
+  root.appendChild(el('<div class="sec-title">확정된 것</div>'));
+  const cc = el('<div class="card"></div>');
+  TRIP.bookings.forEach(b=>{
+    cc.appendChild(el(`
+      <div class="row">
+        ${icon(b.type,true)}
+        <div class="rt"><b>${esc(b.title)}</b><small>${esc(b.sub)}</small></div>
+        <div class="rv">${fmtMD(b.date)}</div>
+      </div>`));
+  });
+  if(!TRIP.bookings.length) cc.appendChild(el('<div class="card-pad muted">아직 확정된 예약이 없어요.</div>'));
+  root.appendChild(cc);
+  bindChecks(root);
+}
+
+function checkSvg(){
+  return '<svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2l2.6 2.6L10 3.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+/* 항목 유형 아이콘 — 인라인 SVG (이모지 대신) */
+const ICONS = {
+  flight: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+  train:  '<path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>',
+  stay:   '<path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/>',
+  ticket: '<path d="M22 10V6c0-1.11-.9-2-2-2H4c-1.1 0-1.99.89-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/>',
+  tour:   '<path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/>',
+  post:   '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>'
+};
+const TYPE_LABEL = { flight:'항공', train:'기차', stay:'숙소', ticket:'입장권', tour:'일정', post:'준비' };
+function icon(type, small){
+  const t = ICONS[type] ? type : 'post';
+  return `<div class="ic ${t} ${small?'sm':''}" aria-label="${TYPE_LABEL[t]}"><svg viewBox="0 0 24 24">${ICONS[t]}</svg></div>`;
+}
+const chevSvg = '<span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>';
+
+function moveIcon(type){
+  if(type==='flight') return '<span class="chip blue">항공</span>';
+  if(type==='train')  return '<span class="chip green">기차</span>';
+  return '';
+}
+
+/* ── 하루 동선 지도 (Leaflet + CARTO 타일, 키 불필요) ─────────────
+   데이터: TRIP.routes["YYYY-MM-DD"] = {…} 또는 [{title,…},…] (안이 여러 개면 칩으로 전환)
+   stop = {t,name,lat,lng,d,stay,move,by} — move는 이 정차까지 오는 방법 텍스트,
+   by는 walk(기본)·transit·train·flight·bus·taxi·boat·run. walk가 아니면 걷기 합계에서 뺍니다. */
+let leafletP=null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve(window.L);
+  if(leafletP) return leafletP;
+  leafletP=new Promise((res,rej)=>{
+    const css=document.createElement('link'); css.rel='stylesheet'; css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+    const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    sc.onload=()=>res(window.L); sc.onerror=()=>{ leafletP=null; rej(new Error('leaflet')); };
+    document.head.appendChild(sc);
+  });
+  return leafletP;
+}
+function haverKm(a,b){ const R=6371, toR=x=>x*Math.PI/180; const dLat=toR(b.lat-a.lat), dLng=toR(b.lng-a.lng); const h=Math.sin(dLat/2)**2+Math.cos(toR(a.lat))*Math.cos(toR(b.lat))*Math.sin(dLng/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+const isWalkLeg = (x)=> !x.by || x.by==='walk';
+function legText(a,b){
+  if(b.move) return b.move;
+  const km=haverKm(a,b)*1.3; const min=Math.max(2,Math.round(km/4*60));
+  return '도보 약 '+min+'분 · '+(km<1?Math.round(km*1000)+'m':km.toFixed(1)+'km');
+}
+function routeVariants(date){ const r=TRIP.routes&&TRIP.routes[date]; if(!r) return []; return Array.isArray(r)?r:[r]; }
+function walkKm(r){ return r.stops.slice(1).reduce((acc,x,i)=>acc+(isWalkLeg(x)?haverKm(r.stops[i],x)*1.3:0),0); }
+function gmapsDirUrl(r){
+  const s=r.stops; const p=x=>x.lat+','+x.lng;
+  const wp=s.slice(1,-1).slice(0,9).map(p).join('|');
+  return 'https://www.google.com/maps/dir/?api=1&origin='+p(s[0])+'&destination='+p(s[s.length-1])+(wp?'&waypoints='+encodeURIComponent(wp):'')+'&travelmode='+(r.mode||'walking');
+}
+function routeHTML(d, color){
+  const vs=routeVariants(d.date); if(!vs.length) return '';
+  let idx=state['route.'+d.date]|0; if(idx>=vs.length) idx=0;
+  const r=vs[idx]; if(!r.stops||r.stops.length<2) return '';
+  const km=walkKm(r);
+  const tabs=vs.length>1?'<div class="gsub" style="padding:0 0 10px">'+vs.map((v,i)=>'<button class="fc '+(i===idx?'on':'')+'" data-rv="'+i+'">'+esc(v.title||('안 '+(i+1)))+'</button>').join('')+'</div>':'';
+  const li=r.stops.map((x,i)=>{
+    const leg=i>0?'<div class="rleg'+(isWalkLeg(x)?'':' t')+'">↓ '+esc(legText(r.stops[i-1],x))+'</div>':'';
+    return leg+'<li><span class="rn" style="background:'+color+'">'+(i+1)+'</span><div class="rt"><b><span>'+esc(x.t||'')+'</span>'+esc(x.name)+(x.stay?' <span class="chip" style="font-size:11px;padding:1px 6px;margin-left:4px">'+esc(x.stay)+'</span>':'')+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</div></li>';
+  }).join('');
+  return '<div class="route" data-route="'+esc(d.date)+'" data-rv-idx="'+idx+'"><div class="rhead">동선 <span class="chip">'+r.stops.length+'곳'+(km>0.3?' · 걷기 약 '+km.toFixed(1)+'km':'')+'</span>'+(r.tentative?'<span class="chip orange">확정 대기</span>':'')+'</div>'
+    +tabs
+    +'<div class="rmap"><div class="gal-note">지도 불러오는 중…</div></div>'
+    +(r.note?'<div class="rnote">'+esc(r.note)+'</div>':'')
+    +'<ul class="rstops">'+li+'</ul>'
+    +'<a class="btn" href="'+esc(gmapsDirUrl(r))+'" target="_blank" rel="noopener">구글맵 길찾기로 열기 (전체 경로)</a></div>';
+}
+let routeMaps={};
+function mountRouteMap(box, date, color){
+  const idx=box.dataset.rvIdx|0, key=date+'#'+idx;
+  const r=routeVariants(date)[idx]; if(!r) return;
+  const mapEl=box.querySelector('.rmap'); if(!mapEl) return;
+  if(routeMaps[key]&&routeMaps[key]._container===mapEl){ setTimeout(()=>routeMaps[key].invalidateSize(),50); return; }
+  loadLeaflet().then(L=>{
+    mapEl.innerHTML='';
+    const dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const map=L.map(mapEl,{scrollWheelZoom:false,attributionControl:true});
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(dark?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+    const pts=r.stops.map(x=>[x.lat,x.lng]);
+    r.stops.forEach((x,i)=>{
+      if(i===0) return;
+      const seg=[[r.stops[i-1].lat,r.stops[i-1].lng],[x.lat,x.lng]];
+      if(isWalkLeg(x)) L.polyline(seg,{color:color,weight:4,opacity:.85,dashArray:'1 8',lineCap:'round'}).addTo(map);
+      else L.polyline(seg,{color:color,weight:2.5,opacity:.45}).addTo(map);
+    });
+    r.stops.forEach((x,i)=>{
+      L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="rmark" style="background:'+color+'">'+(i+1)+'</div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup('<b>'+(i+1)+'. '+esc(x.name)+'</b>'+(x.t?'<br>'+esc(x.t):''));
+    });
+    map.fitBounds(pts,{padding:[28,28]});
+    routeMaps[key]=map;
+    setTimeout(()=>map.invalidateSize(),50);
+  }).catch(()=>{ mapEl.innerHTML='<div class="gal-note">지도를 불러오지 못했어요. 인터넷이 연결되면 다시 시도합니다. 아래 버튼으로 구글맵에서 볼 수 있어요.</div>'; });
+}
+
+/* ── 일정 ───────────────────────────────────────────────── */
+function renderPlan(){
+  const root=$('#tab-plan'); root.innerHTML=''; routeMaps={};
+  root.appendChild(el('<div class="sec-title">전체 일정</div>'));
+  root.appendChild(el('<div class="sec-desc">날짜를 누르면 상세가 열립니다.</div>'));
+  const card = el('<div class="card"></div>');
+
+  TRIP.itinerary.forEach(d=>{
+    /* 이동일은 도착 도시 색으로 표시 */
+    const cityKey = (d.city === '이동' && d.stay && TRIP.cities[d.stay]) ? d.stay : d.city;
+    const color = (TRIP.cities[cityKey]||{}).color || '#8B95A1';
+    const openKey = 'day.'+d.date;
+    const isOpen = !!state[openKey];
+    const past = dayDiff(parse(d.date), TODAY) < 0;
+    const node = el(`
+      <div class="day ${isOpen?'open':''}" data-day="${openKey}" style="${past?'opacity:.5':''}">
+        <span class="dot" style="color:${color}"></span>
+        <div class="dhead">
+          <span class="ddate">${fmtMD(d.date)} ${d.dow}</span>
+          <span class="dlab">${esc(d.label)}</span>
+          <span class="chip">${ddayText(d.date)}</span>
+        </div>
+        <div class="dmeta">
+          ${d.move?moveIcon(d.move):''}
+          ${d.stay?`<span class="chip">${esc(d.stay)} 숙박${d.stayFixed?' · 확정':''}</span>`:''}
+          ${d.flexible?'<span class="chip orange">유연한 날</span>':''}
+        </div>
+        <div class="dbody">
+          <ul>${(d.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+          ${d.options?`<div class="opts">${d.options.map(o=>`<div class="o">${esc(o)}</div>`).join('')}</div>`:''}
+          ${d.tip?`<div class="tip"><b>참고</b>${esc(d.tip)}</div>`:''}
+          ${routeHTML(d, color)}
+          ${dayGuideLinks(d.date)}
+        </div>
+      </div>`);
+    node.querySelectorAll('.dguide button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); openGuideSpot(b.dataset.spot); }));
+    const rb=node.querySelector('.route');
+    if(rb){
+      rb.addEventListener('click',e=>e.stopPropagation());
+      rb.querySelectorAll('[data-rv]').forEach(b=>b.addEventListener('click',()=>{ state['route.'+d.date]=+b.dataset.rv; save(); render(); }));
+      if(isOpen) setTimeout(()=>mountRouteMap(rb,d.date,color),0);
+    }
+    card.appendChild(node);
+  });
+  root.appendChild(card);
+
+  if(TRIP.stays && TRIP.stays.length){
+    root.appendChild(el('<div class="sec-title">숙박</div>'));
+    root.appendChild(el(`<div class="card"><div class="card-pad">${TRIP.stays.map(s=>`<div class="kv"><div class="k">${esc(s.k)}</div><div class="v">${esc(s.v)}${s.fixed?' <span class="chip green">확정</span>':''}</div></div>`).join('')}</div></div>`));
+  }
+
+  root.querySelectorAll('.day').forEach(n=>{
+    n.addEventListener('click',()=>{ const k=n.dataset.day; state[k]=!state[k]; save(); n.classList.toggle('open');
+      const rb=n.querySelector('.route'); if(rb&&n.classList.contains('open')){ const date=rb.dataset.route; const color=getComputedStyle(n.querySelector('.dot')).color; mountRouteMap(rb,date,color); } });
+  });
+}
+
+/* ── 예약 ───────────────────────────────────────────────── */
+function renderBook(){
+  const root=$('#tab-book'); root.innerHTML='';
+
+  root.appendChild(el('<div class="sec-title">확정 예약</div>'));
+  root.appendChild(el('<div class="sec-desc">항목을 누르면 상세가 열립니다. 예약번호는 이 페이지에 없어요. 항공사·아고다 앱에서 확인하세요.</div>'));
+  TRIP.bookings.forEach(b=>{
+    const key='bk.'+b.id, open=!!state[key];
+    const card = el(`<div class="card bk ${open?'open':''}" data-key="${key}">
+      <div class="bk-head">
+        ${icon(b.type)}
+        <div class="bt"><b>${esc(b.title)}</b><small>${fmtMD(b.date)} · ${esc(b.sub)}</small></div>
+        <span class="chip green">확정</span>
+        ${chevSvg}
+      </div>
+      <div class="bk-body">
+        <div class="card-pad">
+          ${b.rows.map(r=>`<div class="kv"><div class="k">${esc(r.k)}</div><div class="v ${r.warn?'warn':''}">${esc(r.v)}${r.copy?` <button class="chip blue" data-copy="${esc(r.v)}" style="border:none;cursor:pointer;font-family:inherit">복사</button>`:''}</div></div>`).join('')}
+          ${b.breakdown?`<div class="muted" style="margin-top:6px">${esc(b.breakdown)}</div>`:''}
+          ${b.channel?`<div class="muted" style="margin-top:6px">예약처 ${esc(b.channel)}</div>`:''}
+        </div>
+        ${b.note?`<div class="note">${esc(b.note)}</div>`:''}
+        ${b.map?`<div class="btn-row" style="padding-top:16px"><a class="btn" href="${esc(b.map)}" target="_blank" rel="noopener">지도</a></div>`:''}
+      </div>
+    </div>`);
+    card.querySelector('.bk-head').addEventListener('click',()=>{ state[key]=!state[key]; save(); card.classList.toggle('open'); });
+    root.appendChild(card);
+  });
+
+  root.appendChild(el('<div class="sec-title">남은 할 일</div>'));
+  root.appendChild(el('<div class="sec-desc">우선순위 순입니다. 줄을 누르면 설명이 열리고, 오른쪽 박스로 완료 표시를 해요.</div>'));
+  const c = el('<div class="card"></div>');
+  TRIP.todos.forEach(t=>{
+    const okey='td.'+t.id;
+    const node = el(`
+      <div class="td ${(t.done||state[t.id])?'done':''} ${state[okey]?'open':''}">
+        <div class="td-head">
+          ${icon(t.type)}
+          <div class="tt"><b>${esc(t.title)}</b><small>${esc(t.when)} · ${TYPE_LABEL[t.type]||''}${t.urgent && !(t.done||state[t.id])?' · <span class="chip red" style="padding:2px 6px;font-size:11px">먼저</span>':''}</small></div>
+          <div class="box" data-id="${t.id}">${checkSvg()}</div>
+        </div>
+        ${t.why?`<div class="td-body">${esc(t.why)}</div>`:''}
+      </div>`);
+    node.querySelector('.td-head').addEventListener('click',e=>{
+      if(e.target.closest('.box')) return;
+      if(!t.why) return;
+      state[okey]=!state[okey]; save(); node.classList.toggle('open');
+    });
+    node.querySelector('.box').addEventListener('click',e=>{ e.stopPropagation(); if(t.done){ toast('끝난 항목이에요'); return; } toggle(t.id); });
+    c.appendChild(node);
+  });
+  root.appendChild(c);
+
+  root.appendChild(el('<div class="sec-title">확인한 자료</div>'));
+  root.appendChild(el('<div class="sec-desc">원본은 이 페이지에 올리지 않아요. 각 앱과 메일에서 보세요.</div>'));
+  const d = el('<div class="card"></div>');
+  TRIP.docs.forEach(x=>{
+    if(x.done){
+      d.appendChild(el(`
+        <div class="row">
+          <div class="rt"><b>${esc(x.label)}</b><small>${esc(x.need)}</small></div>
+          <div class="rv"><span class="chip green">확인</span></div>
+        </div>`));
+    } else {
+      d.appendChild(el(`
+        <div class="chk ${state[x.id]?'on':''}" data-id="${x.id}">
+          <div class="box">${checkSvg()}</div>
+          <div class="ct"><b>${esc(x.label)}</b><small>${esc(x.need)}</small></div>
+        </div>`));
+    }
+  });
+  root.appendChild(d);
+
+  bindChecks(root);
+  root.querySelectorAll('[data-copy]').forEach(b=>{
+    b.addEventListener('click',e=>{e.stopPropagation();copy(b.dataset.copy);});
+  });
+}
+
+/* ── 맛집 ───────────────────────────────────────────────── */
+/* 맛집 — 가이드 탭 안의 하위 화면. root(컨테이너)와 도시를 받아 그립니다. */
+function renderFood(root, city){
+  root.innerHTML='';
+  const cats=[...new Set(TRIP.food.filter(f=>f.city===city).map(f=>f.cat))];
+  let cat = state['food.cat']; if(cat && !cats.includes(cat)) cat = null;
+  root.appendChild(el(`<div class="sec-desc" style="margin-top:0">${esc(TRIP.foodMeta.note)}${TRIP.foodMeta.updated?' ('+esc(TRIP.foodMeta.updated)+' 조사)':''}</div>`));
+
+  const catBar=el('<div class="fchips"></div>');
+  const allBtn=el(`<button class="fc ${!cat?'on':''}">전체</button>`);
+  allBtn.addEventListener('click',()=>{ state['food.cat']=null; save(); renderFood(root, city); });
+  catBar.appendChild(allBtn);
+  cats.forEach(c=>{
+    const b=el(`<button class="fc ${c===cat?'on':''}">${esc(c)}</button>`);
+    b.addEventListener('click',()=>{ state['food.cat']=c; save(); renderFood(root, city); });
+    catBar.appendChild(b);
+  });
+  root.appendChild(catBar);
+
+  const list=TRIP.food.filter(f=>f.city===city && (!cat || f.cat===cat));
+  const card=el('<div class="card"></div>');
+  list.forEach(f=>{
+    const rev = f.reviews!=null ? f.reviews.toLocaleString('ko-KR') : null;
+    const node=el(`
+      <div class="food-row">
+        <div class="fr-head">
+          <div class="fr-main">
+            <b>${esc(f.name_ko)}</b> ${f.kr?'<span class="chip orange" style="font-size:11px;padding:2px 7px">한국인 추천</span>':''}
+            <div class="fr-sub">${esc(f.cat)} · ${esc(f.price||'')} · ${esc(f.area)}</div>
+          </div>
+          <div class="fr-rate">
+            ${f.rating!=null?`<b><span class="star">★</span> ${f.rating.toFixed(1)}</b><small>리뷰 ${rev}</small>`:'<small>평점 미확인</small>'}
+          </div>
+        </div>
+        <div class="fr-body">
+          <div><b style="color:var(--t1)">${esc(f.name)}</b></div>
+          <div style="margin-top:4px">추천 — ${esc(f.menu)}</div>
+          <div style="margin-top:4px">${esc(f.note)}</div>
+          <a class="btn" href="${esc(f.gmaps)}" target="_blank" rel="noopener">구글맵에서 열기</a>
+        </div>
+      </div>`);
+    node.querySelector('.fr-head').addEventListener('click',()=>node.classList.toggle('open'));
+    card.appendChild(node);
+  });
+  if(list.length===0) card.appendChild(el('<div class="card-pad muted">이 분류에는 아직 없어요.</div>'));
+  root.appendChild(card);
+}
+
+/* ── 가이드 ─────────────────────────────────────────────── */
+const G = ()=>TRIP.guide||{cities:[],spots:[],background:[],keywords:[],etiquette:[]};
+/* 문단 텍스트 → <p>. 빈 줄로 문단을 나눕니다. */
+const paras = (t)=> String(t||'').split(/\n\s*\n/).filter(p=>p.trim()).map(p=>'<p>'+esc(p.trim()).replace(/\n/g,'<br>')+'</p>').join('');
+
+/* 일정 탭에서 그날 방문하는 명소로 점프하는 칩 */
+function dayGuideLinks(iso){
+  const md=fmtMD(iso);
+  const list=G().spots.filter(s=>(s.visit||'').split(',').map(x=>x.trim()).includes(md));
+  if(!list.length) return '';
+  return '<div class="dguide">가이드 '+list.map(s=>'<button data-spot="'+esc(s.id)+'">'+esc(s.name)+'</button>').join('')+'</div>';
+}
+function openGuideSpot(id){
+  const s=G().spots.find(x=>x.id===id); if(!s) return;
+  state['guide.city']=s.city; state['guide.sub']='spots'; state['guide.open.'+id]=true; save();
+  cur='guide'; store.set(TAB_KEY,cur); render();
+  const n=document.querySelector('[data-gs="'+id+'"]'); if(n) setTimeout(()=>n.scrollIntoView({block:'start',behavior:'smooth'}),50);
+}
+
+/* 사진: 위키백과 REST API(CORS 허용)에서 문서의 이미지 목록을 받아 앞쪽 3~4장을 씁니다.
+   이 파일에는 이미지 파일명을 적지 않아도 되고, 저장소에 이미지를 복사하지 않습니다(라이선스). */
+const IMG_SKIP=/map|flag|logo|icon|coat|seal|emblem|plan\b|diagram|\.svg|locat|stamp|banknote|coin|signature/i;
+const imgCache={};
+function galleryHTML(spot){
+  const explicit=(spot.images||[]);
+  if(explicit.length){
+    return '<div class="gal">'+explicit.map(im=>{
+      const src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(im.file)+'?width=800';
+      return '<figure><img loading="lazy" src="'+src+'" alt="" onerror="this.parentNode.remove()"><figcaption>'+esc(im.caption||im.file.replace(/\.[a-z]+$/i,'').replace(/_/g,' '))+' · Wikimedia Commons</figcaption></figure>';
+    }).join('')+'</div>';
+  }
+  return '<div class="gal" data-wiki-gal="'+esc(spot.id)+'"><div class="gal-note">사진 불러오는 중…</div></div>';
+}
+function loadWikiGallery(spot, box){
+  if(!spot.wiki){ box.innerHTML='<div class="gal-note">사진 없음</div>'; return; }
+  const key=spot.wiki.lang+':'+spot.wiki.title;
+  const paint=(items)=>{
+    if(!items.length){ box.innerHTML='<div class="gal-note">쓸 만한 사진을 찾지 못했어요</div>'; return; }
+    box.innerHTML=items.map(it=>'<figure><img loading="lazy" src="'+it.src+'" alt="" onerror="this.parentNode.remove()"><figcaption>'+esc(it.caption)+' · Wikimedia Commons</figcaption></figure>').join('');
+  };
+  if(imgCache[key]){ paint(imgCache[key]); return; }
+  const url='https://'+spot.wiki.lang+'.wikipedia.org/api/rest_v1/page/media-list/'+encodeURIComponent(spot.wiki.title.replace(/ /g,'_'));
+  const ctrl=('AbortController' in window)?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),9000):null;
+  fetch(url,{signal:ctrl?ctrl.signal:undefined}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+    const items=(j.items||[]).filter(it=>it.type==='image'&&it.srcset&&it.srcset.length&&!IMG_SKIP.test(it.title||''));
+    items.sort((a,b)=>(b.leadImage?1:0)-(a.leadImage?1:0));
+    const out=items.slice(0,spot.imgCount||4).map(it=>{
+      let src=it.srcset[0].src; if(src.startsWith('//')) src='https:'+src;
+      src=src.replace(/\/(\d+)px-/,'/720px-');
+      const cap=(it.caption&&it.caption.text)?it.caption.text:(it.title||'').replace(/^File:/,'').replace(/\.[a-z]+$/i,'').replace(/_/g,' ');
+      return {src, caption:cap.length>70?cap.slice(0,70)+'…':cap};
+    });
+    imgCache[key]=out; paint(out);
+  }).catch(()=>{ box.innerHTML='<div class="gal-note">사진을 불러오지 못했어요. 인터넷이 연결되면 다시 시도합니다.</div>'; })
+    .finally(()=>{ if(timer) clearTimeout(timer); });
+}
+function spotBodyHTML(s){
+  const pr=s.practical||{};
+  const kv=[['운영',pr.hours],['요금',pr.price],['예약',pr.booking],['팁',pr.tip]].filter(x=>x[1]).map(x=>'<div class="kv"><div class="k">'+x[0]+'</div><div class="v" style="font-weight:500">'+esc(x[1])+'</div></div>').join('');
+  const wikiUrl=s.wiki?('https://'+s.wiki.lang+'.wikipedia.org/wiki/'+encodeURIComponent(s.wiki.title.replace(/ /g,'_'))):null;
+  return (s.summary?'<p><b style="color:var(--t1)">'+esc(s.summary)+'</b></p>':'')
+    + galleryHTML(s)
+    + (s.history?'<h4>역사</h4>'+paras(s.history):'')
+    + (s.see?'<h4>볼거리</h4>'+paras(s.see):'')
+    + (s.trivia&&s.trivia.length?'<h4>여담</h4><ul class="tri">'+s.trivia.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')
+    + (kv?'<h4>실용 정보</h4>'+kv:'')
+    + '<div class="btnrow">'+(s.map?'<a class="btn" href="'+esc(s.map)+'" target="_blank" rel="noopener">지도</a>':'')+(wikiUrl?'<a class="btn" href="'+wikiUrl+'" target="_blank" rel="noopener">위키백과</a>':'')+'</div>';
+}
+function spotNode(s){
+  const openKey='guide.open.'+s.id, wantKey='want.'+s.id;
+  const isOpen=!!state[openKey]||document.body.classList.contains('guide-all');
+  const node=el('<div class="gs '+(isOpen?'open':'')+'" data-gs="'+esc(s.id)+'">'
+    +'<div class="gs-head"><div class="gs-main"><b>'+esc(s.name)+'</b>'
+    +'<div class="gs-sub">'+esc(s.orig||'')+(s.tag?' · '+esc(s.tag):'')+'</div>'
+    +'<div class="gs-badges">'+(s.visit?'<span class="chip blue">'+esc(s.visit)+' 방문</span>':'')+(s.core?'<span class="chip green">일정 포함</span>':'')+(s.option?'<span class="chip">옵션</span>':'')+'</div>'
+    +'</div><button class="want '+(state[wantKey]?'on':'')+'" title="가고 싶어요"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4 6.3 20.5l1.2-6.4L2.8 9.7l6.4-.8z"/></svg></button></div>'
+    +'<div class="gs-body"></div></div>');
+  const body=node.querySelector('.gs-body');
+  const fill=()=>{ if(body.dataset.filled) return; body.innerHTML=spotBodyHTML(s); body.dataset.filled='1';
+    const gal=body.querySelector('[data-wiki-gal]'); if(gal) loadWikiGallery(s,gal); };
+  if(isOpen) fill();
+  node.querySelector('.gs-head').addEventListener('click',e=>{
+    if(e.target.closest('.want')) return;
+    if(document.body.classList.contains('guide-all')) return;
+    state[openKey]=!state[openKey]; save(); node.classList.toggle('open'); if(node.classList.contains('open')) fill();
+  });
+  node.querySelector('.want').addEventListener('click',()=>{
+    state[wantKey]=!state[wantKey]; save(); node.querySelector('.want').classList.toggle('on', !!state[wantKey]);
+    toast(state[wantKey]?'가고 싶은 곳에 담았어요 (이 기기에만 저장)':'담기를 취소했어요');
+  });
+  return node;
+}
+function bgSectionHTML(sec){
+  return '<div class="gbg">'+(sec.sections||[]).map(x=>'<h3>'+esc(x.h)+'</h3>'+(x.list?'<ul>'+x.list.map(li=>'<li>'+esc(li)+'</li>').join('')+'</ul>':'')+paras(x.body)).join('')+'</div>';
+}
+function keywordsHTML(list){
+  return '<div class="gbg">'+list.map(k=>'<div class="kw"><b>'+esc(k.name)+(k.orig?' <span style="font-weight:500;color:var(--t3);font-size:13px">'+esc(k.orig)+'</span>':'')+'</b>'+paras(k.body)+'</div>').join('')+'</div>';
+}
+function etiquetteHTML(list){
+  return '<div class="gbg">'+list.map(e=>'<h3>'+esc(e.title)+'</h3><ul>'+e.items.map(li=>'<li>'+esc(li)+'</li>').join('')+'</ul>').join('')+'</div>';
+}
+
+function renderGuide(){
+  const root=$('#tab-guide'); root.innerHTML='';
+  const g=G(); const all=document.body.classList.contains('guide-all');
+  root.appendChild(el('<div class="sec-title">가이드</div>'));
+  root.appendChild(el('<div class="sec-desc">'+esc(g.note||'명소·배경지식·맛집을 모았어요.')+(g.updated?' ('+esc(g.updated)+' 정리)':'')+'</div>'));
+  const tools=el('<div class="gtools"><button class="btn">'+(all?'접어서 보기':'전체 펼쳐 보기 · 인쇄용')+'</button></div>');
+  tools.querySelector('.btn').addEventListener('click',()=>{ document.body.classList.toggle('guide-all'); renderGuide(); window.scrollTo(0,0); if(document.body.classList.contains('guide-all')) toast('공유 → 인쇄 → PDF로 저장하면 오프라인 사본이 돼요'); });
+  root.appendChild(tools);
+  if(!g.cities.length){ root.appendChild(el('<div class="card"><div class="card-pad muted">가이드를 준비하고 있어요.</div></div>')); return; }
+
+  if(all){ /* 전체 펼침: 도시 순서대로 명소 전부 + 배경지식 */
+    g.cities.forEach(c=>{
+      root.appendChild(el('<div class="gall-title" style="color:'+(c.color||'var(--t1)')+'">'+esc(c.name)+'</div>'));
+      if(c.intro) root.appendChild(el('<div class="gcity">'+esc(c.intro)+'</div>'));
+      const card=el('<div class="card"></div>'); g.spots.filter(s=>s.city===c.id).forEach(s=>card.appendChild(spotNode(s))); root.appendChild(card);
+    });
+    g.background.forEach(b=>{ root.appendChild(el('<div class="gall-title">'+esc(b.title)+'</div>')); root.appendChild(el('<div class="card">'+bgSectionHTML(b)+'</div>')); });
+    if(g.keywords.length){ root.appendChild(el('<div class="gall-title">문화 키워드</div>')); root.appendChild(el('<div class="card">'+keywordsHTML(g.keywords)+'</div>')); }
+    if(g.etiquette.length){ root.appendChild(el('<div class="gall-title">에티켓 · 실용</div>')); root.appendChild(el('<div class="card">'+etiquetteHTML(g.etiquette)+'</div>')); }
+    return;
+  }
+
+  const extra=[{id:'bg',name:'배경지식'}];
+  const cityIds=g.cities.map(c=>c.id).concat(extra.map(x=>x.id));
+  let city=state['guide.city']; if(!cityIds.includes(city)) city=g.cities[0].id;
+  const bar=el('<div class="fchips"></div>');
+  g.cities.concat(extra).forEach(c=>{
+    const b=el('<button class="fc '+(c.id===city?'on':'')+'">'+esc(c.name)+'</button>');
+    b.addEventListener('click',()=>{ state['guide.city']=c.id; state['guide.sub']=null; save(); renderGuide(); });
+    bar.appendChild(b);
+  });
+  root.appendChild(bar);
+
+  if(city==='bg'){
+    const subs=g.background.map(b=>({id:b.id,name:b.title})).concat(g.keywords.length?[{id:'kw',name:'문화 키워드'}]:[]).concat(g.etiquette.length?[{id:'et',name:'에티켓 · 실용'}]:[]);
+    let sub=state['guide.sub']; if(!subs.some(s=>s.id===sub)) sub=subs[0]&&subs[0].id;
+    const sb=el('<div class="gsub"></div>');
+    subs.forEach(s=>{ const b=el('<button class="fc '+(s.id===sub?'on':'')+'">'+esc(s.name)+'</button>'); b.addEventListener('click',()=>{ state['guide.sub']=s.id; save(); renderGuide(); }); sb.appendChild(b); });
+    root.appendChild(sb);
+    if(sub==='kw') root.appendChild(el('<div class="card">'+keywordsHTML(g.keywords)+'</div>'));
+    else if(sub==='et') root.appendChild(el('<div class="card">'+etiquetteHTML(g.etiquette)+'</div>'));
+    else { const b=g.background.find(x=>x.id===sub); if(b) root.appendChild(el('<div class="card">'+bgSectionHTML(b)+'</div>')); }
+    return;
+  }
+
+  const c=g.cities.find(x=>x.id===city);
+  const hasFood=TRIP.food.some(f=>f.city===c.foodCity||f.city===c.name);
+  const subs=[{id:'spots',name:'명소'}].concat(hasFood?[{id:'food',name:'맛집'}]:[]);
+  let sub=state['guide.sub']; if(!subs.some(s=>s.id===sub)) sub='spots';
+  if(subs.length>1){
+    const sb=el('<div class="gsub"></div>');
+    subs.forEach(s=>{ const b=el('<button class="fc '+(s.id===sub?'on':'')+'">'+esc(s.name)+'</button>'); b.addEventListener('click',()=>{ state['guide.sub']=s.id; save(); renderGuide(); }); sb.appendChild(b); });
+    root.appendChild(sb);
+  }
+
+  if(sub==='food'){ const box=el('<div></div>'); root.appendChild(box); renderFood(box, c.foodCity||c.name); return; }
+  if(c.intro) root.appendChild(el('<div class="gcity">'+esc(c.intro)+'</div>'));
+  const spots=g.spots.filter(s=>s.city===c.id);
+  const card=el('<div class="card"></div>');
+  spots.forEach(s=>card.appendChild(spotNode(s)));
+  if(!spots.length) card.appendChild(el('<div class="card-pad muted">명소는 준비 중이에요.</div>'));
+  root.appendChild(card);
+}
+
+/* ── 정보 ───────────────────────────────────────────────── */
+function renderInfo(){
+  const root=$('#tab-info'); root.innerHTML='';
+
+  /* 짐 체크리스트 — 체크 상태는 state['pack.<id>'], 기기별 저장 */
+  if(TRIP.packing && TRIP.packing.groups){
+    const P=TRIP.packing;
+    const all=P.groups.flatMap(g=>g.items.map(i=>'pack.'+i.id));
+    const done=all.filter(k=>state[k]).length;
+    root.appendChild(el('<div class="sec-title">짐 체크리스트</div>'));
+    root.appendChild(el(`<div class="sec-desc">${esc(P.note)} (${esc(P.updated)} 기준)</div>`));
+    const pct=all.length?Math.round(done/all.length*100):0;
+    root.appendChild(el(`
+      <div class="card"><div class="prog">
+        <div class="pt" style="flex:1"><b>${done} / ${all.length} 챙김</b><small>${done===all.length?'다 쌌어요':(pct+'% · 체크는 이 기기에만 저장돼요')}</small>
+          <div style="height:6px;border-radius:99px;background:var(--card-sub);margin-top:10px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--blue);border-radius:99px;transition:width .2s"></div></div>
+        </div>
+      </div></div>`));
+    P.groups.forEach(g=>{
+      const gdone=g.items.filter(i=>state['pack.'+i.id]).length;
+      const card=el(`<div class="card"><div class="note" style="font-weight:700;color:var(--t1)">${esc(g.title)} <span style="font-weight:500;color:var(--t3)">${gdone}/${g.items.length}</span></div></div>`);
+      g.items.forEach(i=>{
+        card.appendChild(el(`
+          <div class="chk ${state['pack.'+i.id]?'on':''}" data-id="pack.${i.id}">
+            <div class="box">${checkSvg()}</div>
+            <div class="ct"><b>${esc(i.t)}</b>${i.note?'<small>'+esc(i.note)+'</small>':''}</div>
+          </div>`));
+      });
+      root.appendChild(card);
+    });
+    bindChecks(root);
+    const pr=el('<div class="card"><div class="btn-row" style="padding:12px 20px"><button class="btn" id="btnPackReset">짐 체크만 초기화</button></div></div>');
+    root.appendChild(pr);
+    pr.querySelector('#btnPackReset').addEventListener('click',()=>{ if(confirm('짐 체크를 모두 지울까요?')){ all.forEach(k=>delete state[k]); save(); render(); toast('짐 체크를 비웠어요'); } });
+  }
+
+  root.appendChild(el('<div class="sec-title">알아둘 것</div>'));
+  const r = el('<div class="card"></div>');
+  TRIP.risks.forEach(x=>{
+    r.appendChild(el(`<div class="row"><div class="rt"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></div>`));
+  });
+  root.appendChild(r);
+
+  /* 날씨 */
+  root.appendChild(el('<div class="sec-title">날씨</div>'));
+  root.appendChild(el(`<div class="sec-desc">${esc(TRIP.weather.note)} (${esc(TRIP.weather.updated)} 조사)</div>`));
+  const w = el('<div class="card"></div>');
+  TRIP.weather.cities.forEach(c=>{
+    const color=(TRIP.cities[c.city]||{}).color||'#8B95A1';
+    w.appendChild(el(`
+      <div class="row">
+        <div class="rt">
+          <b><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${color};margin-right:6px;vertical-align:middle"></span>${esc(c.city)} <span class="muted" style="font-weight:600">${esc(c.when)}</span></b>
+          <small>비 ${esc(c.rain)}<br><span style="opacity:.9">${esc(c.tip)}</span></small>
+        </div>
+        <div class="rv" style="white-space:nowrap"><b>${c.hi}°</b> <span class="muted">/ ${c.lo}°</span></div>
+      </div>`));
+  });
+  root.appendChild(w);
+
+  const wh = el('<div class="card"></div>');
+  TRIP.weather.highlights.forEach(x=>{
+    wh.appendChild(el(`<div class="row"><div class="rt"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></div>`));
+  });
+  wh.appendChild(el(`<div class="note">챙길 것<br>${TRIP.weather.packing.map(x=>'· '+esc(x)).join('<br>')}</div>`));
+  root.appendChild(wh);
+
+  /* 연말연시 */
+  root.appendChild(el('<div class="sec-title">연말연시</div>'));
+  const ev = el('<div class="card"></div>');
+  (TRIP.events||[]).forEach(x=>{
+    ev.appendChild(el(`<div class="row"><div class="rt"><b>${esc(x.t)}</b><small>${esc(x.when)} · ${esc(x.where)}<br>${esc(x.d)}</small></div></div>`));
+  });
+  if(TRIP.holidays && TRIP.holidays.length){
+    ev.appendChild(el(`<div class="card-pad" style="border-top:1px solid var(--line)">${TRIP.holidays.map(h=>`<div class="kv"><div class="k">${esc(h.k)}</div><div class="v">${esc(h.v)}</div></div>`).join('')}</div>`));
+  }
+  root.appendChild(ev);
+
+  root.appendChild(el('<div class="sec-title">데이터 관리</div>'));
+  const reset = el('<div class="card"><div class="note">체크·펼침 상태는 이 브라우저에만 저장돼요.</div><div class="btn-row" style="padding:16px 20px"><button class="btn" id="btnReset">체크 상태 초기화</button></div></div>');
+  root.appendChild(reset);
+  $('#btnReset').addEventListener('click',()=>{
+    if(confirm('체크한 내용을 모두 지울까요?')){ store.del(KEY); for(const k in state) delete state[k]; render(); toast('초기화했어요'); }
+  });
+}
+
+function bindChecks(root){
+  root.querySelectorAll('.chk').forEach(n=>{
+    n.addEventListener('click',()=>toggle(n.dataset.id));
+  });
+}
+
+/* ── 탭 ─────────────────────────────────────────────────── */
+const TABS=[{id:'home',label:'홈'},{id:'plan',label:'일정'},{id:'book',label:'예약'},{id:'guide',label:'가이드'},{id:'info',label:'정보'}];
+let cur = store.get(TAB_KEY) || 'home';
+if(!TABS.some(t=>t.id===cur)) cur='home';
+function renderNav(){
+  const nav=$('#nav'); nav.innerHTML='';
+  TABS.forEach(t=>{
+    const b=el(`<button class="${cur===t.id?'on':''}">${t.label}</button>`);
+    b.addEventListener('click',()=>{ cur=t.id; store.set(TAB_KEY,cur); render(); window.scrollTo(0,0); });
+    nav.appendChild(b);
+  });
+  TABS.forEach(t=>$('#tab-'+t.id).classList.toggle('hidden', t.id!==cur));
+}
+
+function render(){
+  renderHeader();
+  renderHome(); renderPlan(); renderBook(); renderGuide(); renderInfo();
+  renderNav();
+}
+render();
+</script>
+</body>
+</html>
