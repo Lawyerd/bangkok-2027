@@ -346,3 +346,9 @@ git diff --cached | grep -nE "[0-9]{9,}" # 9자리 이상 숫자열(예약번호
   - 파일: `icons/apple-touch-icon.png`(180) · `icon-192.png` · `icon-512.png` · `favicon-32.png` · `favicon.svg`(굵은 선), `manifest.webmanifest`(display: browser — 사파리와 체크 저장소가 갈리지 않게), head에 `apple-mobile-web-app-title` "방콕 여행".
   - 다른 안으로 바꾸려면 `icons/options/<A~F>.svg`를 1024·512·192·180·32 PNG로 다시 뽑아 같은 이름으로 덮어쓰면 됨(E·F는 Pretendard 글꼴 필요).
 - **주의**: 이미 홈 화면에 추가한 아이콘은 지우고 다시 추가해야 바뀜.
+
+### 2026-12-14 (Claude Code 웹, 10차) — 숙소 늦은 도착 확인
+
+- **받은 것**: 12/14 호텔 예약팀이 아고다 메시지로 답장 — 다음 날 새벽 늦은 체크인 문제없음, 도착할 때까지 방을 잡아 둠.
+- **한 일**: `t-late`를 `done: true`(12/14 완료)로, 숙소 카드에 '늦은 도착' 줄과 설명 추가, 확인한 자료에 `doc-late` 추가, 짐 체크리스트의 '새벽 도착 메시지 보내기' 항목 삭제·확인서 캡처 항목에 답장 캡처 포함.
+- **넣지 않은 것**: 답장 화면의 투숙객 이름, 담당 직원 이름, 예약 관련 번호.
